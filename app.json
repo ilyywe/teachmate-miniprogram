@@ -14,13 +14,13 @@
  ],
  "window": {
   "navigationBarTitleText": "英语教师工作台",
-  "navigationBarBackgroundColor": "#2f6f4e",
-  "navigationBarTextStyle": "white",
-  "backgroundColor": "#f6f6f2"
+  "navigationBarBackgroundColor": "#f5f5f7",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f5f5f7"
  },
  "tabBar": {
-  "color": "#666666",
-  "selectedColor": "#2f6f4e",
+  "color": "#86868b",
+  "selectedColor": "#0071e3",
   "list": [
    {
     "pagePath": "pages/home/home",
