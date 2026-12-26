@@ -1,5 +1,5 @@
-const D=require('../../utils/data.js');const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js');const store=require('../../utils/store.js');
-Page({data:{units:D.UNITS.map(u=>u.name+' '+u.title),unitIdx:1,kind:'lesson',content:'',big:false,archives:[]},
+const D=require('../../utils/data.js');const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js');const store=require('../../utils/store.js');const SP=require('../../utils/smartPlan.js');
+Page({data:{units:D.UNITS.map(u=>u.name+' '+u.title),unitIdx:1,kind:'lesson',content:'',big:false,archives:[],plan:'',groups:''},
  onShow(){this.refresh();},
  refresh(){const s=store.load();this.setData({archives:s.lessons});},
  pickUnit(e){this.setData({unitIdx:+e.detail.value});},
@@ -15,4 +15,8 @@ Page({data:{units:D.UNITS.map(u=>u.name+' '+u.title),unitIdx:1,kind:'lesson',con
   wx.showToast({title:'已存档'});this.refresh();},
  open(e){const item=this.data.archives[e.currentTarget.dataset.i];this.setData({content:item.content});},
  del(e){const s=store.load();s.lessons.splice(e.currentTarget.dataset.i,1);store.save(s);this.refresh();},
+ weekPlan(){const plan=SP.buildWeekPlan({unit:3,lessonIndex:0,perWeek:5,schedule:[],now:new Date()});
+  this.setData({plan:plan.map(x=>x.date+' '+x.dayText+' '+x.title+'｜'+x.focus).join('\n')});},
+ classifyArchives(){const s=store.load();const g=SP.groupLessons(s.lessons);
+  this.setData({groups:g.length?g.map(x=>x.name+'：'+x.count+'篇').join('\n'):'暂无存档，先生成并存档教案/教研。'});},
  exportDoc(){E.shareTextFile('教案教研.doc',E.textToDocHtml('教案/教研草稿',this.data.content)).catch(()=>E.copyText(this.data.content));}});

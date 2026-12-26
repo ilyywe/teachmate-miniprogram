@@ -9,6 +9,11 @@
   <view class="btn2" bindtap="addClass">添加班级</view>
   <view class="btn2" bindtap="exportCsv">导出名单CSV</view>
  </view>
+ <view class="card"><view class="title">智能分组与座位</view>
+  <view class="sub">按最近一次成绩蛇形均衡分组、同桌互助搭配；没有成绩时按名单顺序。</view>
+  <view class="btn" bindtap="makeGroups">智能均衡分组</view>
+  <view wx:if="{{groupText}}" class="sub" style="white-space:pre-wrap">{{groupText}}</view>
+ </view>
  <view class="empty" wx:if="{{!classes[idx].students.length}}">还没有学生名单<br/>选 Excel 文件导入，或复制粘贴名单导入</view>
  <view class="card" wx:if="{{classes[idx].students.length}}"><view class="title">{{classes[idx].name}}学生</view>
   <view class="row" wx:for="{{classes[idx].students}}" wx:key="index"><text>{{item.no}} {{item.name}}</text><text class="warn" bindtap="delStudent" data-i="{{index}}">删除</text></view>

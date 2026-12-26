@@ -11,6 +11,8 @@
    </view>
   </view></scroll-view>
  </view>
+ <view class="card" wx:if="{{insight}}"><view class="title">智能提醒</view>
+  <view class="sub" style="white-space:pre-wrap">{{insight}}</view></view>
  <view class="card"><view class="title">临时课表（月考前）</view>
   <view class="sub">创建后在生效日期内自动显示临时课表，过期自动恢复原课表。生效期间点上面格子改的就是临时课表。</view>
   <input class="input" placeholder="名称，如 12月月考临时课表" bindinput="input" data-k="tempName"/>

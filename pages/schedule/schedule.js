@@ -1,12 +1,13 @@
-const D=require('../../utils/data.js');const store=require('../../utils/store.js');
+const D=require('../../utils/data.js');const store=require('../../utils/store.js');const INS=require('../../utils/insights.js');
 const CYCLE=['','23','24','23/24','背','班会'];
-Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:''},
+Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:''},
  onShow(){this.refresh();},
  refresh(){const s=store.load();let wd=new Date().getDay()-1;if(wd<0)wd=6;
   const today=new Date().toISOString().slice(0,10);
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
   this.setData({grid:temp?temp.grid:s.schedule,todayIdx:wd,temps:s.tempSchedules,
-   activeTemp:temp?temp.name:''});},
+   activeTemp:temp?temp.name:'',
+   insight:[(INS.nextClass(s)||{}).message,INS.leaveWarning(s).message,INS.swapSummary(s).message].filter(Boolean).join('\n')});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
  tapCell(e){const i=e.currentTarget.dataset.i,j=e.currentTarget.dataset.j;
   const s=store.load();const today=new Date().toISOString().slice(0,10);

@@ -3,6 +3,8 @@
   <view class="sub">按单元整理词汇、短语、语法，期中期末发给学生照着复习。</view>
   <picker range="{{units}}" value="{{unitIdx}}" bindchange="pickUnit"><view class="input">{{units[unitIdx]}}</view></picker>
   <view class="btn" bindtap="generate">生成提纲</view>
+  <input class="input" placeholder="薄弱知识点（可选，如 比较级,现在完成时）" bindinput="input"/>
+  <view class="btn2" bindtap="smartOutline">智能提纲（全册知识点·薄弱优先）</view>
  </view>
  <view class="card" wx:if="{{content}}"><text style="white-space:pre-wrap;line-height:1.7">{{content}}</text>
   <view class="btn" bindtap="exportDoc">导出Word</view><view class="btn2" bindtap="copy">复制文字</view></view>
