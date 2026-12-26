@@ -1,18 +1,22 @@
 <view class="wrap">
- <view class="card"><view class="title">调课 / 代课记录</view>
-  <picker mode="date" value="{{date}}" bindchange="input" data-k="date"><view class="input">日期：{{date}}</view></picker>
-  <input class="input" placeholder="第几节 / 班级，如 第3节 23班" bindinput="input" data-k="period"/>
-  <input class="input" placeholder="同事姓名" bindinput="input" data-k="colleague"/>
-  <view class="row"><text>类型</text><text><text class="tag" bindtap="setType" data-k="coverForOther">我替他代</text><text class="tag" bindtap="setType" data-k="coverForMe">他替我代</text></text></view>
-  <view class="btn" bindtap="add">记录</view>
- </view>
- <view class="card" wx:if="{{summary.length}}"><view class="title">欠课汇总（未结清）</view>
-  <view class="row" wx:for="{{summary}}" wx:key="colleague"><text>{{item.colleague}}</text><text>欠我{{item.oweMe}}节 / 我欠他{{item.iOwe}}节</text></view>
- </view>
- <view class="card" wx:if="{{list.length}}"><view class="title">记录</view>
-  <view class="row" wx:for="{{list}}" wx:key="id">
-   <text>{{item.date}} {{item.period}} {{item.type==='coverForOther'?'我替':'他替我代'}} {{item.colleague}}{{item.settled?'（已结清）':''}}</text>
-   <text><text wx:if="{{!item.settled}}" bindtap="settle" data-i="{{index}}">结清 </text><text class="warn" bindtap="del" data-i="{{index}}">删</text></text>
+  <view class="hero"><view class="eyebrow">调课代课</view><view class="h1">调课 / 代课记录</view><view class="subtitle">记录代课与欠课，结清一目了然。</view></view>
+  <view class="card">
+    <view class="label">日期</view>
+    <picker mode="date" value="{{date}}" bindchange="input" data-k="date"><view class="input picker-row"><text class="picker-text">日期：{{date}}</text><text class="picker-arrow">›</text></view></picker>
+    <view class="label">节次 / 班级</view>
+    <input class="input" placeholder="第几节 / 班级，如 第3节 23班" bindinput="input" data-k="period"/>
+    <view class="label">同事姓名</view>
+    <input class="input" placeholder="同事姓名" bindinput="input" data-k="colleague"/>
+    <view class="row"><text>类型</text><text><text class="tag" bindtap="setType" data-k="coverForOther">我替他代</text><text class="tag" bindtap="setType" data-k="coverForMe">他替我代</text></text></view>
+    <view class="btn" bindtap="add">记录</view>
   </view>
- </view>
+  <view class="card" wx:if="{{summary.length}}"><view class="title">欠课汇总（未结清）</view>
+    <view class="row" wx:for="{{summary}}" wx:key="colleague"><text class="grow">{{item.colleague}}</text><text>欠我{{item.oweMe}}节 / 我欠他{{item.iOwe}}节</text></view>
+  </view>
+  <view class="card" wx:if="{{list.length}}"><view class="title">记录</view>
+    <view class="row" wx:for="{{list}}" wx:key="id">
+      <text class="grow">{{item.date}} {{item.period}} {{item.type==='coverForOther'?'我替':'他替我代'}} {{item.colleague}}{{item.settled?'（已结清）':''}}</text>
+      <text><text wx:if="{{!item.settled}}" bindtap="settle" data-i="{{index}}">结清 </text><text class="warn" bindtap="del" data-i="{{index}}">删</text></text>
+    </view>
+  </view>
 </view>

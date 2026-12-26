@@ -1,1 +1,31 @@
-/* 页面样式见 app.wxss */
+/* TeachMate 苹果风统一（任务#2重交）：自包含；只改结构样式，不改 JS/绑定/字段 */
+page{background:#f5f5f7;color:#1d1d1f;font-size:32rpx;line-height:1.55;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+view,text,input,textarea,picker{box-sizing:border-box}
+.wrap{padding:40rpx 32rpx 72rpx;max-width:100%;overflow-x:hidden}
+.hero{padding:16rpx 8rpx 36rpx}
+.eyebrow{font-size:26rpx;font-weight:600;color:#0071e3;letter-spacing:2rpx;margin-bottom:12rpx}
+.h1{font-size:56rpx;font-weight:700;line-height:1.2;color:#1d1d1f;word-break:break-word}
+.subtitle{font-size:30rpx;color:#86868b;margin-top:14rpx;line-height:1.5;word-break:break-word}
+.card{background:#ffffff;border-radius:24rpx;padding:32rpx;margin-bottom:24rpx;box-shadow:0 4rpx 20rpx rgba(0,0,0,.04);overflow:hidden}
+.title{font-size:38rpx;font-weight:700;line-height:1.35;color:#1d1d1f;margin-bottom:16rpx;word-break:break-word}
+.sub{font-size:28rpx;color:#86868b;line-height:1.6;word-break:break-word;overflow-wrap:anywhere}
+.label{font-size:28rpx;font-weight:600;color:#1d1d1f;margin:24rpx 0 10rpx}
+.btn{background:#0071e3;color:#ffffff;border-radius:999rpx;padding:26rpx 32rpx;text-align:center;font-size:32rpx;font-weight:600;line-height:1.3;margin-top:24rpx;word-break:break-word}
+.btn2{background:#e8e8ed;color:#1d1d1f;border-radius:999rpx;padding:24rpx 32rpx;text-align:center;font-size:30rpx;font-weight:500;line-height:1.3;margin-top:16rpx;word-break:break-word}
+.btn:active,.btn2:active{opacity:.7;transform:scale(.98)}
+.input{display:flex;align-items:center;width:100%;max-width:100%;background:#f5f5f7;border:none;border-radius:16rpx;padding:0 24rpx;margin:12rpx 0 20rpx;min-height:96rpx;height:96rpx;line-height:96rpx;font-size:32rpx;color:#1d1d1f}
+input.input{display:block}
+.textarea{display:block;width:100%;max-width:100%;background:#f5f5f7;border:none;border-radius:16rpx;padding:24rpx;margin:12rpx 0 20rpx;min-height:220rpx;font-size:30rpx;line-height:1.65;color:#1d1d1f}
+.textarea.big{font-size:40rpx;line-height:1.8}
+picker{display:block;width:100%}
+.picker-row{display:flex;align-items:center;justify-content:space-between;gap:16rpx}
+.picker-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picker-arrow{flex:none;color:#86868b;font-size:36rpx}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20rpx;padding:22rpx 0;border-bottom:2rpx solid #f0f0f2;word-break:break-word;overflow-wrap:anywhere}
+.row:last-child{border-bottom:none}
+.grow{flex:1;min-width:0}
+.tag{display:inline-block;background:#e8f2fe;color:#0071e3;border-radius:999rpx;padding:10rpx 24rpx;font-size:28rpx;font-weight:500;margin:0 12rpx 12rpx 0}
+.warn{flex:none;color:#ff3b30;font-size:28rpx;padding:12rpx 4rpx 12rpx 16rpx}
+.empty{background:#ffffff;border-radius:24rpx;padding:56rpx 40rpx;text-align:center;color:#86868b;font-size:30rpx;line-height:1.6;margin-bottom:24rpx;word-break:break-word}
+.empty-title{font-size:34rpx;font-weight:600;color:#1d1d1f;margin-bottom:10rpx}
+.prewrap{white-space:pre-wrap;line-height:1.7;word-break:break-word;overflow-wrap:anywhere}

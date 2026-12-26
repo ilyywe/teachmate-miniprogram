@@ -70,18 +70,42 @@ function composeSmart(opts){
 }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br/>'); }
 function paperToHtml(paper,meta,withAns){
-  meta=meta||{}; let no=0; let h='<html><head><meta charset="utf-8"><style>body{font-family:SimSun,serif;font-size:14pt;line-height:1.7}h1{text-align:center;font-size:18pt}h2{font-size:15pt}.c{text-align:center}.opt{margin-left:2em}</style></head><body>';
+  meta=meta||{}; let no=0;
+  let h='<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>'
+    +'@page{size:A4;margin:2cm 1.8cm}body{font-family:SimSun,serif;font-size:12pt;line-height:1.6}'
+    +'h1{text-align:center;font-size:16pt;margin:0 0 6pt}h2{font-size:12pt;margin:14pt 0 6pt}'
+    +'.c{text-align:center}.opt{margin:2pt 0 8pt 2em}table{border-collapse:collapse;margin:4pt 0 8pt 2em}'
+    +'td{padding:2pt 18pt 2pt 0;font-size:12pt;vertical-align:top}p{margin:4pt 0;text-align:justify}'
+    +'</style></head><body>';
   h+='<h1>初二英语限时训练</h1><p class="c">命制人：'+esc(meta.maker||'____')+'　考查范围：'+esc(meta.range||paper.report.units.join('、'))+'　使用时间：40mins　审核人：'+esc(meta.reviewer||'____')+'</p>';
-  paper.sections.forEach(sec=>{ h+='<h2>'+sec.title+'（'+sec.desc+'）</h2>';
-    sec.blocks.forEach(b=>{ if(b.title)h+='<p><b>'+esc(b.title)+'</b></p>';
-      if(b.text)h+='<p>'+esc(b.text)+'</p>';
-      b.qs.forEach(q=>{ no++; h+='<p>'+no+'. '+esc(q.s)+'</p>';
-        if(q.o&&q.o.length)h+='<p class="opt">'+q.o.map((o,i)=>'ABCDEFG'[i]+'. '+esc(o)).join('　　')+'</p>'; });
-    }); });
+  const LET='ABCDEFG';
+  paper.sections.forEach(sec=>{
+    h+='<h2>'+sec.title.replace(/^[一二三四五]、/,'')+'（'+sec.desc+'）</h2>';
+    sec.blocks.forEach((b,bi)=>{
+      if(sec.key==='reading') h+='<p><b>'+LET[bi]+'</b></p>';
+      else if(b.title) h+='<p><b>'+esc(b.title)+'</b></p>';
+      if(b.text) h+='<p>'+esc(b.text).replace(/__(\d+)__/g,'<u>　$1　</u>')+'</p>';
+      b.qs.forEach(q=>{ no++;
+        const stem=(q.s||'').trim();
+        const isBlank=/^第\d+空$/.test(stem);
+        if(q.o&&q.o.length){
+          if(sec.key==='cloze'){
+            h+='<table><tr><td>（　）'+no+'．</td>'+q.o.map((o,i)=>'<td>'+LET[i]+'．'+esc(o)+'</td>').join('')+'</tr></table>';
+          }else{
+            h+='<p>（　）'+no+'．'+esc(stem)+'</p>';
+            h+='<p class="opt">'+q.o.map((o,i)=>LET[i]+'．'+esc(o)).join('　　　　')+'</p>';
+          }
+        }else if(!isBlank){
+          h+='<p>'+no+'．'+esc(stem)+'</p>';
+        }
+      });
+    });
+  });
   if(withAns){ no=0; h+='<h1>参考答案与解析</h1>';
-    paper.sections.forEach(sec=>{ h+='<h2>'+sec.title+'</h2>';
-      sec.blocks.forEach(b=>b.qs.forEach(q=>{ no++;
-        h+='<p>'+no+'. '+esc(q.a)+(q.p?'（'+esc(q.p)+'）':'')+'</p>'; })); }); }
+    paper.sections.forEach(sec=>{ h+='<h2>'+sec.title+'</h2><p>';
+      const parts=[];
+      sec.blocks.forEach(b=>b.qs.forEach(q=>{ no++; parts.push(no+'．'+esc(q.a)+(q.p?'（'+esc(q.p)+'）':'')); }));
+      h+=parts.join('　　')+'</p>'; }); }
   return h+'</body></html>';
 }
 module.exports={ BANK, UNIT_KEYS, SECTIONS, composeSmart, paperToHtml };

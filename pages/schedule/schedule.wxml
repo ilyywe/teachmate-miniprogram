@@ -1,7 +1,7 @@
 <view class="wrap">
  <view class="card"><view class="title">课表{{activeTemp?'（临时：'+activeTemp+'）':''}}</view>
-  <view class="sub">按截图预置23/24班课表，请核对。点任意格子可修改（空→23→24→23/24→背→班会）。左右滑动看全周。</view>
-  <scroll-view scroll-x="true"><view style="width:1066rpx">
+  <view class="sub">点格子修改：空→23→24→合班→背诵→班会。</view>
+  <view>
    <view class="sched-head"><view class="sched-corner">节次</view>
     <view wx:for="{{weekdays}}" wx:key="*this" class="sched-day {{index===todayIdx?'today':''}}">{{item}}</view></view>
    <view wx:for="{{periods}}" wx:key="index" wx:for-item="p" wx:for-index="i" class="sched-row">
@@ -10,7 +10,7 @@
      <view class="chip {{v==='23'?'c23':v==='24'?'c24':v==='23/24'?'cboth':v?'cother':''}}">{{v||'·'}}</view>
     </view>
    </view>
-  </view></scroll-view>
+  </view>
  </view>
  <view class="card" wx:if="{{insight}}"><view class="title">智能提醒</view>
   <view class="sub" style="white-space:pre-wrap">{{insight}}</view></view>

@@ -1,12 +1,23 @@
 <view class="wrap">
- <view class="card"><view class="title">数据备份</view>
-  <view class="sub">全部数据只存在本机。换手机或清缓存前先备份。备份文件含学生姓名成绩，请勿公开分享。</view>
+ <view class="hero">
+  <view class="eyebrow">我的</view><view class="h1">我的</view>
+  <view class="subtitle">数据只存在这台手机上</view><view class="small" wx:if="{{storageText}}">{{storageText}}</view>
+ </view>
+ <view class="card">
+  <view class="title">备份</view>
+  <view class="sub">换手机或清缓存前先导出一份。备份含学生姓名和成绩，请勿公开分享。</view>
   <view class="btn" bindtap="backup">导出备份文件</view>
-  <textarea class="textarea" placeholder="把备份文件内容粘贴到这里恢复" bindinput="input"></textarea>
+ </view>
+ <view class="card">
+  <view class="title">恢复</view>
+  <view class="sub">把备份文件内容粘贴到下面，恢复会覆盖当前全部数据。</view>
+  <textarea class="textarea" placeholder="粘贴备份内容" bindinput="input"></textarea>
   <view class="btn2" bindtap="restore">从粘贴内容恢复</view>
+ </view>
+ <view class="card">
+  <view class="title warn">危险操作</view>
+  <view class="sub">清空后班级、成绩、课表等全部删除，无法找回。</view>
   <view class="btn-warn" bindtap="clearAll">清空全部数据</view>
  </view>
- <view class="card"><view class="title">其他入口</view>
- </view>
- <view class="sub">初中英语教师工作台 · 本地版 · 不注册不上云</view>
+ <view class="foot">初中英语教师工作台 · 本地版 · 不注册不上云</view>
 </view>

@@ -1,9 +1,10 @@
-const D=require('../../utils/data.js');const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js');const SE=require('../../utils/smartExam.js');
+const D=require('../../utils/data.js');const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js');const SE=require('../../utils/smartExam.js');const store=require('../../utils/store.js');
 Page({data:{units:D.UNITS.map(u=>u.name+' '+u.title),unitIdx:1,content:'',weak:''},
+ onShow(){const s=store.load();if(!this.data.weak&&(s.weakPoints||[]).length)this.setData({weak:s.weakPoints.join(',')});},
  pickUnit(e){this.setData({unitIdx:+e.detail.value});},
  generate(){const unit=D.UNITS[this.data.unitIdx];
   if(!unit.words.length){wx.showToast({title:'该单元内容待补充',icon:'none'});return;}
-  this.setData({content:A.reviewOutline(unit)});},
+  this.setData({content:A.reviewOutline(unit)});wx.showToast({title:'提纲已生成'});},
  input(e){this.setData({weak:e.detail.value});},
  smartOutline(){const weak=this.data.weak.split(/[,，、\s]+/).filter(Boolean);
   const freq={};Object.keys(SE.BANK).forEach(k=>{const s=SE.BANK[k].sections;

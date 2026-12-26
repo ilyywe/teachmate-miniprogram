@@ -13,7 +13,10 @@ function defaultState(){
     leaves: [],       // {id,date,type:'temp'|'half',hours,reason}
     leaveConfig: { maxTimes:4, maxHoursEach:2, halfDayFee:50, tempOverFee:0 },
     swaps: [],        // {id,date,period,colleague,type,settled,note}
-    savedExams: []    // 组题存档 {id,range,seed,createdAt}
+    savedExams: [],   // 组题存档 {id,range,ids,createdAt}
+    criticalSnapshots: [], // 临界生快照（统筹定：新集合，跨次跟进过线）
+    weakPoints: [],   // 成绩分析薄弱知识点，自动预填组题/提纲（可改）
+    weakUpdatedAt: 0
   };
 }
 function load(){

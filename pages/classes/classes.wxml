@@ -1,21 +1,24 @@
 <view class="wrap">
- <view class="card"><view class="title">班级名单</view>
-  <view class="sub">已预置23班、24班。点“从Excel文件导入”直接选 .xlsx 名单（老 .xls 请另存为 .xlsx）；也可以复制粘贴导入（学号 姓名，每行一人）。姓名只存本机。</view>
-  <picker range="{{classes}}" range-key="name" value="{{idx}}" bindchange="pick"><view class="input">{{classes[idx].name}}（{{classes[idx].students.length}}人）</view></picker>
-  <textarea class="textarea" placeholder="粘贴名单，每行一人" bindinput="input" data-k="paste"></textarea>
-  <view class="btn" bindtap="importExcel">从Excel文件导入名单（.xlsx）</view>
-  <view class="btn2" bindtap="importRoster">粘贴内容导入到{{classes[idx].name}}</view>
-  <input class="input" placeholder="新班级名称" bindinput="input" data-k="newClass"/>
-  <view class="btn2" bindtap="addClass">添加班级</view>
-  <view class="btn2" bindtap="exportCsv">导出名单CSV</view>
- </view>
- <view class="card"><view class="title">智能分组与座位</view>
-  <view class="sub">按最近一次成绩蛇形均衡分组、同桌互助搭配；没有成绩时按名单顺序。</view>
-  <view class="btn" bindtap="makeGroups">智能均衡分组</view>
-  <view wx:if="{{groupText}}" class="sub" style="white-space:pre-wrap">{{groupText}}</view>
- </view>
- <view class="empty" wx:if="{{!classes[idx].students.length}}">还没有学生名单<br/>选 Excel 文件导入，或复制粘贴名单导入</view>
- <view class="card" wx:if="{{classes[idx].students.length}}"><view class="title">{{classes[idx].name}}学生</view>
-  <view class="row" wx:for="{{classes[idx].students}}" wx:key="index"><text>{{item.no}} {{item.name}}</text><text class="warn" bindtap="delStudent" data-i="{{index}}">删除</text></view>
- </view>
+  <view class="hero"><view class="eyebrow">班级</view><view class="h1">班级名单</view><view class="subtitle">选Excel导入，或粘贴名单（每行一人）。只存本机。</view></view>
+  <view class="card">
+    <view class="label">班级</view>
+    <picker range="{{classes}}" range-key="name" value="{{idx}}" bindchange="pick"><view class="input picker-row"><text class="picker-text">{{classes[idx].name}}（{{classes[idx].students.length}}人）</text><text class="picker-arrow">›</text></view></picker>
+    <view class="label">粘贴名单</view>
+    <textarea class="textarea" placeholder="粘贴名单，每行一人" bindinput="input" data-k="paste"></textarea>
+    <view class="btn" bindtap="importExcel">从Excel文件导入名单（.xlsx）</view>
+    <view class="btn2" bindtap="importRoster">粘贴内容导入到{{classes[idx].name}}</view>
+    <view class="label">新班级</view>
+    <input class="input" placeholder="新班级名称" bindinput="input" data-k="newClass"/>
+    <view class="btn2" bindtap="addClass">添加班级</view>
+    <view class="btn2" bindtap="exportCsv">导出名单CSV</view>
+  </view>
+  <view class="card"><view class="title">智能分组与座位</view>
+    <view class="sub">按最近成绩均衡分组；没成绩时按名单顺序。</view>
+    <view class="btn" bindtap="makeGroups">智能均衡分组</view>
+    <view wx:if="{{groupText}}" class="sub prewrap" style="white-space:pre-wrap">{{groupText}}</view>
+  </view>
+  <view class="empty" wx:if="{{!classes[idx].students.length}}"><view class="empty-title">还没有学生名单</view><view>选 Excel 文件导入，或复制粘贴名单导入</view></view>
+  <view class="card" wx:if="{{classes[idx].students.length}}"><view class="title">{{classes[idx].name}}学生</view>
+    <view class="row" wx:for="{{classes[idx].students}}" wx:key="index"><text class="grow">{{item.no}} {{item.name}}</text><text class="warn" bindtap="delStudent" data-i="{{index}}">删除</text></view>
+  </view>
 </view>

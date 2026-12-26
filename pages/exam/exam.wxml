@@ -1,25 +1,77 @@
 <view class="wrap">
- <view class="card"><view class="title">全智能组题</view>
-  <view class="sub">初二上下册20单元题库。学校模板：完形10×1、阅读15×2、任务型5×2、词语运用15×1、补全对话5×2，满分75分，40分钟。点选单元（可多选，多选时智能混组）。</view>
-  <view class="grid">
-   <view class="cell" wx:for="{{units}}" wx:key="key" bindtap="toggleUnit" data-i="{{index}}"
-    style="{{item.sel?'background:#0071e3;color:#fff;font-weight:bold':''}};font-size:28rpx;padding:22rpx 0">{{item.label}}</view>
+ <view class="hero"><view class="eyebrow">智能组题</view><view class="h1">智能组题</view>
+  <view class="subtitle">初二上下册 20 单元 · 按学校模板出卷 · 75 分 · 40 分钟</view></view>
+ <view class="card"><view class="title">选单元（可多选混组）</view>
+  <view wx:for="{{unitGroups}}" wx:key="term" wx:for-item="g">
+   <view class="group-head"><text class="h3">{{g.name}}</text>
+    <view class="group-actions">
+     <text bindtap="selectGroup" data-term="{{g.term}}" data-on="1">全选</text>
+     <text bindtap="selectGroup" data-term="{{g.term}}" data-on="0">清空</text>
+    </view></view>
+   <view class="chips">
+    <view class="chip {{item.sel?'on':''}}" wx:for="{{g.items}}" wx:key="key" bindtap="toggleUnit" data-i="{{item.i}}">{{item.label}}</view>
+   </view>
   </view>
-  <picker range="{{diffNames}}" value="{{diffIdx}}" bindchange="pickDiff"><view class="input">难度配比：{{diffNames[diffIdx]}}</view></picker>
-  <input class="input" placeholder="薄弱知识点加重（可选，如 比较级,现在完成时）" bindinput="input" data-k="weak"/>
-  <view class="row"><text>避开近期用过的题</text><switch checked="{{avoidRecent}}" bindchange="toggleAvoid" color="#0071e3"/></view>
-  <input class="input" placeholder="命制人" bindinput="input" data-k="maker"/>
-  <input class="input" placeholder="审核人" bindinput="input" data-k="reviewer"/>
+  <view class="label">难度配比</view>
+  <view class="segmented">
+   <view class="seg-item {{diffIdx===index?'seg-on':''}}" wx:for="{{diffs}}" wx:key="name" bindtap="pickDiffSeg" data-i="{{index}}">{{item.name}}</view>
+  </view>
+  <view class="small">{{diffs[diffIdx].desc}}</view>
+  <view class="fold-head" bindtap="toggleFold">
+   <text class="h3">组卷参数</text><text class="fold-arrow">{{foldParams?'收起 ∧':'展开 ∨'}}</text>
+  </view>
+  <view wx:if="{{foldParams}}">
+   <view class="label">薄弱知识点加重（成绩分析自动带入，可改）</view>
+   <input class="input" placeholder="如 比较级,现在完成时" value="{{weak}}" bindinput="input" data-k="weak"/>
+   <view class="row"><text>避开近期用过的题</text><switch checked="{{avoidRecent}}" bindchange="toggleAvoid" color="#0071e3"/></view>
+   <view class="label">命制人</view>
+   <input class="input" placeholder="命制人" value="{{maker}}" bindinput="input" data-k="maker"/>
+   <view class="label">审核人</view>
+   <input class="input" placeholder="审核人" value="{{reviewer}}" bindinput="input" data-k="reviewer"/>
+  </view>
   <view class="btn" bindtap="compose">智能组一套</view>
-  <view class="sub">{{summary}}</view>
+  <view class="sub" wx:if="{{summary}}">{{summary}}</view>
  </view>
  <view class="card" wx:if="{{report}}"><view class="title">组卷报告</view>
+  <view class="overview">
+   <view class="overview-box"><view class="overview-num">{{report.questionTotal}}</view><view class="overview-label">题量</view></view>
+   <view class="overview-box"><view class="overview-num">{{report.total}}</view><view class="overview-label">满分</view></view>
+   <view class="overview-box"><view class="overview-num">{{report.recentRepeat}}</view><view class="overview-label">与近期重复</view></view>
+  </view>
   <view class="row"><text>覆盖单元</text><text>{{report.units}}</text></view>
-  <view class="row" wx:for="{{report.difficulty}}" wx:key="label"><text>难度·{{item.label}}</text><text>{{item.count}}题（{{item.pct}}%）</text></view>
-  <view class="sub" style="margin-top:12rpx">知识点覆盖（{{report.knowledge.length}}个）：{{report.knowledge}}</view>
-  <view class="row" wx:for="{{sections}}" wx:key="key"><text>{{item.title}}</text><text>{{item.desc}}</text></view>
+  <view class="bar-row" wx:for="{{report.difficulty}}" wx:key="label">
+   <text class="bar-k">{{item.label}}</text>
+   <view class="bar-track"><view class="bar-fill {{item.barClass}}" style="width:{{item.pct}}%"></view></view>
+   <text class="bar-v">{{item.count}}题 {{item.pct}}%</text>
+  </view>
+  <view class="label">知识点覆盖（{{report.knowledge.length}}个）</view>
+  <view class="tagcloud"><text class="tag" wx:for="{{report.knowledge}}" wx:key="*this">{{item}}</text></view>
  </view>
- <view class="btn" bindtap="exportDoc" data-ans="0">导出Word试卷（学生版）</view>
- <view class="btn2" bindtap="exportDoc" data-ans="1">导出Word（含答案解析）</view>
- <view class="sub">月考模板待提供样本后加入；导出文件可发到电脑打印。只选一个单元时为该单元整套题，难度/避开近期在多单元混组时效果最明显。</view>
+ <view class="card" wx:if="{{previewSections.length}}"><view class="title">试卷预览（学生版）</view>
+  <view class="sub">先看一遍组了什么题，再导出。导出 Word 与学校模板版式一致（B4 横版两栏）。</view>
+  <view class="preview-sec" wx:for="{{previewSections}}" wx:key="key" wx:for-item="sec" wx:for-index="si">
+   <view class="fold-head" bindtap="togglePreviewSec" data-i="{{si}}">
+    <text class="h3">{{sec.title}}（{{sec.desc}}）</text>
+    <text class="fold-arrow">{{sec.open?'收起 ∧':'展开 ∨'}}</text>
+   </view>
+   <view wx:if="{{sec.open}}">
+    <view wx:for="{{sec.blocks}}" wx:key="index" wx:for-item="b">
+     <view class="h3" wx:if="{{b.label}}" style="text-align:center;margin:16rpx 0">{{b.label}}</view>
+     <view class="passage" wx:if="{{b.text}}">{{b.text}}</view>
+     <view wx:for="{{b.qs}}" wx:key="no" wx:for-item="q">
+      <view class="q-stem" wx:if="{{q.stem}}">{{q.no}}. {{q.stem}}</view>
+      <view class="q-opts" wx:if="{{q.options.length}}">
+       <view class="q-opt" wx:for="{{q.options}}" wx:key="*this" wx:for-item="op">{{op}}</view>
+      </view>
+     </view>
+    </view>
+   </view>
+  </view>
+  <view class="btn" bindtap="exportDoc" data-ans="0">导出学生版 Word</view>
+  <view class="btn-row">
+   <view class="btn2" bindtap="exportDoc" data-ans="1">导出含答案版</view>
+   <view class="btn2" bindtap="compose">换一套</view>
+  </view>
+  <view class="sub">导出后发到电脑打印。选多个单元时，难度和避开近期效果最明显。</view>
+ </view>
 </view>

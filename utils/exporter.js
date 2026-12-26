@@ -1,4 +1,18 @@
-// 导出：Word用HTML .doc文件分享；CSV/JSON同理。失败时复制到剪贴板兜底
+// 导出：试卷真 .docx（二进制）/ 报告 .doc / CSV / JSON 文件分享；文本失败时复制兜底
+function shareBinaryFile(filename, bytes){
+  if (typeof wx === 'undefined' || !wx.getFileSystemManager){
+    return Promise.reject(new Error('当前环境不支持文件分享'));
+  }
+  const fs = wx.getFileSystemManager();
+  const path = wx.env.USER_DATA_PATH + '/' + filename;
+  const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+  return new Promise((resolve,reject)=>{
+    fs.writeFile({ filePath:path, data:data,
+      success(){ wx.shareFileMessage({ filePath:path, fileName:filename,
+        success:()=>resolve(path), fail:reject }); },
+      fail:reject });
+  });
+}
 function shareTextFile(filename, content){
   if (typeof wx === 'undefined' || !wx.getFileSystemManager){
     return Promise.reject(new Error('当前环境不支持文件分享'));
@@ -24,4 +38,4 @@ function textToDocHtml(title, text){
 function rowsToCsv(rows){
   return '﻿' + rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
 }
-module.exports = { shareTextFile, copyText, textToDocHtml, rowsToCsv };
+module.exports = { shareTextFile, shareBinaryFile, copyText, textToDocHtml, rowsToCsv };
