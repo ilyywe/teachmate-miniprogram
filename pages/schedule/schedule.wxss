@@ -1,1 +1,15 @@
-/* 页面样式见 app.wxss */
+.sched-head{display:flex;align-items:center;padding:8rpx 0 20rpx}
+.sched-corner{width:170rpx;flex-shrink:0;font-size:26rpx;color:#86868b}
+.sched-day{width:128rpx;flex-shrink:0;text-align:center;font-size:28rpx;color:#86868b;font-weight:500}
+.sched-day.today{color:#0071e3;font-weight:700}
+.sched-row{display:flex;align-items:stretch;border-top:1rpx solid #f0f0f2;padding:14rpx 0}
+.sched-period{width:170rpx;flex-shrink:0;padding-right:12rpx}
+.sched-pname{font-size:30rpx;font-weight:600}
+.sched-ptime{font-size:24rpx;color:#86868b;margin-top:4rpx}
+.sched-cell{width:128rpx;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.chip{min-width:76rpx;padding:14rpx 10rpx;border-radius:16rpx;text-align:center;font-size:30rpx;font-weight:600;background:#f5f5f7;color:#c7c7cc}
+.chip.c23{background:#e8f2fe;color:#0071e3}
+.chip.c24{background:#ffeef0;color:#ff2d55}
+.chip.cboth{background:#f3e8fd;color:#af52de}
+.chip.cother{background:#fff4e0;color:#ff9500}
+.sched-cell.today .chip{outline:3rpx solid #0071e3}
