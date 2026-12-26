@@ -1,0 +1,25 @@
+<view class="wrap">
+ <view class="card"><view class="title">限时训练组题</view>
+  <view class="sub">学校模板：完形10×1、阅读15×2、任务型5×2、词语运用15×1、补全对话5×2，满分75分，40分钟。内置自编题库（Unit5-8，可选范围）。</view>
+  <picker range="{{rangeOptions}}" value="{{rangeIdx}}" bindchange="pickRange"><view class="input">考查范围：{{rangeOptions[rangeIdx]}}</view></picker>
+  <input class="input" placeholder="命制人" bindinput="input" data-k="maker"/>
+  <input class="input" placeholder="审核人" bindinput="input" data-k="reviewer"/>
+  <view class="btn" bindtap="compose">换一套题（自动避开上一套）</view>
+  <view class="sub">只换一种题型：</view>
+  <view class="grid">
+   <view class="cell" bindtap="replace" data-k="cloze">换完形</view>
+   <view class="cell" bindtap="replace" data-k="readingA">换阅读A</view>
+   <view class="cell" bindtap="replace" data-k="readingB">换阅读B</view>
+   <view class="cell" bindtap="replace" data-k="readingC">换阅读C</view>
+   <view class="cell" bindtap="replace" data-k="readingD">换阅读D</view>
+   <view class="cell" bindtap="replace" data-k="task">换任务型</view>
+   <view class="cell" bindtap="replace" data-k="word">换词语运用</view>
+   <view class="cell" bindtap="replace" data-k="dialogue">换补全对话</view>
+  </view>
+  <view class="sub">{{summary}}</view>
+  <view class="row" wx:for="{{sections}}" wx:key="title"><text>{{item.title}}</text><text>{{item.desc}}</text></view>
+ </view>
+ <view class="btn" bindtap="exportDoc" data-ans="0">导出Word试卷（学生版）</view>
+ <view class="btn2" bindtap="exportDoc" data-ans="1">导出Word（含答案）</view>
+ <view class="sub">月考模板待提供样本后加入；导出文件可发到电脑打印。</view>
+</view>

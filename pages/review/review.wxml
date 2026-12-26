@@ -1,0 +1,9 @@
+<view class="wrap">
+ <view class="card"><view class="title">复习提纲</view>
+  <view class="sub">按单元整理词汇、短语、语法，期中期末发给学生照着复习。</view>
+  <picker range="{{units}}" value="{{unitIdx}}" bindchange="pickUnit"><view class="input">{{units[unitIdx]}}</view></picker>
+  <view class="btn" bindtap="generate">生成提纲</view>
+ </view>
+ <view class="card" wx:if="{{content}}"><text style="white-space:pre-wrap;line-height:1.7">{{content}}</text>
+  <view class="btn" bindtap="exportDoc">导出Word</view><view class="btn2" bindtap="copy">复制文字</view></view>
+</view>

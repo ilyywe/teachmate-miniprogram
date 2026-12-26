@@ -1,0 +1,14 @@
+<view class="wrap">
+ <view class="card"><view class="title">数据备份</view>
+  <view class="sub">全部数据只存在本机。换手机或清缓存前先备份。备份文件含学生姓名成绩，请勿公开分享。</view>
+  <view class="btn" bindtap="backup">导出备份文件</view>
+  <textarea class="textarea" placeholder="把备份文件内容粘贴到这里恢复" bindinput="input"></textarea>
+  <view class="btn2" bindtap="restore">从粘贴内容恢复</view>
+  <view class="btn-warn" bindtap="clearAll">清空全部数据</view>
+ </view>
+ <view class="card"><view class="title">其他入口</view>
+  <view class="row" bindtap="placeholder" data-t="student"><text>学生端</text><text class="sub">后续开放 ›</text></view>
+  <view class="row" bindtap="placeholder" data-t="subject"><text>其他科目</text><text class="sub">后续开放 ›</text></view>
+ </view>
+ <view class="sub">初中英语教师工作台 · 本地版 · 不注册不上云</view>
+</view>

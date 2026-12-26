@@ -1,0 +1,18 @@
+const D=require('../../utils/data.js');const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js');const store=require('../../utils/store.js');
+Page({data:{units:D.UNITS.map(u=>u.name+' '+u.title),unitIdx:1,kind:'lesson',content:'',big:false,archives:[]},
+ onShow(){this.refresh();},
+ refresh(){const s=store.load();this.setData({archives:s.lessons});},
+ pickUnit(e){this.setData({unitIdx:+e.detail.value});},
+ setKind(e){this.setData({kind:e.currentTarget.dataset.k});},
+ generate(){const unit=D.UNITS[this.data.unitIdx];
+  if(!unit.words.length){wx.showToast({title:'该单元内容待补充',icon:'none'});return;}
+  this.setData({content:A.lessonDraft(unit,this.data.kind)});},
+ input(e){this.setData({content:e.detail.value});},
+ toggleBig(){this.setData({big:!this.data.big});},
+ save(){if(!this.data.content)return;const s=store.load();const unit=D.UNITS[this.data.unitIdx];
+  s.lessons.unshift({id:store.uid(),title:unit.name+' '+(this.data.kind==='lesson'?'教案':'教研笔记'),
+   kind:this.data.kind,content:this.data.content,createdAt:Date.now()});store.save(s);
+  wx.showToast({title:'已存档'});this.refresh();},
+ open(e){const item=this.data.archives[e.currentTarget.dataset.i];this.setData({content:item.content});},
+ del(e){const s=store.load();s.lessons.splice(e.currentTarget.dataset.i,1);store.save(s);this.refresh();},
+ exportDoc(){E.shareTextFile('教案教研.doc',E.textToDocHtml('教案/教研草稿',this.data.content)).catch(()=>E.copyText(this.data.content));}});

@@ -1,0 +1,25 @@
+<view class="wrap">
+ <view class="card" wx:if="{{summary}}"><view class="title">本月临时假</view>
+  <view class="row"><text>已请 / 还剩</text><text>{{summary.tempCount}}次 / {{summary.remainTimes}}次（每月最多4次）</text></view>
+  <view class="row"><text>临时假总时长</text><text>{{summary.tempHours}}小时（每次最多2小时）</text></view>
+  <view class="row"><text>半天假</text><text>{{summary.halfCount}}次</text></view>
+  <view class="row"><text>预计扣款</text><text class="{{summary.deduction?'warn':''}}">{{summary.deduction}}元</text></view>
+  <view class="sub" wx:if="{{summary.over}}">已超额，超额部分按扣费标准扣钱。</view>
+ </view>
+ <view class="card"><view class="title">记一次请假</view>
+  <picker mode="date" value="{{date}}" bindchange="input" data-k="date"><view class="input">日期：{{date}}</view></picker>
+  <view class="row"><text>类型</text><text><text class="tag" bindtap="setType" data-k="temp">临时假</text><text class="tag" bindtap="setType" data-k="half">半天假</text></text></view>
+  <input class="input" type="digit" placeholder="时长（小时）" value="{{hours}}" bindinput="input" data-k="hours"/>
+  <input class="input" placeholder="原因（可选）" bindinput="input" data-k="reason"/>
+  <view class="btn" bindtap="add">记录（超额会先提醒）</view>
+ </view>
+ <view class="card"><view class="title">扣费标准</view>
+  <view class="sub">半天假默认扣50元；临时假超额扣多少待确认后填写，填0表示只提醒不算钱。</view>
+  <input class="input" type="digit" placeholder="半天扣（元）" value="{{halfDayFee}}" bindinput="input" data-k="halfDayFee"/>
+  <input class="input" type="digit" placeholder="临时假超额每次扣（元）" value="{{tempOverFee}}" bindinput="input" data-k="tempOverFee"/>
+  <view class="btn2" bindtap="saveConfig">保存标准</view>
+ </view>
+ <view class="card" wx:if="{{list.length}}"><view class="title">记录</view>
+  <view class="row" wx:for="{{list}}" wx:key="id"><text>{{item.date}} {{item.type==='temp'?'临时假':'半天假'}} {{item.hours}}小时 {{item.reason}}</text><text class="warn" bindtap="del" data-i="{{index}}">删</text></view>
+ </view>
+</view>

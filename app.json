@@ -1,0 +1,49 @@
+{
+ "pages": [
+  "pages/home/home",
+  "pages/exam/exam",
+  "pages/scores/scores",
+  "pages/lesson/lesson",
+  "pages/review/review",
+  "pages/classes/classes",
+  "pages/schedule/schedule",
+  "pages/leave/leave",
+  "pages/swap/swap",
+  "pages/mine/mine",
+  "pages/placeholder/placeholder"
+ ],
+ "window": {
+  "navigationBarTitleText": "英语教师工作台",
+  "navigationBarBackgroundColor": "#2f6f4e",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f6f6f2"
+ },
+ "tabBar": {
+  "color": "#666666",
+  "selectedColor": "#2f6f4e",
+  "list": [
+   {
+    "pagePath": "pages/home/home",
+    "text": "首页"
+   },
+   {
+    "pagePath": "pages/exam/exam",
+    "text": "组题"
+   },
+   {
+    "pagePath": "pages/scores/scores",
+    "text": "成绩"
+   },
+   {
+    "pagePath": "pages/schedule/schedule",
+    "text": "课表"
+   },
+   {
+    "pagePath": "pages/mine/mine",
+    "text": "我的"
+   }
+  ]
+ },
+ "style": "v2",
+ "sitemapLocation": "sitemap.json"
+}

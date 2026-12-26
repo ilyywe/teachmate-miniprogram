@@ -1,0 +1,8 @@
+<view class="wrap">
+ <view class="card"><view class="title">今天 {{today}}</view>
+  <view wx:if="{{lessons.length}}"><view class="row" wx:for="{{lessons}}" wx:key="*this"><text>{{item}}</text></view></view>
+  <view wx:else class="sub">今天没有课</view>
+  <view class="sub" style="margin-top:12rpx">{{leaveText}}</view></view>
+ <view class="grid"><view class="cell" wx:for="{{entries}}" wx:key="t" bindtap="go" data-u="{{item.u}}">{{item.t}}</view></view>
+ <view class="sub" style="text-align:center;margin-top:16rpx">数据只存在本机，不上云</view>
+</view>

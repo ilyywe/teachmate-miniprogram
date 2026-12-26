@@ -1,0 +1,2 @@
+<view class="wrap"><view class="card"><view class="title">后续开放</view>
+<view class="sub">{{text}}</view><view class="btn" bindtap="back">返回</view></view></view>

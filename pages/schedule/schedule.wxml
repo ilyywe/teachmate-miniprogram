@@ -1,0 +1,22 @@
+<view class="wrap">
+ <view class="card"><view class="title">课表{{activeTemp?'（临时：'+activeTemp+'）':''}}</view>
+  <view class="sub">按截图预置23/24班课表，请核对。点任意格子可修改（空→23→24→23/24→背→班会）。左右滑动看全周。</view>
+  <scroll-view scroll-x="true"><view style="width:1100rpx">
+   <view style="display:flex;font-weight:bold"><view style="width:180rpx">节次</view>
+    <view wx:for="{{weekdays}}" wx:key="*this" style="width:128rpx;text-align:center;{{index===todayIdx?'color:#2f6f4e':''}}">{{item}}</view></view>
+   <view wx:for="{{periods}}" wx:key="index" wx:for-item="p" wx:for-index="i" style="display:flex;border-top:1rpx solid #eee;padding:10rpx 0">
+    <view style="width:180rpx">{{p[0]}}<view class="sub">{{p[1]}}</view></view>
+    <view wx:for="{{grid[i]}}" wx:key="index" wx:for-item="v" wx:for-index="j" bindtap="tapCell" data-i="{{i}}" data-j="{{j}}"
+     style="width:128rpx;text-align:center;{{j===todayIdx?'background:#e7f2ea;':''}}{{v==='23'?'color:#2f6f4e;font-weight:bold':v==='24'?'color:#b5452f;font-weight:bold':''}}">{{v||'·'}}</view>
+   </view>
+  </view></scroll-view>
+ </view>
+ <view class="card"><view class="title">临时课表（月考前）</view>
+  <view class="sub">创建后在生效日期内自动显示临时课表，过期自动恢复原课表。生效期间点上面格子改的就是临时课表。</view>
+  <input class="input" placeholder="名称，如 12月月考临时课表" bindinput="input" data-k="tempName"/>
+  <picker mode="date" bindchange="input" data-k="tempStart"><view class="input">开始：{{tempStart||'请选择'}}</view></picker>
+  <picker mode="date" bindchange="input" data-k="tempEnd"><view class="input">结束：{{tempEnd||'请选择'}}</view></picker>
+  <view class="btn" bindtap="addTemp">创建临时课表（复制当前课表）</view>
+  <view class="row" wx:for="{{temps}}" wx:key="id"><text>{{item.name}} {{item.start}}至{{item.end}}</text><text class="warn" bindtap="delTemp" data-i="{{index}}">删除</text></view>
+ </view>
+</view>
