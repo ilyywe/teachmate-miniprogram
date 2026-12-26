@@ -3,11 +3,11 @@
   <view class="sub">初二上下册20单元题库。学校模板：完形10×1、阅读15×2、任务型5×2、词语运用15×1、补全对话5×2，满分75分，40分钟。点选单元（可多选，多选时智能混组）。</view>
   <view class="grid">
    <view class="cell" wx:for="{{units}}" wx:key="key" bindtap="toggleUnit" data-i="{{index}}"
-    style="{{item.sel?'background:#2f6f4e;color:#fff;font-weight:bold':''}};font-size:28rpx;padding:22rpx 0">{{item.label}}</view>
+    style="{{item.sel?'background:#0071e3;color:#fff;font-weight:bold':''}};font-size:28rpx;padding:22rpx 0">{{item.label}}</view>
   </view>
   <picker range="{{diffNames}}" value="{{diffIdx}}" bindchange="pickDiff"><view class="input">难度配比：{{diffNames[diffIdx]}}</view></picker>
   <input class="input" placeholder="薄弱知识点加重（可选，如 比较级,现在完成时）" bindinput="input" data-k="weak"/>
-  <view class="row"><text>避开近期用过的题</text><switch checked="{{avoidRecent}}" bindchange="toggleAvoid" color="#2f6f4e"/></view>
+  <view class="row"><text>避开近期用过的题</text><switch checked="{{avoidRecent}}" bindchange="toggleAvoid" color="#0071e3"/></view>
   <input class="input" placeholder="命制人" bindinput="input" data-k="maker"/>
   <input class="input" placeholder="审核人" bindinput="input" data-k="reviewer"/>
   <view class="btn" bindtap="compose">智能组一套</view>

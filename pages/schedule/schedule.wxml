@@ -3,11 +3,11 @@
   <view class="sub">按截图预置23/24班课表，请核对。点任意格子可修改（空→23→24→23/24→背→班会）。左右滑动看全周。</view>
   <scroll-view scroll-x="true"><view style="width:1100rpx">
    <view style="display:flex;font-weight:bold"><view style="width:180rpx">节次</view>
-    <view wx:for="{{weekdays}}" wx:key="*this" style="width:128rpx;text-align:center;{{index===todayIdx?'color:#2f6f4e':''}}">{{item}}</view></view>
+    <view wx:for="{{weekdays}}" wx:key="*this" style="width:128rpx;text-align:center;{{index===todayIdx?'color:#0071e3':''}}">{{item}}</view></view>
    <view wx:for="{{periods}}" wx:key="index" wx:for-item="p" wx:for-index="i" style="display:flex;border-top:1rpx solid #eee;padding:10rpx 0">
     <view style="width:180rpx">{{p[0]}}<view class="sub">{{p[1]}}</view></view>
     <view wx:for="{{grid[i]}}" wx:key="index" wx:for-item="v" wx:for-index="j" bindtap="tapCell" data-i="{{i}}" data-j="{{j}}"
-     style="width:128rpx;text-align:center;{{j===todayIdx?'background:#e7f2ea;':''}}{{v==='23'?'color:#2f6f4e;font-weight:bold':v==='24'?'color:#b5452f;font-weight:bold':''}}">{{v||'·'}}</view>
+     style="width:128rpx;text-align:center;{{j===todayIdx?'background:#e8f2fe;':''}}{{v==='23'?'color:#0071e3;font-weight:bold':v==='24'?'color:#ff3b30;font-weight:bold':''}}">{{v||'·'}}</view>
    </view>
   </view></scroll-view>
  </view>
