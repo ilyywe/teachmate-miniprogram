@@ -41,4 +41,4 @@ Page({data:{importText:'',storageText:''},
    if(r.confirm){store.save(store.defaultState());wx.showToast({title:'已清空'});this.onShow();}}});},
  privacy(){wx.navigateTo({url:'/pages/privacy/privacy'});},
   feedback(){wx.setClipboardData({data:'770957815@qq.com',success:()=>wx.showToast({title:'邮箱已复制'})});},
- goBackup(){wx.navigateTo({url:'/pages/backup/backup'});});}});
+ goBackup(){wx.navigateTo({url:'/pages/backup/backup'});}});
