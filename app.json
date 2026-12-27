@@ -42,6 +42,12 @@
         "selectedIconPath": "images/tab/chart-on.png"
       },
       {
+        "pagePath": "pages/schedule/schedule",
+        "text": "课表",
+        "iconPath": "images/tab/cal.png",
+        "selectedIconPath": "images/tab/cal-on.png"
+      },
+      {
         "pagePath": "pages/mine/mine",
         "text": "我的",
         "iconPath": "images/tab/mine.png",

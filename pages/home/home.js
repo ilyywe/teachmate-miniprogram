@@ -26,5 +26,5 @@ Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',tempName:'
   t.done=!t.done;store.save(s);this.refresh();wx.showToast({title:t.done?'已完成':'已恢复',icon:'success'});},
  delTodo(e){const id=e.currentTarget.dataset.id;const s=store.load();s.todos=(s.todos||[]).filter(x=>x.id!==id);store.save(s);this.refresh();wx.showToast({title:'已删除',icon:'success'});},
  go(e){const u=e.currentTarget.dataset.u;
-  if(['/pages/home/home','/pages/exam/exam','/pages/scores/scores','/pages/mine/mine'].includes(u))wx.switchTab({url:u});
+  if(['/pages/home/home','/pages/exam/exam','/pages/scores/scores','/pages/schedule/schedule','/pages/mine/mine'].includes(u))wx.switchTab({url:u});
   else wx.navigateTo({url:u});}});

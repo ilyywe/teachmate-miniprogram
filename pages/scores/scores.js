@@ -14,7 +14,7 @@ Page({data:{className:'23班',examName:'限时训练',fullScore:'',paste:'',item
   this.setData({paste:'张三 68\n李四 45\n王五 72\n赵六 38\n钱七 55\n孙八 61\n周九 49\n吴十 70'});},
  analyze(){const rawRows=A.parseScores(this.data.paste);
   if(!rawRows.length){wx.showToast({title:'没有识别到成绩',icon:'none'});return;}
-  const full=parseFloat(this.data.fullScore)||75;
+  const full=parseFloat(this.data.fullScore)||100;
   // 异常行拦截（任务#3）：超满分/负分/非数字不静默吞，提示老师核对
   const clean=DF.sanitizeScoreRows(rawRows,{fullScore:full});
   const rows=clean.valid.length?clean.valid:rawRows;
@@ -56,7 +56,7 @@ Page({data:{className:'23班',examName:'限时训练',fullScore:'',paste:'',item
  saveExam(){if(!this.rows){wx.showToast({title:'先分析',icon:'none'});return;}
   const s=store.load();
   s.exams.unshift({id:store.uid(),name:this.data.examName,className:this.data.className,
-   fullScore:parseFloat(this.data.fullScore)||75,rows:this.rows,createdAt:Date.now()});
+   fullScore:parseFloat(this.data.fullScore)||100,rows:this.rows,createdAt:Date.now()});
   // 临界生快照存新集合 criticalSnapshots，下次自动对比过线
   if(this.reportResult&&this.reportResult.criticalSnapshot){
    s.criticalSnapshots=(s.criticalSnapshots||[]).concat(
@@ -99,7 +99,7 @@ Page({data:{className:'23班',examName:'限时训练',fullScore:'',paste:'',item
    const prevRow=prev?(prev.rows||[]).find(r=>r.name===first.name):null;
    this.setData({parentText:SA.parentMessage({name:first.name,latestScore:first.score,
     previousScore:prevRow?prevRow.score:undefined,
-    fullScore:parseFloat(this.data.fullScore)||75})});
+    fullScore:parseFloat(this.data.fullScore)||100})});
   }
   wx.showToast({title:'话术已生成'});},
  exportCsv(){if(!this.rows){wx.showToast({title:'先分析成绩',icon:'none'});return;}

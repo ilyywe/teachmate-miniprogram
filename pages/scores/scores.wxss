@@ -29,3 +29,4 @@
 .bar-track{background:#3a3a3c}.step-line{background:#3a3a3c}
 .or-line::before,.or-line::after{background:#2c2c2e}
 }
+.textarea{min-height:160rpx}

@@ -14,7 +14,7 @@ function conflictWarnings(s){
   .map(c=>'⚠ '+c.message);
 }
 const CYCLE=['','23','24','23/24','背诵','早读'];
-Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:'',dutyText:'',dutyDate:''},
+Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:'',dutyText:'',dutyDate:'',locked:true},
  onShow(){this.refresh();},
  refresh(){const s=store.load();let wd=new Date().getDay()-1;if(wd<0)wd=6;
   const today=localISO();
@@ -25,7 +25,8 @@ Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:''
    insight:[(INS.nextClass(s)||{}).message,INS.leaveWarning(s).message,INS.swapSummary(s).message]
     .concat(conflictWarnings(s)).filter(Boolean).join('\n')});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
- tapCell(e){const i=e.currentTarget.dataset.i,j=e.currentTarget.dataset.j;
+ toggleLock(){this.setData({locked:!this.data.locked});wx.showToast({title:this.data.locked?'已锁定':'已解锁，可编辑'});},
+ tapCell(e){if(this.data.locked){wx.showToast({title:'已锁定，点解锁再改',icon:'none'});return;}const i=e.currentTarget.dataset.i,j=e.currentTarget.dataset.j;
   const s=store.load();const today=localISO();
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
   const grid=temp?temp.grid:s.schedule;

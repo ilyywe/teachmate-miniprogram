@@ -53,7 +53,7 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
  toggleUnit(e){const i=e.currentTarget.dataset.i;const u=this.data.units;
   u[i].sel=!u[i].sel;this.refreshUnits(u);},
  selectGroup(e){const term=e.currentTarget.dataset.term;
-  const on=e.currentTarget.dataset.on==='1';const u=this.data.units;
+  const on=String(e.currentTarget.dataset.on)==='1';const u=this.data.units;
   const next=u.map(x=>x.key.indexOf(term)===0?Object.assign({},x,{sel:on}):x);
   if(!next.some(x=>x.sel)){wx.showToast({title:'至少选一个单元',icon:'none'});return;}
   this.refreshUnits(next);},

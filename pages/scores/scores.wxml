@@ -11,11 +11,11 @@
    <view class="form-col"><view class="label">考试名称</view>
     <input class="input" placeholder="如 限时训练" value="{{examName}}" bindinput="input" data-k="examName"/></view>
    <view class="form-col narrow"><view class="label">满分</view>
-    <input class="input" type="digit" placeholder="默认75" placeholder-class="ph" value="{{fullScore}}" bindinput="input" data-k="fullScore"/></view>
+    <input class="input" type="digit" placeholder="默认100" placeholder-class="ph" value="{{fullScore}}" bindinput="input" data-k="fullScore"/></view>
   </view>
   <view class="btn" bindtap="importExcel">从 Excel 文件导入（.xlsx）</view>
   <view class="or-line"><text>或粘贴成绩</text></view>
-  <textarea class="textarea" placeholder="每行一个学生，如：&#10;张三 68&#10;李四 45" placeholder-class="ph" value="{{paste}}" bindinput="input" data-k="paste"></textarea>
+  <textarea class="textarea" placeholder="每行一个学生，如：张三 68" placeholder-class="ph" value="{{paste}}" bindinput="input" data-k="paste"></textarea>
   <view class="label">逐题满分（可选，逐题分析用）</view>
   <input class="input" placeholder="如 1,1,2,2,10" placeholder-class="ph" bindinput="input" data-k="itemFulls"/>
   <view class="btn" bindtap="analyze">分析并生成报告</view>

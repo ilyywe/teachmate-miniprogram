@@ -3,6 +3,12 @@
   <view class="hero-title">我的</view>
   <view class="hero-sub">数据只存在这台手机上</view><view class="small" wx:if="{{storageText}}">{{storageText}}</view>
  </view>
+ <view class="overview">
+  <view class="overview-box"><view class="overview-num">{{stats.classes}}个</view><view class="overview-label">班级</view></view>
+  <view class="overview-box"><view class="overview-num">{{stats.exams}}次</view><view class="overview-label">成绩</view></view>
+  <view class="overview-box"><view class="overview-num">{{stats.lessons}}篇</view><view class="overview-label">教案</view></view>
+  <view class="overview-box"><view class="overview-num">{{stats.papers}}套</view><view class="overview-label">试卷</view></view>
+ </view>
  <view class="card menu">
   <view class="menu-row" bindtap="goBackup"><text class="menu-t">数据备份与恢复</text><text class="menu-arrow">›</text></view>
  </view>

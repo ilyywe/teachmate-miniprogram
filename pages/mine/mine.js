@@ -1,9 +1,9 @@
 const E=require('../../utils/exporter.js');const store=require('../../utils/store.js');
 const DF=require('../../utils/dataFixes.js');
-Page({data:{importText:'',storageText:''},
+Page({data:{importText:'',storageText:'',stats:{classes:0,exams:0,lessons:0,papers:0}},
  onShow(){const s=store.load();const u=DF.estimateStorageUsage(s);
   const kb=Math.round(u.totalBytes/1024);
-  this.setData({storageText:'本机数据约 '+kb+' KB'+
+  this.setData({stats:{classes:(s.classes||[]).length,exams:(s.exams||[]).length,lessons:(s.lessons||[]).length,papers:(s.savedExams||[]).length},storageText:'本机数据约 '+kb+' KB'+
    (u.warnings&&u.warnings.length?'，'+u.warnings.join('；'):'，空间充足')});},
  input(e){this.setData({importText:e.detail.value});},
  backup(){const s=store.load();const json=store.exportBackup(s);

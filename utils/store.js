@@ -107,6 +107,15 @@ function normalize(state) {
   const out = Object.assign({}, base, clone(state));
   ARRAY_FIELDS.forEach(f => { if (!Array.isArray(out[f])) out[f] = base[f]; });
   if (!Array.isArray(out.schedule)) out.schedule = base.schedule;
+  // 课表行数与节次对齐（去掉班会等旧行），旧格子背→背诵
+  if (D && D.PERIODS) {
+    const fixGrid=g=>{if(!Array.isArray(g))return g;
+      const rows=g.slice(0,D.PERIODS.length).map(r=>Array.isArray(r)?r.map(c=>c==='背'?'背诵':c==='班会'?'':c):r);
+      while(rows.length<D.PERIODS.length)rows.push(['','','','','','','']);
+      return rows;};
+    out.schedule=fixGrid(out.schedule);
+    out.tempSchedules=(out.tempSchedules||[]).map(t=>Object.assign({},t,{grid:fixGrid(t.grid)}));
+  }
   out.leaveConfig = Object.assign({}, base.leaveConfig,
     (state.leaveConfig && typeof state.leaveConfig === 'object') ? state.leaveConfig : {});
   if (out.weakUpdatedAt === undefined) out.weakUpdatedAt = 0;
