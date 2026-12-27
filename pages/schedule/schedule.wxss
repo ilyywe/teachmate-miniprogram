@@ -16,9 +16,3 @@
 
 /* #38 v2 */
 .chip{transition:all .15s ease}.sched-cell:active .chip{opacity:.7;transform:scale(.96)}
-@media (prefers-color-scheme:dark){
-.sched-row{border-top-color:#2c2c2e}.sched-corner,.sched-day,.sched-ptime{color:#98989f}
-.chip{background:#2c2c2e;color:#636366}
-.chip.c23{background:#0a2a4a;color:#64b5f6}.chip.c24{background:#3a1220;color:#ff6482}
-.chip.cboth{background:#2a1540;color:#bf8af2}.chip.cother{background:#3a2a10;color:#ffb340}
-}

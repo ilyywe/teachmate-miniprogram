@@ -37,8 +37,8 @@ function buildPreview(paper){
   });
 }
 Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})),
-  unitGroups:[],selText:'',selKnowledge:[],diffs:DIFFS,diffIdx:1,weak:'',avoidRecent:true,maker:'',reviewer:'',
-  foldParams:false,summary:'',report:null,previewSections:[]},
+  unitGroups:[],selText:'',selKnowledge:[],diffs:DIFFS,diffIdx:1,weak:'',avoidRecent:true,maker:'冯亚超',reviewer:'冯亚超',
+  foldParams:false,summary:'',report:null,previewSections:[],totalScore:75},
  onLoad(){const u=this.data.units;u[4].sel=true;u[5].sel=true;
   const s=store.load();
   this.refreshUnits(u);this.setData({weak:(s.weakPoints||[]).join(',')});},
@@ -61,6 +61,15 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
  pickDiffSeg(e){this.setData({diffIdx:+e.currentTarget.dataset.i});},
  toggleAvoid(e){this.setData({avoidRecent:e.detail.value});},
  toggleFold(){this.setData({foldParams:!this.data.foldParams});},
+ editScore(e){const si=e.currentTarget.dataset.i;const sec=this.paper&&this.paper.sections[si];if(!sec)return;
+  wx.showModal({title:sec.title,content:'',editable:true,placeholderText:'每小题分值，如 1 或 2',
+   success:r=>{if(!r.confirm)return;const v=parseFloat(r.content);
+    if(!v||v<=0){wx.showToast({title:'分值不正确',icon:'none'});return;}
+    sec.each=v;sec.desc='共'+sec.count+'题，每小题'+v+'分，计'+(sec.count*v)+'分';
+    const list=this.data.previewSections;list[si].score=(sec.count*v)+'分';list[si].desc=sec.desc;
+    const total=this.paper.sections.reduce((a,x)=>a+x.count*x.each,0);
+    this.setData({previewSections:list,totalScore:total,summary:this.data.summary.replace(/共\d+分/,'共'+total+'分')});
+    wx.showToast({title:'已改，总分'+total+'分',icon:'success'});}});},
  togglePreviewSec(e){const i=e.currentTarget.dataset.i;
   const list=this.data.previewSections;list[i].open=!list[i].open;
   this.setData({previewSections:list});},
@@ -87,8 +96,8 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
   const range=PD.scopeText(this.paper.unitKeys);
   wx.showActionSheet({itemList:['导出 Word','导出 PDF'],success:(res)=>{
     const isPdf=res.tapIndex===1;let bytes;
-    try{bytes=isPdf?PP.buildPaperPdf(this.paper,{withAnswers:withAns,range,maker:this.data.maker,reviewer:this.data.reviewer})
-      :PD.buildDocxBytes(this.paper,{maker:this.data.maker,reviewer:this.data.reviewer,scope:range},withAns);
+    try{bytes=isPdf?PP.buildPaperPdf(this.paper,{withAnswers:withAns,range,maker:this.data.maker,reviewer:this.data.maker})
+      :PD.buildDocxBytes(this.paper,{maker:this.data.maker,reviewer:this.data.maker,scope:range},withAns);
     }catch(err){wx.showModal({title:'导出失败',content:err.message,showCancel:false});return;}
     wx.showToast({title:'正在导出…',icon:'none'});
     E.shareBinaryFile('限时训练-'+range+(withAns?'-含答案':'')+(isPdf?'.pdf':'.docx'),bytes)

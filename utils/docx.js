@@ -10,7 +10,7 @@
  *   B4 横版 pgSz 20636×14570 twips landscape；两栏 cols num=2，
  *   栏宽 9386/9385、栏距 425、带分隔线；页边距 720 twips（1.27cm）；
  *   英文字体 Times New Roman；字号 21/24/28/32 半磅（10.5/12/14/16pt）；
- *   完形选项表格排版；选择题题号前（ ）；阅读 A-D 四篇标注；
+ *   完形选项表格排版；选择题题号前（    ）；阅读 A-D 四篇标注；
  *   卷头标题 + 命制人/考查范围/使用时间40mins/审核人。
  *
  * 用法（集成方替换 paperToHtml 导出路径）:
@@ -38,7 +38,7 @@
  *   横线只在左栏卷头下），不再全宽居中、无学校名横幅；
  *   正文 sz24(12pt) 为主、行距 line250/300 附近，按内容总字数自动选
  *   字号/行距档位（chooseFit），目标学生版正好 2 页（B4 横版两栏）；
- *   完形空号下划线内数字、选项「（ ）1. A.…」；阅读「（ ）11.」选项
+ *   完形空号下划线内数字、选项「（    ）1. A.…」；阅读「（    ）11.」选项
  *   A-D 两列；任务型答题横线；词语运用空号+括号提示词；补全对话空号
  *   在句末「46. ______」式。校徽支持 emblem.crop 裁剪（横幅图裁圆徽）
  *   与内联排版（默认宽 30pt，与卷名同行）。
@@ -103,6 +103,9 @@ var TYPE_DIRECTION = {
 // 第一个能装进 2 页（4 栏）预算的档位；超长卷逐级降行距/字号，
 // 下限 sz20(10pt)/line202 仍可读。options.fit 可手动覆盖。
 var FIT_TIERS = [
+  { sizeBody: 25, lineBody: 330, lineTable: 305 },
+  { sizeBody: 25, lineBody: 315, lineTable: 292 },
+  { sizeBody: 24, lineBody: 315, lineTable: 295 },
   { sizeBody: 24, lineBody: 300, lineTable: 280 },
   { sizeBody: 24, lineBody: 285, lineTable: 265 },
   { sizeBody: 24, lineBody: 270, lineTable: 252 },
@@ -201,7 +204,7 @@ function walkRendered(paper, renderOpts, visitor) {
       var rows = questions.map(function (q, i) {
         var opts = normalizeOptions(q);
         while (opts.length < 4) opts.push('');
-        return ['（ ）' + (startNo + i) + '.'].concat(opts.slice(0, 4));
+        return ['（    ）' + (startNo + i) + '.'].concat(opts.slice(0, 4));
       });
       visitor.table(rows, widths);
       return startNo + questions.length;
@@ -228,7 +231,7 @@ function walkRendered(paper, renderOpts, visitor) {
     }
     questions.forEach(function (q, i) {
       var opts = normalizeOptions(q);
-      var prefix = opts.length ? '（ ）' + (startNo + i) + '. '
+      var prefix = opts.length ? '（    ）' + (startNo + i) + '. '
         : (startNo + i) + '. ';
       var stem = isBlankStem(q.stem) ? '' : String(q.stem || '');
       visitor.para(prefix + stem,
@@ -652,7 +655,7 @@ function optionTable(rows, widths, firstColBold) {
   return xml + '</w:tbl>';
 }
 
-/** 完形：整组题目一张表，每行 （ ）题号 + A/B/C/D 四列选项。 */
+/** 完形：整组题目一张表，每行 （    ）题号 + A/B/C/D 四列选项。 */
 function clozeTable(questions, startNo) {
   var colW = TEMPLATE.colWidths[0];
   var noW = 1150;
@@ -661,7 +664,7 @@ function clozeTable(questions, startNo) {
   var rows = questions.map(function (q, i) {
     var opts = normalizeOptions(q);
     while (opts.length < 4) opts.push('');
-    return ['（ ）' + (startNo + i) + '.'].concat(opts.slice(0, 4));
+    return ['（    ）' + (startNo + i) + '.'].concat(opts.slice(0, 4));
   });
   return optionTable(rows, widths, false);
 }
@@ -694,7 +697,7 @@ function passageParas(text, startNo, questionCount, type) {
 
 function questionPara(q, no, keepWithNext) {
   var hasOptions = q.options && q.options.length;
-  var prefix = hasOptions ? '（ ）' + no + '. ' : no + '. ';
+  var prefix = hasOptions ? '（    ）' + no + '. ' : no + '. ';
   var stem = isBlankStem(q.stem) ? '' : String(q.stem || '');
   // keepNext 只在后面跟着选项/答题线时开；无选项题全开会连成一串，
   // 整组被推到下一栏/页，留大片空白（词语运用曾因此整组跳页）

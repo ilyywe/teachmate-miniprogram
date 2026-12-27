@@ -1,0 +1,21 @@
+<view class="wrap">
+ <view class="hero"><view class="hero-title">待办事项</view>
+  <view class="hero-sub">{{left?left+' 件未完成':'全部完成，今天轻松了'}}</view></view>
+ <view class="card">
+  <view class="todo-add">
+   <input class="todo-input" placeholder="例如：批改23班限时训练" placeholder-class="ph" value="{{todoInput}}" bindinput="todoInput" bindconfirm="addTodo" confirm-type="done"/>
+   <view class="todo-btn" bindtap="addTodo">添加</view>
+  </view>
+  <view class="segmented">
+   <view class="seg-item {{tab==='todo'?'on':''}}" bindtap="pickTab" data-tab="todo">待办 {{left}}</view>
+   <view class="seg-item {{tab==='done'?'on':''}}" bindtap="pickTab" data-tab="done">已完成 {{doneCount}}</view>
+  </view>
+  <view class="todo" wx:for="{{shown}}" wx:key="id">
+   <view class="todo-check {{item.done?'on':''}}" bindtap="toggleTodo" data-id="{{item.id}}">{{item.done?'✓':''}}</view>
+   <view class="todo-text {{item.done?'done':''}}" bindtap="toggleTodo" data-id="{{item.id}}">{{item.text}}</view>
+   <view class="todo-del" bindtap="delTodo" data-id="{{item.id}}">删除</view>
+  </view>
+  <view class="empty" wx:if="{{!shown.length}}"><view class="empty-title">{{tab==='done'?'还没有完成的':'暂无待办'}}</view><view>{{tab==='done'?'做完的会自动归到这里。':'把今天要处理的事记在这里。'}}</view></view>
+  <view class="btn ghost" wx:if="{{tab==='done'&&doneCount}}" bindtap="clearDone">清空已完成</view>
+ </view>
+</view>

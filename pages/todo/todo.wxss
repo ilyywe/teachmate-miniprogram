@@ -1,0 +1,9 @@
+.todo-add{display:flex;gap:16rpx;margin-bottom:20rpx}
+.todo-input{flex:1;background:#f5f5f7;border-radius:16rpx;padding:20rpx 24rpx;font-size:30rpx}
+.todo-btn{background:#0071e3;color:#fff;border-radius:999rpx;padding:20rpx 36rpx;font-weight:600}
+.todo{display:flex;align-items:center;gap:18rpx;padding:20rpx 0;border-top:1rpx solid #f0f0f2}
+.todo-check{width:44rpx;height:44rpx;border-radius:50%;border:3rpx solid #d1d1d6;text-align:center;line-height:44rpx;color:#fff;flex-shrink:0}
+.todo-check.on{background:#34c759;border-color:#34c759}
+.todo-text{flex:1;font-size:30rpx}
+.todo-text.done{color:#86868b;text-decoration:line-through}
+.todo-del{color:#ff3b30;font-size:26rpx}

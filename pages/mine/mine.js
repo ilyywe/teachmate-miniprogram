@@ -1,9 +1,9 @@
 const E=require('../../utils/exporter.js');const store=require('../../utils/store.js');
 const DF=require('../../utils/dataFixes.js');
-Page({data:{importText:'',storageText:'',stats:{classes:0,exams:0,lessons:0,papers:0}},
+Page({data:{importText:'',storageText:'',stats:{classes:0,exams:0,lessons:0,papers:0,leaves:0,swaps:0,todos:0}},
  onShow(){const s=store.load();const u=DF.estimateStorageUsage(s);
   const kb=Math.round(u.totalBytes/1024);
-  this.setData({stats:{classes:(s.classes||[]).length,exams:(s.exams||[]).length,lessons:(s.lessons||[]).length,papers:(s.savedExams||[]).length},storageText:'本机数据约 '+kb+' KB'+
+  this.setData({stats:{classes:(s.classes||[]).length,exams:(s.exams||[]).length,lessons:(s.lessons||[]).length,papers:(s.savedExams||[]).length,leaves:(s.leaves||[]).length,swaps:(s.swaps||[]).length,todos:(s.todos||[]).filter(t=>!t.done).length},storageText:'本机数据约 '+kb+' KB'+
    (u.warnings&&u.warnings.length?'，'+u.warnings.join('；'):'，空间充足')});},
  input(e){this.setData({importText:e.detail.value});},
  backup(){const s=store.load();const json=store.exportBackup(s);
@@ -41,4 +41,5 @@ Page({data:{importText:'',storageText:'',stats:{classes:0,exams:0,lessons:0,pape
    if(r.confirm){store.save(store.defaultState());wx.showToast({title:'已清空'});this.onShow();}}});},
  privacy(){wx.navigateTo({url:'/pages/privacy/privacy'});},
   feedback(){wx.setClipboardData({data:'770957815@qq.com',success:()=>wx.showToast({title:'邮箱已复制'})});},
+ goScores(){wx.navigateTo({url:'/pages/scores/scores'});},
  goBackup(){wx.navigateTo({url:'/pages/backup/backup'});}});

@@ -10,11 +10,17 @@
   <view class="overview-box"><view class="overview-num">{{stats.papers}}套</view><view class="overview-label">试卷</view></view>
  </view>
  <view class="card menu">
+  <view class="menu-row"><text class="menu-t">本月临时假</text><text class="menu-sub">{{stats.leaves}}次记录</text></view>
+  <view class="menu-row"><text class="menu-t">调课代课</text><text class="menu-sub">{{stats.swaps}}条记录</text></view>
+  <view class="menu-row"><text class="menu-t">待办事项</text><text class="menu-sub">{{stats.todos}}件未完成</text></view>
+ </view>
+ <view class="card menu">
+  <view class="menu-row" bindtap="goScores"><text class="menu-t">成绩分析</text><text class="menu-arrow">›</text></view>
   <view class="menu-row" bindtap="goBackup"><text class="menu-t">数据备份与恢复</text><text class="menu-arrow">›</text></view>
  </view>
  <view class="card menu">
   <view class="menu-row" bindtap="privacy"><text class="menu-t">隐私说明</text><text class="menu-arrow">›</text></view>
   <view class="menu-row" bindtap="feedback"><text class="menu-t">意见反馈</text><text class="menu-sub">770957815@qq.com</text></view>
  </view>
- <view class="foot">初中英语教师工作台 · 本地版 · 不注册不上云</view>
+ <view class="foot">冯老师专属工作台 · 本地版 · 不注册不上云</view>
 </view>

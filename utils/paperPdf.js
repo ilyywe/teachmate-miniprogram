@@ -210,7 +210,7 @@ function questionBlocks(questions, startNo, type, out, answers, hasPassageText) 
     var rows = questions.map(function (q, i) {
       var opts = normalizeOptions(q);
       while (opts.length < 4) opts.push('');
-      return ['（ ）' + (startNo + i) + '.'].concat(opts.slice(0, 4));
+      return ['（    ）' + (startNo + i) + '.'].concat(opts.slice(0, 4));
     });
     out.push({ kind: 'table', rows: rows, widthsTwips: widths });
     return startNo + questions.length;
@@ -229,7 +229,7 @@ function questionBlocks(questions, startNo, type, out, answers, hasPassageText) 
       questions.forEach(function (q, i) {
         var opts = normalizeOptions(q);
         if (!opts.length) return;
-        out.push(paraBlock('（ ）' + (startNo + i) + '.',
+        out.push(paraBlock('（    ）' + (startNo + i) + '.',
           { before: 30, after: 10, keepNext: true }));
         if (opts.length === 4) {
           var w2 = Math.floor(T.colWidths[0] / 2);
@@ -252,7 +252,7 @@ function questionBlocks(questions, startNo, type, out, answers, hasPassageText) 
   questions.forEach(function (q, i) {
     var no = startNo + i;
     var opts = normalizeOptions(q);
-    var prefix = opts.length ? '（ ）' + no + '. ' : no + '. ';
+    var prefix = opts.length ? '（    ）' + no + '. ' : no + '. ';
     var stem = isBlankStem(q.stem) ? '' : String(q.stem || '');
     out.push(paraBlock(prefix + stem,
       { before: 30, after: 10, keepNext: !!(opts.length || type === 'task') }));

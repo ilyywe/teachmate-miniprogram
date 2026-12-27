@@ -22,8 +22,5 @@
 /* #38 v2 */
 .chip{transition:all .18s ease}.chip:active{opacity:.72;transform:scale(.97)}
 .sec-head{border-radius:20rpx}.bar-fill{transition:width .6s ease}
-@media (prefers-color-scheme:dark){
-.chip{background:#2c2c2e;color:#f5f5f7}.chip.on{background:#0071e3;color:#fff}
-.sel-text{background:#0a2a4a;color:#64b5f6}.structure,.bar-v,.sec-desc{color:#98989f}
-.bar-track{background:#3a3a3c}.sec-score{background:#2c2c2e;color:#f5f5f7}.sec-chev{color:#636366}
-}
+.tagcloud{display:flex;flex-wrap:wrap;gap:12rpx}
+.tagcloud .tag{margin:0;flex:1 1 auto;text-align:center}

@@ -24,9 +24,4 @@
 
 /* #38 v2 */
 .tile{border-radius:24rpx}.tile-v{font-variant-numeric:tabular-nums}.bar-fill{transition:width .6s ease}
-@media (prefers-color-scheme:dark){
-.tile{background:#2c2c2e}.tile-k,.hero-sub,.step,.or-line{color:#98989f}
-.bar-track{background:#3a3a3c}.step-line{background:#3a3a3c}
-.or-line::before,.or-line::after{background:#2c2c2e}
-}
 .textarea{min-height:160rpx}

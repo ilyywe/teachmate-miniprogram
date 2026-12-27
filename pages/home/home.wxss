@@ -40,13 +40,6 @@
 /* #38 v2 */
 .entry{border-radius:28rpx;box-shadow:0 6rpx 28rpx rgba(0,0,0,.05)}
 .todo-btn{box-shadow:0 6rpx 20rpx rgba(0,113,227,.28)}
-@media (prefers-color-scheme:dark){
-.entry{background:#1c1c1e;box-shadow:none}.entry-s,.lesson-time,.hero-date,.hero-sub,.foot{color:#98989f}
-.lesson,.todo{border-bottom-color:#2c2c2e}.todo-input{background:#2c2c2e;color:#f5f5f7}
-.todo-check{border-color:#48484a}.todo-text.done{color:#98989f}
-.lesson-cls.c23{background:#0a2a4a;color:#64b5f6}.lesson-cls.c24{background:#3a1220;color:#ff6482}
-.lesson-cls.cboth{background:#2a1540;color:#bf8af2}.lesson-cls.cother,.temp-badge{background:#3a2a10;color:#ffb340}
-}
 
 .overview-next{font-size:34rpx;letter-spacing:0}
 
