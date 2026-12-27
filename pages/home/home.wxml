@@ -1,7 +1,6 @@
 <view class="wrap">
  <view class="hero">
-  <view class="hero-date">{{today}}</view>
-  <view class="hero-title">冯老师专属工作台</view>
+  <view class="hero-row"><view class="hero-title">冯老师专属工作台</view><view class="day-badge">{{today}}</view></view>
   <view class="hero-sub" wx:if="{{lessons.length}}">今天 {{lessons.length}} 节课</view>
   <view class="hero-sub" wx:else>今天没有课，休息一下</view>
  </view>

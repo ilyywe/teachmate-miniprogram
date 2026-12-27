@@ -47,3 +47,6 @@
 
 .lesson.done{opacity:.45}
 .lesson.done .lesson-cls{background:#f5f5f7;color:#86868b}
+
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:16rpx}
+.day-badge{background:#e8f2fe;color:#0071e3;border-radius:999rpx;padding:8rpx 22rpx;font-size:26rpx;font-weight:600;flex-shrink:0}
