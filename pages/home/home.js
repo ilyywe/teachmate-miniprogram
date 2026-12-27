@@ -11,8 +11,8 @@ Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',entries:[
   const month=todayStr.slice(0,7);const ls=A.leaveSummary(s.leaves,month,s.leaveConfig);
   const nc=INS.nextClass(s);const lw=INS.leaveWarning(s);
   this.setData({today:D.WEEKDAYS[wd]+(temp?'（临时课表：'+temp.name+'）':''),lessons,
-   nextText:nc?(nc.minutesUntil!=null?nc.minutesUntil+'分钟后':nc.period+' '+nc.cell):'无',
-   leaveLeft:lw.left+'次',
+   nextText:nc?(nc.minutesUntil!=null?nc.minutesUntil+'分钟后':'第'+nc.period+'节 '+nc.cell+'班'):'无',
+   leaveLeft:lw.left,
    leaveText:[(nc||{}).message,lw.message,INS.swapSummary(s).open?INS.swapSummary(s).message:''].filter(Boolean).join('\n')});},
  go(e){const u=e.currentTarget.dataset.u;
   if(['/pages/home/home','/pages/exam/exam','/pages/scores/scores','/pages/schedule/schedule','/pages/mine/mine'].includes(u))wx.switchTab({url:u});

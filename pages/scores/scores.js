@@ -2,7 +2,7 @@ const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js'
 const store=require('../../utils/store.js');const FI=require('../../utils/fileImport.js');
 const SA=require('../../utils/scoreAnalytics.js');const INS=require('../../utils/insights.js');
 const SR=require('../../utils/scoreReport.js');const DF=require('../../utils/dataFixes.js');
-Page({data:{className:'23班',examName:'限时训练',fullScore:75,paste:'',itemFulls:'',
+Page({data:{className:'23班',examName:'限时训练',fullScore:'',paste:'',itemFulls:'',
   stats:null,items:[],bands:[],alignText:'',report:'',history:[],smart:'',parentText:''},
  onShow(){const s=store.load();this.setData({history:s.exams.map(x=>x.className+' '+x.name)});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},

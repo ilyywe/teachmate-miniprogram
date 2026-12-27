@@ -7,7 +7,7 @@
     <input class="input" placeholder="第几节 / 班级，如 第3节 23班" bindinput="input" data-k="period"/>
     <view class="label">同事姓名</view>
     <input class="input" placeholder="同事姓名" bindinput="input" data-k="colleague"/>
-    <view class="row"><text>类型</text><text><text class="tag" bindtap="setType" data-k="coverForOther">我替他代</text><text class="tag" bindtap="setType" data-k="coverForMe">他替我代</text></text></view>
+    <view class="row"><text>类型</text><text><text class="tag {{type==='temp'||type==='coverForOther'?'tag-on':''}}" bindtap="setType" data-k="coverForOther">我替他代</text><text class="tag {{type==='coverForMe'?'tag-on':''}}" bindtap="setType" data-k="coverForMe">他替我代</text></text></view>
     <view class="btn" bindtap="add">记录</view>
   </view>
   <view class="card" wx:if="{{summary.length}}"><view class="title">欠课汇总（未结清）</view>

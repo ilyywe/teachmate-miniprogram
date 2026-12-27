@@ -4,7 +4,7 @@
   <view class="sub">选Excel文件导入，或粘贴“姓名 分数”。逐题分析时，每行后面再加每题得分。</view>
   <input class="input" placeholder="班级" value="{{className}}" bindinput="input" data-k="className"/>
   <input class="input" placeholder="考试名称" value="{{examName}}" bindinput="input" data-k="examName"/>
-  <input class="input" type="digit" placeholder="满分" value="{{fullScore}}" bindinput="input" data-k="fullScore"/>
+  <input class="input" type="digit" placeholder="满分（不填默认75）" placeholder-class="ph" value="{{fullScore}}" bindinput="input" data-k="fullScore"/>
   <textarea class="textarea" placeholder="粘贴成绩，每行一个学生" value="{{paste}}" bindinput="input" data-k="paste"></textarea>
   <input class="input" placeholder="逐题满分（可选），如 1,1,2,2,10" bindinput="input" data-k="itemFulls"/>
   <view class="btn" bindtap="importExcel">从Excel文件导入（.xlsx）</view>

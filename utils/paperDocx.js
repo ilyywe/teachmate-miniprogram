@@ -52,8 +52,8 @@ function scopeText(unitKeys) {
   if (terms.length === 1) {
     const ns = parsed.map(p => p.n).sort((x, y) => x - y);
     const contiguous = ns.every((n, i) => i === 0 || n === ns[i - 1] + 1);
-    if (ns.length > 1 && contiguous) return label(terms[0]) + ' Unit' + ns[0] + '-U' + ns[ns.length - 1];
-    return label(terms[0]) + ' ' + ns.map(n => 'Unit' + n).join('、');
+    if (ns.length > 1 && contiguous) return 'Unit' + ns[0] + '-U' + ns[ns.length - 1] + (terms[0]==='a'?'A':'B');
+    return ns.map(n => 'Unit' + n).join('、');
   }
   return parsed.map(p => label(p.term) + 'Unit' + p.n).join('、');
 }

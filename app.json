@@ -24,25 +24,31 @@
   "list": [
    {
     "pagePath": "pages/home/home",
-    "text": "首页"
+    "text": "首页",
+    "iconPath": "images/tab/home.png",
+    "selectedIconPath": "images/tab/home-on.png"
    },
    {
     "pagePath": "pages/exam/exam",
-    "text": "组题"
+    "text": "组题",
+    "iconPath": "images/tab/doc.png",
+    "selectedIconPath": "images/tab/doc-on.png"
    },
    {
     "pagePath": "pages/scores/scores",
-    "text": "成绩"
-   },
-   {
-    "pagePath": "pages/schedule/schedule",
-    "text": "课表"
+    "text": "成绩",
+    "iconPath": "images/tab/chart.png",
+    "selectedIconPath": "images/tab/chart-on.png"
    },
    {
     "pagePath": "pages/mine/mine",
-    "text": "我的"
+    "text": "我的",
+    "iconPath": "images/tab/mine.png",
+    "selectedIconPath": "images/tab/mine-on.png"
    }
-  ]
+  ],
+  "backgroundColor": "#ffffff",
+  "borderStyle": "white"
  },
  "style": "v2",
  "sitemapLocation": "sitemap.json"

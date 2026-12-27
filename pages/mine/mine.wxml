@@ -10,8 +10,9 @@
  </view>
  <view class="card">
   <view class="title">恢复</view>
-  <view class="sub">把备份文件内容粘贴到下面，恢复会覆盖当前全部数据。</view>
+  <view class="sub">选备份文件直接恢复，恢复会覆盖当前全部数据。也可以粘贴内容恢复。</view>
   <textarea class="textarea" placeholder="粘贴备份内容" bindinput="input"></textarea>
+  <view class="btn" bindtap="restoreFile">选择备份文件恢复</view>
   <view class="btn2" bindtap="restore">从粘贴内容恢复</view>
  </view>
  <view class="card">

@@ -7,8 +7,8 @@
  </view>
  <view class="overview">
   <view class="overview-box"><view class="overview-num">{{lessons.length}}</view><view class="overview-label">今日课程</view></view>
-  <view class="overview-box"><view class="overview-num" style="font-size:36rpx;padding-top:10rpx">{{nextText}}</view><view class="overview-label">下一节</view></view>
-  <view class="overview-box"><view class="overview-num">{{leaveLeft}}</view><view class="overview-label">本月临时假还剩</view></view>
+  <view class="overview-box"><view class="overview-num">{{nextText}}</view><view class="overview-label">下一节</view></view>
+  <view class="overview-box"><view class="overview-num">{{leaveLeft}}</view><view class="overview-label">临时假剩余</view></view>
  </view>
  <view class="card" wx:if="{{lessons.length}}">
   <view class="title">今日课程</view>

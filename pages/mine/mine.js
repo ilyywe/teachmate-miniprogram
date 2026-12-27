@@ -8,6 +8,13 @@ Page({data:{importText:'',storageText:''},
  input(e){this.setData({importText:e.detail.value});},
  backup(){const s=store.load();const json=store.exportBackup(s);
   E.shareTextFile('教师工作台备份.json',json).catch(()=>E.copyText(json));},
+ restoreFile(){wx.chooseMessageFile({count:1,type:'file',extension:['json','txt'],
+   success:res=>{const f=res.tempFiles&&res.tempFiles[0];if(!f)return;
+    wx.getFileSystemManager().readFile({filePath:f.path,encoding:'utf8',
+     success:r=>{this.setData({importText:String(r.data||'')});this.restore();},
+     fail:()=>wx.showToast({title:'文件读取失败',icon:'none'})});},
+   fail:err=>{if(err&&/cancel/i.test(err.errMsg||''))return;
+    wx.showToast({title:'选文件失败',icon:'none'});}});},
  restore(){
   // 安全校验（任务#3）：损坏/篡改的备份拒绝导入，绝不覆盖现有数据；
   // 老备份无校验和放行但明确提醒

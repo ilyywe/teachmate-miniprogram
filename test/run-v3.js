@@ -26,8 +26,8 @@ for(const k of SE.UNIT_KEYS){
 }
 ok(true,'20单元真docx学生无答案/教师有答案/校徽/B4横版');
 // 2. 考查范围文案
-ok(PD.scopeText(['g8a-u5','g8a-u6'])==='初二上 Unit5-U6','考查范围 Unit5-U6');
-ok(PD.scopeText(['g8b-u1'])==='初二下 Unit1','考查范围单单元');
+ok(PD.scopeText(['g8a-u5','g8a-u6'])==='Unit5-U6A','考查范围 Unit5-U6AA');
+ok(PD.scopeText(['g8b-u1'])==='Unit1','考查范围单单元');
 // 3. 空号归一
 ok(PD.normalizeBlankText('a (1) ______ b (2) ___',2)==='a __1__ b __2__','空号归一 (n)___');
 ok(PD.normalizeBlankText('46. ____ x 47. ____',2,{numbered:true,startNo:46})

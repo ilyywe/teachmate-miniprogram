@@ -10,7 +10,7 @@
   <view class="card"><view class="title">记一次请假</view>
     <view class="label">日期</view>
     <picker mode="date" value="{{date}}" bindchange="input" data-k="date"><view class="input picker-row"><text class="picker-text">日期：{{date}}</text><text class="picker-arrow">›</text></view></picker>
-    <view class="row"><text>类型</text><text><text class="tag" bindtap="setType" data-k="temp">临时假</text><text class="tag" bindtap="setType" data-k="half">半天假</text></text></view>
+    <view class="row"><text>类型</text><text><text class="tag {{type==='temp'||type==='coverForOther'?'tag-on':''}}" bindtap="setType" data-k="temp">临时假</text><text class="tag {{type==='half'?'tag-on':''}}" bindtap="setType" data-k="half">半天假</text></text></view>
     <view class="label">时长（小时）</view>
     <input class="input" type="digit" placeholder="时长（小时）" value="{{hours}}" bindinput="input" data-k="hours"/>
     <view class="label">原因</view>

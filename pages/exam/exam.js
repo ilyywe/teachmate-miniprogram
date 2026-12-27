@@ -30,7 +30,7 @@ function buildPreview(paper){
       return {label:sec.key==='reading'?LET[bi]+'篇':'',
         text:b.text?previewText(b.text,startNo,b.qs.length):'',qs};
     });
-    return {key:sec.key,title:sec.title,desc:sec.desc,open:si===0,blocks};
+    return {key:sec.key,title:sec.title,desc:sec.desc,open:false,blocks};
   });
 }
 Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})),
@@ -39,8 +39,7 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
  onLoad(){const u=this.data.units;u[4].sel=true;u[5].sel=true;
   const s=store.load();
   this.setData({units:u,unitGroups:unitGroups(u),
-   weak:(s.weakPoints||[]).join(',')});
-  this.compose();},
+   weak:(s.weakPoints||[]).join(',')});},
  onShow(){const s=store.load();
   if(!this.data.weak&&(s.weakPoints||[]).length)
    this.setData({weak:s.weakPoints.join(',')});},
