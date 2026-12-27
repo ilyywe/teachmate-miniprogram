@@ -1,7 +1,7 @@
 <view class="wrap">
  <view class="hero"><view class="hero-title">课表</view><view class="hero-sub">{{activeTemp?'临时课表生效中：'+activeTemp:'常规课表，今天已高亮'}}</view></view>
  <view class="card"><view class="title">课表{{activeTemp?'（临时：'+activeTemp+'）':''}}</view>
-  <view class="sub">点格子切换：空 → 23班 → 24班 → 合班 → 背诵 → 班会。</view>
+  <view class="sub">点格子切换：空 → 23班 → 24班 → 合班 → 背诵 → 早读。</view>
   <view>
    <view class="sched-head"><view class="sched-corner">节次</view>
     <view wx:for="{{weekdays}}" wx:key="*this" class="sched-day {{index===todayIdx?'today':''}}">{{item}}</view></view>
@@ -12,6 +12,10 @@
     </view>
    </view>
   </view>
+ </view>
+ <view class="card"><view class="title">每月坐班</view>
+  <view class="sub">{{dutyText}}</view>
+  <picker mode="date" bindchange="pickDuty"><view class="btn">选本月坐班日期（没晚自习的晚上）</view></picker>
  </view>
  <view class="card" wx:if="{{insight}}"><view class="title">智能提醒</view>
   <view class="sub" style="white-space:pre-wrap">{{insight}}</view></view>

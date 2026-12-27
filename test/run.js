@@ -103,7 +103,7 @@ ok('预置数据：23/24班与课表维度', ()=>{
   assert.strictEqual(st.schedule.length, D.PERIODS.length);
   st.schedule.forEach(row=>assert.strictEqual(row.length, 7));
   const flat = st.schedule.flat();
-  assert(flat.includes('23') && flat.includes('24') && flat.includes('背'));
+  assert(flat.includes('23') && flat.includes('24') && flat.includes('背诵'));
 });
 ok('备份JSON可往返', ()=>{
   const st = store.defaultState();

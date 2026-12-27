@@ -33,7 +33,7 @@ const WARN_BYTES = 8 * 1024 * 1024;          // 微信本地存储总量约10MB�
 const ARCHIVE_CAPS = { savedExams: 50, criticalSnapshots: 30, weakPoints: 50 };
 const FIELDS = ['classes', 'exams', 'lessons', 'schedule', 'tempSchedules',
   'leaves', 'leaveConfig', 'swaps', 'savedExams', 'criticalSnapshots',
-  'weakPoints', 'weakUpdatedAt', 'todos'];
+  'weakPoints', 'weakUpdatedAt', 'todos', 'duty'];
 const ARRAY_FIELDS = ['classes', 'exams', 'lessons', 'tempSchedules', 'leaves',
   'swaps', 'savedExams', 'criticalSnapshots', 'weakPoints', 'todos'];
 
@@ -96,7 +96,8 @@ function defaultState() {
     criticalSnapshots: [],// 临界生快照
     weakPoints: [],       // 薄弱点预填
     weakUpdatedAt: 0,
-    todos: []             // 首页待办 {id,text,done,createdAt}
+    todos: [],            // 首页待办 {id,text,done,createdAt}
+    duty: null            // 每月坐班 {month:'2026-12',date:'2026-12-15'} 到20:30
   };
 }
 // 形状归一：缺字段补默认、类型不对回默认、未知字段原样保留

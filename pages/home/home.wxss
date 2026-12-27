@@ -47,3 +47,7 @@
 .lesson-cls.c23{background:#0a2a4a;color:#64b5f6}.lesson-cls.c24{background:#3a1220;color:#ff6482}
 .lesson-cls.cboth{background:#2a1540;color:#bf8af2}.lesson-cls.cother,.temp-badge{background:#3a2a10;color:#ffb340}
 }
+
+.overview-next{font-size:34rpx;letter-spacing:0}
+
+.overview-warn{color:#ff3b30}

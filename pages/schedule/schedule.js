@@ -13,14 +13,15 @@ function conflictWarnings(s){
   .filter(c=>{const k=c.type+c.date;if(seen[k])return false;seen[k]=1;return true;})
   .map(c=>'⚠ '+c.message);
 }
-const CYCLE=['','23','24','23/24','背','班会'];
-Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:''},
+const CYCLE=['','23','24','23/24','背诵','早读'];
+Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:'',dutyText:'',dutyDate:''},
  onShow(){this.refresh();},
  refresh(){const s=store.load();let wd=new Date().getDay()-1;if(wd<0)wd=6;
   const today=localISO();
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
   this.setData({grid:temp?temp.grid:s.schedule,todayIdx:wd,temps:s.tempSchedules,
    activeTemp:temp?temp.name:'',
+   dutyText:s.duty&&s.duty.month===today.slice(0,7)?('本月坐班：'+s.duty.date+' 晚上到20:30下班'):'本月还没选坐班（选一个没晚自习的晚上）',
    insight:[(INS.nextClass(s)||{}).message,INS.leaveWarning(s).message,INS.swapSummary(s).message]
     .concat(conflictWarnings(s)).filter(Boolean).join('\n')});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
@@ -34,4 +35,11 @@ Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:''
   const s=store.load();s.tempSchedules.unshift({id:store.uid(),name:this.data.tempName||'临时课表',
    start:this.data.tempStart,end:this.data.tempEnd,grid:JSON.parse(JSON.stringify(s.schedule))});
   store.save(s);wx.showToast({title:'已创建，生效期内点格子修改'});this.refresh();},
+ pickDuty(e){const date=e.detail.value;const s=store.load();
+  let wd=new Date(date+'T00:00:00').getDay()-1;if(wd<0)wd=6;
+  const eveIdx=D.PERIODS.map((p,i)=>/^晚/.test(p[0])?i:-1).filter(i=>i>=0);
+  const hasEve=eveIdx.some(i=>s.schedule[i]&&s.schedule[i][wd]);
+  if(hasEve){wx.showModal({title:'这天有晚自习',content:'坐班要选没晚自习的晚上，换一天吧。',showCancel:false});return;}
+  s.duty={month:date.slice(0,7),date};store.save(s);
+  wx.showToast({title:'坐班已定 '+date});this.refresh();},
  delTemp(e){const s=store.load();s.tempSchedules.splice(e.currentTarget.dataset.i,1);store.save(s);this.refresh();}});
