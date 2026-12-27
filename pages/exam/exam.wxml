@@ -8,10 +8,14 @@
      <text bindtap="selectGroup" data-term="{{g.term}}" data-on="1">全选</text>
      <text bindtap="selectGroup" data-term="{{g.term}}" data-on="0">清空</text>
     </view></view>
-   <view class="chips">
+   <scroll-view class="chips" scroll-x="true" show-scrollbar="false">
     <view class="chip {{item.sel?'on':''}}" wx:for="{{g.items}}" wx:key="key" bindtap="toggleUnit" data-i="{{item.i}}">{{item.label}}</view>
-   </view>
+   </scroll-view>
   </view>
+  <view class="sel-text">{{selText}}</view>
+  <view class="label" wx:if="{{selKnowledge.length}}">本卷覆盖知识点</view>
+  <view class="tagcloud" wx:if="{{selKnowledge.length}}"><text class="tag" wx:for="{{selKnowledge}}" wx:key="*this">{{item}}</text></view>
+  <view class="structure">完形 10 · 阅读 15 · 任务型 5 · 词语运用 15 · 补全对话 5　共50题75分</view>
   <view class="label">难度配比</view>
   <view class="segmented">
    <view class="seg-item {{diffIdx===index?'seg-on':''}}" wx:for="{{diffs}}" wx:key="name" bindtap="pickDiffSeg" data-i="{{index}}">{{item.name}}</view>
@@ -50,9 +54,14 @@
  <view class="card" wx:if="{{previewSections.length}}"><view class="title">试卷预览（学生版）</view>
   <view class="sub">先看一遍组了什么题，再导出。导出 Word 与学校模板版式一致（B4 横版两栏）。</view>
   <view class="preview-sec" wx:for="{{previewSections}}" wx:key="key" wx:for-item="sec" wx:for-index="si">
-   <view class="fold-head" bindtap="togglePreviewSec" data-i="{{si}}">
-    <text class="h3">{{sec.title}}（{{sec.desc}}）</text>
-    <text class="fold-arrow">{{sec.open?'收起 ∧':'展开 ∨'}}</text>
+   <view class="sec-head" bindtap="togglePreviewSec" data-i="{{si}}">
+    <view class="sec-num" style="background:{{sec.color}}">{{sec.num}}</view>
+    <view class="sec-main">
+     <view class="sec-name">{{sec.name}}</view>
+     <view class="sec-desc">{{sec.desc}}</view>
+    </view>
+    <view class="sec-score">{{sec.score}}</view>
+    <view class="sec-chev {{sec.open?'open':''}}">›</view>
    </view>
    <view wx:if="{{sec.open}}">
     <view wx:for="{{sec.blocks}}" wx:key="index" wx:for-item="b">

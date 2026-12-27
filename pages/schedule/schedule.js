@@ -1,5 +1,6 @@
 const D=require('../../utils/data.js');const store=require('../../utils/store.js');const INS=require('../../utils/insights.js');const DF=require('../../utils/dataFixes.js');
 // 冲突检测（任务#3）：请假撞课、临时课表过期/区间颠倒
+function localISO(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 function conflictWarnings(s){
  const schedules=[];
  (s.schedule||[]).forEach((row,i)=>{const label=D.PERIODS[i]&&D.PERIODS[i][0];
@@ -16,7 +17,7 @@ const CYCLE=['','23','24','23/24','背','班会'];
 Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:''},
  onShow(){this.refresh();},
  refresh(){const s=store.load();let wd=new Date().getDay()-1;if(wd<0)wd=6;
-  const today=new Date().toISOString().slice(0,10);
+  const today=localISO();
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
   this.setData({grid:temp?temp.grid:s.schedule,todayIdx:wd,temps:s.tempSchedules,
    activeTemp:temp?temp.name:'',
@@ -24,7 +25,7 @@ Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:''
     .concat(conflictWarnings(s)).filter(Boolean).join('\n')});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
  tapCell(e){const i=e.currentTarget.dataset.i,j=e.currentTarget.dataset.j;
-  const s=store.load();const today=new Date().toISOString().slice(0,10);
+  const s=store.load();const today=localISO();
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
   const grid=temp?temp.grid:s.schedule;
   const cur=grid[i][j];const next=CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];

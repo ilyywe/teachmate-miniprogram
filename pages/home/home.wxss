@@ -24,12 +24,26 @@
 .lesson-cls.cother{background:#fff4e0;color:#ff9500}
 
 .todo-add{display:flex;gap:16rpx;align-items:center;margin-bottom:8rpx}
-.todo-input{flex:1;background:#f5f5f7;border-radius:16rpx;padding:20rpx 24rpx;font-size:30rpx}
-.todo-btn{background:#0071e3;color:#fff;border-radius:999rpx;font-size:28rpx;padding:0 36rpx;line-height:76rpx;margin:0}
+.todo-input{flex:1;min-width:0;height:84rpx;line-height:84rpx;background:#f5f5f7;border-radius:16rpx;padding:0 24rpx;font-size:30rpx;box-sizing:border-box}
+.todo-btn{background:#0071e3;color:#fff;border-radius:999rpx;font-size:28rpx;font-weight:600;padding:0 40rpx;height:84rpx;line-height:84rpx;flex-shrink:0;text-align:center}
+.todo-btn:active{opacity:.72}
 .todo{display:flex;align-items:center;gap:18rpx;padding:20rpx 0;border-bottom:1rpx solid #f0f0f2}
 .todo:last-child{border-bottom:none}
 .todo-check{width:44rpx;height:44rpx;border-radius:50%;border:2rpx solid #c7c7cc;color:#fff;text-align:center;line-height:44rpx;font-size:28rpx;flex-shrink:0}
 .todo-check.on{background:#34c759;border-color:#34c759}
-.todo-text{flex:1;font-size:31rpx}
+.todo-text{flex:1;min-width:0;font-size:31rpx;word-break:break-word;line-height:1.45}
 .todo-text.done{color:#86868b;text-decoration:line-through}
 .todo-del{color:#ff3b30;font-size:26rpx;flex-shrink:0;padding:8rpx}
+
+.temp-badge{background:#fff4e0;color:#ff9500;font-size:24rpx;font-weight:600;border-radius:999rpx;padding:6rpx 18rpx;margin-left:16rpx;vertical-align:middle}
+
+/* #38 v2 */
+.entry{border-radius:28rpx;box-shadow:0 6rpx 28rpx rgba(0,0,0,.05)}
+.todo-btn{box-shadow:0 6rpx 20rpx rgba(0,113,227,.28)}
+@media (prefers-color-scheme:dark){
+.entry{background:#1c1c1e;box-shadow:none}.entry-s,.lesson-time,.hero-date,.hero-sub,.foot{color:#98989f}
+.lesson,.todo{border-bottom-color:#2c2c2e}.todo-input{background:#2c2c2e;color:#f5f5f7}
+.todo-check{border-color:#48484a}.todo-text.done{color:#98989f}
+.lesson-cls.c23{background:#0a2a4a;color:#64b5f6}.lesson-cls.c24{background:#3a1220;color:#ff6482}
+.lesson-cls.cboth{background:#2a1540;color:#bf8af2}.lesson-cls.cother,.temp-badge{background:#3a2a10;color:#ffb340}
+}

@@ -1,7 +1,8 @@
 // 课表/班级智能（适配本应用本地数据结构）：下节课提醒、请假额度预警、调课欠课、进步曲线、退步预警
-const D=require('./data.js');
+const D=require('./const.js');
+function localISO(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 function todayGrid(state,date){
-  const iso=(date||new Date()).toISOString().slice(0,10);
+  const iso=localISO(date);
   const temp=(state.tempSchedules||[]).find(t=>t.start<=iso&&iso<=t.end);
   return temp?temp.grid:state.schedule;
 }
@@ -16,17 +17,17 @@ function nextClass(state,now){
         const at=new Date(d); at.setHours(h,m||0,0,0);
         if(at<now) continue;
         const mins=Math.round((at-now)/60000);
-        return {date:d.toISOString().slice(0,10),period:D.PERIODS[i][0],cell,minutesUntil:mins,
+        return {date:localISO(d),period:D.PERIODS[i][0],cell,minutesUntil:mins,
           message:mins<=15?'马上上课：'+D.PERIODS[i][0]+' '+cell+'（'+mins+'分钟后）':'下一节：'+D.PERIODS[i][0]+' '+start+' '+cell};
       }
-      return {date:d.toISOString().slice(0,10),period:D.PERIODS[i][0],cell,minutesUntil:null,
+      return {date:localISO(d),period:D.PERIODS[i][0],cell,minutesUntil:null,
         message:'下一节：'+(off===0?'今天':off===1?'明天':D.WEEKDAYS[wd])+' '+D.PERIODS[i][0]+' '+start+' '+cell};
     } }
   return null;
 }
 function leaveWarning(state,month){
   const cfg=state.leaveConfig||{maxTimes:4,maxHoursEach:2,halfDayFee:50};
-  const m=month||new Date().toISOString().slice(0,7);
+  const m=month||localISO().slice(0,7);
   const list=(state.leaves||[]).filter(l=>String(l.date).slice(0,7)===m);
   const temp=list.filter(l=>l.type==='temp'), half=list.filter(l=>l.type==='half');
   const over=temp.filter(l=>(l.hours||0)>cfg.maxHoursEach);

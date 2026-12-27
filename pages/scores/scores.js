@@ -2,10 +2,12 @@ const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js'
 const store=require('../../utils/store.js');const FI=require('../../utils/fileImport.js');
 const SA=require('../../utils/scoreAnalytics.js');const INS=require('../../utils/insights.js');
 const SR=require('../../utils/scoreReport.js');const DF=require('../../utils/dataFixes.js');
+function localISO(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 Page({data:{className:'23班',examName:'限时训练',fullScore:'',paste:'',itemFulls:'',
   stats:null,items:[],bands:[],alignText:'',report:'',history:[],smart:'',parentText:''},
  onShow(){const s=store.load();this.setData({history:s.exams.map(x=>x.className+' '+x.name)});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
+ pickClass(e){this.setData({className:e.currentTarget.dataset.v});wx.showToast({title:'已选'+e.currentTarget.dataset.v,icon:'none'});},
  importExcel(){FI.pickExcelText((text,name)=>{this.setData({paste:text});
    wx.showToast({title:'已导入'+name,icon:'none'});this.analyze();});},
  demo(){wx.showToast({title:'已填入示例，点分析'});
@@ -27,7 +29,7 @@ Page({data:{className:'23班',examName:'限时训练',fullScore:'',paste:'',item
   const r=SR.analyzeScores({
    students:rows,roster,fullScore:full,
    className:this.data.className,examName:this.data.examName,
-   date:new Date().toISOString().slice(0,10),
+   date:localISO(),
    previous:prevStats&&prevStats.n?{avg:prevStats.avg,passRate:prevStats.passRate,
      excellentRate:prevStats.excellentRate,students:prev.rows}:undefined,
    questionStats:items.map(x=>({no:x.index,knowledge:x.point||('第'+x.index+'题'),

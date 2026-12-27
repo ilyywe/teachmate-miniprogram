@@ -148,34 +148,7 @@ DIALOGUE.push({ id:'d3', unit:'u7', lines:[['A','What will the future be like?']
   answers:['I think life will be easier and cities will be cleaner.','Yes, some people may live on Mars.','Robots will help people do many things.','Me too. We should protect the earth.','Good idea.'], 
   points:['预测','回答','预测','愿望','同意'] });
 
-// 课表预置（按用户截图，23/24班；可编辑核对）
-// periods: [名称, 时间]
-const PERIODS = [
- ['早读','7:00-7:40'],['早候课','7:45'],['1','7:50-8:30'],['2','8:40-9:20'],['课间','9:20-9:40'],
- ['3','9:40-10:20'],['4','10:30-11:10'],['唱班歌','13:55'],['5','14:00-14:40'],['6','14:50-15:30'],
- ['课间','15:30-16:00'],['7','16:00-16:40'],['8','16:50-17:30'],['晚1','18:30-19:20'],['晚2','19:30-20:10'],['晚3','20:20-21:00'],['班会','']
-];
-// grid[periodIndex][weekday 0=周一..6=周日]
-const SCHEDULE_GRID = [
- ['','23/24','','23/24','','23/24',''],
- ['','','','','','',''],
- ['','23','','','','24',''],
- ['','24','','','','23',''],
- ['','','','','','',''],
- ['','','24','','','',''],
- ['','','','','','',''],
- ['','','','','','',''],
- ['23','','23','','24','','23'],
- ['24','','24','','23','','23'],
- ['','','','','','',''],
- ['','','','','','','24'],
- ['','','','','','','24'],
- ['','背','','','背','',''],
- ['','24','','','24','','23'],
- ['','23','','','23','','24'],
- ['','班会','','班会','','','班会']
-];
-const WEEKDAYS = ['周一','周二','周三','周四','周五','周六','周日'];
+const {PERIODS,SCHEDULE_GRID,WEEKDAYS}=require('./const.js');
 
 // Unit7-8自编题库（小张01 v2交付，适配本工程结构）
 CLOZE.push({id:'c78',unit:'u78',text:"In the future, will robots cook for us? Some people think robots will do all the housework, so humans will have more free time. Others __1__ because robots cannot taste food. My grandmother says cooking is not only work; it is also love. Every Sunday, she makes a banana milk shake for me. First, she peels two bananas and __2__ them into small pieces. Then she puts them into the blender and __3__ some milk and honey. After that, she __4__ the blender and waits for one minute. Finally, she __5__ the shake into a glass. It tastes sweet and fresh. I asked her, \"Will a robot make it better in the future?\" She laughed and said, \"A robot may be __6__, but it will not know how much honey you like.\" I think she is right. Technology will change our lives, but some things will __7__ the same. In 100 years, people may live in tall buildings and travel by flying cars. There will probably be __8__ pollution if we use clean energy. But families will still sit together, share food and tell stories. That is why I want to learn cooking now. When I grow up, I will __9__ delicious food for my family, with or without a robot. The future is exciting, and I am ready to __10__ it.",options:[["agree","disagree","laugh","sleep"],["cuts","washes","buys","draws"],["adds","loses","hides","sells"],["turns off","turns on","takes off","puts on"],["pours","drinks","throws","writes"],["faster","colder","older","quieter"],["stay","fall","break","stop"],["more","less","many","much"],["make","forget","refuse","borrow"],["meet","miss","avoid","waste"]],answers:[1,0,0,1,0,0,0,1,0,0],points:["后文说机器人不能尝味道，","cut into pie","add milk 加牛奶","turn on 打开搅拌","pour into 倒入","机器人可能更快。","stay the sam","清洁能源使污染更少，le","make food 做食","ready to mee"]});

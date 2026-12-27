@@ -1,11 +1,11 @@
 {
- "description": "初中英语教师工作台（本地版）",
- "appid": "touristappid",
- "projectname": "teacher-workbench",
- "compileType": "miniprogram",
- "libVersion": "3.0.0",
- "setting": {
-  "es6": true,
-  "minified": false
- }
+  "description": "初中英语教师工作台（本地版）",
+  "appid": "wxc13402cdc09a6726",
+  "projectname": "英语助手小张",
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "setting": {
+    "es6": true,
+    "minified": true
+  }
 }

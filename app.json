@@ -1,56 +1,59 @@
 {
- "pages": [
-  "pages/home/home",
-  "pages/exam/exam",
-  "pages/scores/scores",
-  "pages/lesson/lesson",
-  "pages/review/review",
-  "pages/classes/classes",
-  "pages/schedule/schedule",
-  "pages/leave/leave",
-  "pages/swap/swap",
-  "pages/mine/mine",
-  "pages/placeholder/placeholder",
-  "pages/backup/backup"
- ],
- "window": {
-  "navigationBarTitleText": "英语教师工作台",
-  "navigationBarBackgroundColor": "#f5f5f7",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#f5f5f7"
- },
- "tabBar": {
-  "color": "#86868b",
-  "selectedColor": "#0071e3",
-  "list": [
-   {
-    "pagePath": "pages/home/home",
-    "text": "首页",
-    "iconPath": "images/tab/home.png",
-    "selectedIconPath": "images/tab/home-on.png"
-   },
-   {
-    "pagePath": "pages/exam/exam",
-    "text": "组题",
-    "iconPath": "images/tab/doc.png",
-    "selectedIconPath": "images/tab/doc-on.png"
-   },
-   {
-    "pagePath": "pages/scores/scores",
-    "text": "成绩",
-    "iconPath": "images/tab/chart.png",
-    "selectedIconPath": "images/tab/chart-on.png"
-   },
-   {
-    "pagePath": "pages/mine/mine",
-    "text": "我的",
-    "iconPath": "images/tab/mine.png",
-    "selectedIconPath": "images/tab/mine-on.png"
-   }
+  "pages": [
+    "pages/home/home",
+    "pages/exam/exam",
+    "pages/scores/scores",
+    "pages/lesson/lesson",
+    "pages/review/review",
+    "pages/classes/classes",
+    "pages/schedule/schedule",
+    "pages/leave/leave",
+    "pages/swap/swap",
+    "pages/mine/mine",
+    "pages/backup/backup",
+    "pages/privacy/privacy"
   ],
-  "backgroundColor": "#ffffff",
-  "borderStyle": "white"
- },
- "style": "v2",
- "sitemapLocation": "sitemap.json"
+  "window": {
+    "navigationBarTitleText": "英语教师工作台",
+    "navigationBarBackgroundColor": "#f5f5f7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f7"
+  },
+  "tabBar": {
+    "color": "#86868b",
+    "selectedColor": "#0071e3",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/exam/exam",
+        "text": "组题",
+        "iconPath": "images/tab/doc.png",
+        "selectedIconPath": "images/tab/doc-on.png"
+      },
+      {
+        "pagePath": "pages/scores/scores",
+        "text": "成绩",
+        "iconPath": "images/tab/chart.png",
+        "selectedIconPath": "images/tab/chart-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/mine.png",
+        "selectedIconPath": "images/tab/mine-on.png"
+      }
+    ],
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "darkmode": true,
+  "themeLocation": "theme.json"
 }

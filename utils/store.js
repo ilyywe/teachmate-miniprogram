@@ -21,7 +21,7 @@
 // 备份信封与现行版一致 {app,version:1,checksum,data}：老备份可恢复，
 // 新备份旧版小程序可直接读（双向兼容）。
 let D = null;
-try { D = require('./data.js'); } catch (e) { D = null; } // 独立自测时无 data.js 也能跑
+try { D = require('./const.js'); } catch (e) { D = null; } // 独立自测时无 data.js 也能跑
 
 const KEY = 'teacherWorkbenchV1';            // 老整包 key（迁移来源，签名不变）
 const META_KEY = 'teacherWorkbenchV2.meta';

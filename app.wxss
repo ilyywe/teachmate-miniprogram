@@ -136,3 +136,62 @@ picker.input{display:flex;align-items:center}
 .menu-arrow{font-size:40rpx;color:#c7c7cc}
 
 .menu-sub{font-size:28rpx;color:#86868b}
+
+/* ===== 设计系统 v2（任务#38）：商业级统一 + 深色模式 + 新增功能界面组件 =====
+   只追加覆盖，不删旧类名；wxml/绑定零改动。深色跟随系统 prefers-color-scheme，
+   app.json 已开 darkmode + theme.json 导航/tabBar 同步。 */
+page{--bg:#f5f5f7;--card:#ffffff;--card2:#f5f5f7;--ink:#1d1d1f;--sub:#86868b;--line:#f0f0f2;--track:#e8e8ed;--blue:#0071e3;--green:#34c759;--orange:#ff9500;--red:#ff3b30;--pink:#ff2d55;--purple:#af52de}
+.card,.item,.overview-box,.entry,.cell,.empty{border-radius:28rpx;box-shadow:0 6rpx 28rpx rgba(0,0,0,.05)}
+.btn{box-shadow:0 8rpx 24rpx rgba(0,113,227,.28)}
+.btn2{box-shadow:inset 0 0 0 2rpx rgba(0,0,0,.03)}
+.input,.textarea,.todo-input{transition:box-shadow .18s ease,background .18s ease}
+.input:focus,.textarea:focus{box-shadow:0 0 0 4rpx rgba(0,113,227,.18)}
+.chip,.tag,.seg-item,.entry,.cell,.menu-row,.todo-check{transition:all .18s ease}
+.menu-row:active,.row:active{opacity:.65}
+.overview-num,.statnum,.tile-v{font-variant-numeric:tabular-nums;letter-spacing:.5rpx}
+.hero-title,.h1{letter-spacing:.5rpx}
+/* 新增功能界面组件（后续功能直接套用，勿另造样式） */
+.banner{background:linear-gradient(135deg,#0071e3,#42a5f5);color:#fff;border-radius:28rpx;padding:36rpx 32rpx;margin-bottom:24rpx;box-shadow:0 10rpx 32rpx rgba(0,113,227,.30)}
+.banner-title{font-size:38rpx;font-weight:700;line-height:1.35}
+.banner-sub{font-size:28rpx;opacity:.88;margin-top:10rpx;line-height:1.55}
+.badge{display:inline-block;border-radius:999rpx;padding:6rpx 18rpx;font-size:24rpx;font-weight:600;background:#e8f2fe;color:#0071e3;vertical-align:middle}
+.badge-green{background:#e6f7ec;color:#1f9d4d}.badge-orange{background:#fff4e0;color:#ff9500}.badge-red{background:#fff1f0;color:#ff3b30}.badge-gray{background:#e8e8ed;color:#86868b}
+.searchbar{display:flex;align-items:center;gap:14rpx;background:#e8e8ed;border-radius:999rpx;padding:0 28rpx;height:84rpx;margin-bottom:24rpx}
+.searchbar input{flex:1;min-width:0;font-size:30rpx;height:84rpx;line-height:84rpx}
+.fab{position:fixed;right:36rpx;bottom:120rpx;width:104rpx;height:104rpx;border-radius:50%;background:#0071e3;color:#fff;font-size:52rpx;line-height:104rpx;text-align:center;box-shadow:0 12rpx 36rpx rgba(0,113,227,.38);z-index:50}
+.fab:active{opacity:.8;transform:scale(.96)}
+.sheet{background:#fff;border-radius:32rpx 32rpx 0 0;padding:20rpx 32rpx 48rpx}
+.sheet-grab{width:72rpx;height:8rpx;border-radius:999rpx;background:#d1d1d6;margin:0 auto 28rpx}
+.toast-card{background:rgba(29,29,31,.92);color:#fff;border-radius:20rpx;padding:24rpx 32rpx;font-size:29rpx;text-align:center;box-shadow:0 12rpx 40rpx rgba(0,0,0,.25)}
+.avatar{flex:none;width:88rpx;height:88rpx;border-radius:50%;background:#e8f2fe;color:#0071e3;font-size:34rpx;font-weight:700;line-height:88rpx;text-align:center}
+.kv{display:flex;justify-content:space-between;gap:24rpx;padding:20rpx 0;border-bottom:2rpx solid var(--line)}
+.kv:last-child{border-bottom:none}
+.kv-k{color:var(--sub);font-size:29rpx;flex:none}.kv-v{font-size:29rpx;font-weight:500;text-align:right;word-break:break-word}
+.divider{height:2rpx;background:var(--line);margin:24rpx 0}
+.skeleton{border-radius:16rpx;background:linear-gradient(90deg,#ececf0 25%,#f7f7fa 50%,#ececf0 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;min-height:36rpx}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.empty-icon{font-size:84rpx;line-height:1.2;margin-bottom:16rpx;opacity:.85}
+.progress-lg{height:24rpx}
+.list-card{display:flex;align-items:center;gap:22rpx;background:var(--card);border-radius:28rpx;padding:28rpx 30rpx;margin-bottom:18rpx;box-shadow:0 6rpx 28rpx rgba(0,0,0,.05)}
+.list-card:active{opacity:.75}
+@media (prefers-color-scheme:dark){
+page{--bg:#000000;--card:#1c1c1e;--card2:#2c2c2e;--ink:#f5f5f7;--sub:#98989f;--line:#2c2c2e;--track:#3a3a3c;background:#000;color:#f5f5f7}
+.card,.item,.overview-box,.entry,.cell,.empty,.list-card,.sheet{background:#1c1c1e;box-shadow:none}
+.card .item,.statbox,.passage,.q-opt,.searchbar{background:#2c2c2e}
+.h1,.h2,.h3,.title,.section-title,.section,.big,.label,.hero-title,.overview-num,.statnum,.empty-title,.menu-t,.dist-label{color:#f5f5f7}
+.subtitle,.muted,.small,.sub,.hero-sub,.hero-date,.overview-label,.foot,.statbox,.tile-k,.dist-count,.group-actions{color:#98989f}
+.input,.textarea{background:#2c2c2e;color:#f5f5f7}
+.btn2,.chip,.segmented{background:#2c2c2e;color:#f5f5f7}
+.seg-item{color:#f5f5f7}.seg-on{background:#48484a;box-shadow:none}
+.tag{background:#0a2a4a;color:#64b5f6}.tag-on{background:#0071e3!important;color:#fff!important}
+.progress,.dist-track,.bar-track{background:#3a3a3c}
+.row,.list-row,.switchrow,.preview-sec,.kv{border-bottom-color:#2c2c2e}
+.preview-sec{border-top-color:#2c2c2e}
+.divider{background:#2c2c2e}
+.btn-danger{background:#3a1512}
+.skeleton{background:linear-gradient(90deg,#2c2c2e 25%,#3a3a3c 50%,#2c2c2e 75%);background-size:200% 100%}
+.sheet-grab{background:#48484a}
+.avatar{background:#0a2a4a;color:#64b5f6}
+.badge{background:#0a2a4a;color:#64b5f6}.badge-green{background:#12351f;color:#4cd964}.badge-orange{background:#3a2a10;color:#ffb340}.badge-red{background:#3a1512;color:#ff6961}.badge-gray{background:#2c2c2e;color:#98989f}
+.ph{color:#636366}
+}

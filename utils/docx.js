@@ -206,6 +206,10 @@ function walkRendered(paper, renderOpts, visitor) {
       visitor.table(rows, widths);
       return startNo + questions.length;
     }
+    if (type === 'vocab') {
+      // 词语运用空号已在短文中（31. ______），不逐题印裸题号
+      return startNo + questions.length;
+    }
     if (type === 'dialogue' || isSharedBank(questions)) {
       var bank = questions.length ? normalizeOptions(questions[0]) : [];
       bank.forEach(function (op) {
@@ -717,6 +721,11 @@ function renderQuestions(questions, startNo, type, answers) {
     no = startNo + questions.length;
     return { xml: xml, nextNo: no };
   }
+  if (type === 'vocab') {
+    // 词语运用：空号在短文中，不逐题重复打印（曾印出32.-45.裸题号占栏）
+    no = startNo + questions.length;
+    return { xml: xml, nextNo: no };
+  }
   if (type === 'dialogue' || isSharedBank(questions)) {
     // 补全对话：选项方框只印一次，空号已在对话原文中，不再逐题重复打印。
     // type 缺失/误标但多题共用同一套 >4 选项时同样只印一次选项库，
@@ -996,14 +1005,24 @@ function buildDocumentXml(paper, options) {
     body += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
     body += para(run('参考答案', { bold: true, size: TEMPLATE.sizeSection }),
       { align: 'center', after: 100 });
+    // 先只列全部答案，再逐题详细解析（用户2026-12-27定稿）
+    answers.forEach(function (sec) {
+      if (!sec.items.length) return;
+      body += para(run(sec.sectionTitle, { bold: true, size: TEMPLATE.sizeMeta }),
+        { before: 120, after: 40, keepNext: true });
+      body += textPara(sec.items.map(function (a) {
+        return a.no + '. ' + a.answer;
+      }).join('　　'), { after: 40 });
+    });
+    body += para(run('详细解析', { bold: true, size: TEMPLATE.sizeSection }),
+      { align: 'center', before: 200, after: 100 });
     answers.forEach(function (sec) {
       if (!sec.items.length) return;
       body += para(run(sec.sectionTitle, { bold: true, size: TEMPLATE.sizeMeta }),
         { before: 120, after: 40, keepNext: true });
       sec.items.forEach(function (a) {
-        var line = a.no + '. ' + a.answer +
-          (a.explanation ? '　【解析】' + a.explanation : '');
-        body += textPara(line, { after: 40 });
+        body += textPara(a.no + '. ' + a.answer +
+          (a.explanation ? '　' + a.explanation : ''), { after: 40 });
       });
     });
   }

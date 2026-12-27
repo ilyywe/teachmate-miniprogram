@@ -1,8 +1,9 @@
 const A=require('../../utils/algo.js');const store=require('../../utils/store.js');
+function localISO(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 Page({data:{date:'',period:'',colleague:'',type:'coverForOther',list:[],summary:[]},
  onShow(){this.refresh();},
  refresh(){const s=store.load();this.setData({list:s.swaps,summary:A.swapSummary(s.swaps),
-  date:this.data.date||new Date().toISOString().slice(0,10)});},
+  date:this.data.date||localISO()});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
  setType(e){this.setData({type:e.currentTarget.dataset.k});},
  add(){if(!this.data.colleague){wx.showToast({title:'填同事姓名',icon:'none'});return;}

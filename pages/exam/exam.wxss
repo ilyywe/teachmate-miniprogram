@@ -1,7 +1,29 @@
-.chips{display:flex;flex-wrap:wrap;gap:14rpx;margin:16rpx 0 8rpx}
-.chip{width:calc((100% - 56rpx)/5);padding:20rpx 0;text-align:center;background:#f5f5f7;border-radius:999rpx;font-size:27rpx;color:#1d1d1f;box-sizing:border-box}
+.chips{white-space:nowrap;margin:20rpx 0 24rpx}
+.sel-text{background:#e8f2fe;color:#0071e3;border-radius:16rpx;padding:20rpx 24rpx;font-size:28rpx;font-weight:600;margin:8rpx 0 4rpx}
+.chip{display:inline-block;padding:18rpx 34rpx;margin-right:14rpx;text-align:center;background:#f5f5f7;border-radius:999rpx;font-size:27rpx;color:#1d1d1f;box-sizing:border-box}
 .chip.on{background:#0071e3;color:#fff;font-weight:600}
 .bar-row{display:flex;align-items:center;gap:16rpx;padding:12rpx 0}
 .bar-k{width:80rpx;font-size:28rpx;flex-shrink:0}
 .bar-track{flex:1;height:16rpx;background:#f0f0f2;border-radius:999rpx;overflow:hidden}
 .bar-v{width:170rpx;text-align:right;font-size:28rpx;color:#86868b;flex-shrink:0}
+
+.structure{color:#86868b;font-size:26rpx;margin-top:20rpx}
+
+.sec-head{display:flex;align-items:center;gap:20rpx;padding:24rpx 4rpx}
+.sec-head:active{opacity:.7}
+.sec-num{width:64rpx;height:64rpx;border-radius:50%;color:#fff;font-size:30rpx;font-weight:700;text-align:center;line-height:64rpx;flex-shrink:0}
+.sec-main{flex:1;min-width:0}
+.sec-name{font-size:33rpx;font-weight:600}
+.sec-desc{font-size:25rpx;color:#86868b;margin-top:4rpx}
+.sec-score{background:#f5f5f7;color:#1d1d1f;font-size:26rpx;font-weight:600;border-radius:999rpx;padding:8rpx 20rpx;flex-shrink:0}
+.sec-chev{color:#c7c7cc;font-size:44rpx;line-height:1;flex-shrink:0;transition:transform .2s ease}
+.sec-chev.open{transform:rotate(90deg)}
+
+/* #38 v2 */
+.chip{transition:all .18s ease}.chip:active{opacity:.72;transform:scale(.97)}
+.sec-head{border-radius:20rpx}.bar-fill{transition:width .6s ease}
+@media (prefers-color-scheme:dark){
+.chip{background:#2c2c2e;color:#f5f5f7}.chip.on{background:#0071e3;color:#fff}
+.sel-text{background:#0a2a4a;color:#64b5f6}.structure,.bar-v,.sec-desc{color:#98989f}
+.bar-track{background:#3a3a3c}.sec-score{background:#2c2c2e;color:#f5f5f7}.sec-chev{color:#636366}
+}

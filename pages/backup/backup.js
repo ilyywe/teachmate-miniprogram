@@ -38,5 +38,4 @@ Page({data:{importText:'',storageText:''},
    success:r=>{if(r.confirm){store.save(obj);wx.showToast({title:'已恢复'});this.onShow();}}});
  },
  clearAll(){wx.showModal({title:'清空数据',content:'将删除本机全部数据（班级、成绩、课表等），确定吗？',success:r=>{
-   if(r.confirm){store.save(store.defaultState());wx.showToast({title:'已清空'});this.onShow();}}});},
- placeholder(e){wx.navigateTo({url:'/pages/placeholder/placeholder?type='+e.currentTarget.dataset.t});}});
+   if(r.confirm){store.save(store.defaultState());wx.showToast({title:'已清空'});this.onShow();}}});});}});

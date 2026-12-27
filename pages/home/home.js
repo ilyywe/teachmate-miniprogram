@@ -1,20 +1,21 @@
-const store=require('../../utils/store.js');const D=require('../../utils/data.js');const A=require('../../utils/algo.js');const INS=require('../../utils/insights.js');
-Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',todos:[],todoInput:'',entries:[
+const store=require('../../utils/store.js');const D=require('../../utils/const.js');const INS=require('../../utils/insights.js');
+function localISO(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',tempName:'',todos:[],todoInput:'',entries:[
  {t:'组题',s:'20单元智能组卷',c:'#0071e3',u:'/pages/exam/exam'},{t:'成绩报告',s:'导入自动分析',c:'#34c759',u:'/pages/scores/scores'},{t:'教案教研',s:'草稿照着抄',c:'#ff9500',u:'/pages/lesson/lesson'},
  {t:'复习提纲',s:'薄弱优先打卡',c:'#af52de',u:'/pages/review/review'},{t:'班级名单',s:'分组与预警',c:'#ff2d55',u:'/pages/classes/classes'},{t:'课表',s:'常规与临时',c:'#5ac8fa',u:'/pages/schedule/schedule'},
  {t:'临时假',s:'额度与扣款',c:'#ffcc00',u:'/pages/leave/leave'},{t:'调课代课',s:'欠课自动汇总',c:'#64d2ff',u:'/pages/swap/swap'},{t:'备份',s:'导出与恢复',c:'#8e8e93',u:'/pages/mine/mine'}]},
  onShow(){this.refresh();clearInterval(this._t);this._t=setInterval(()=>this.refresh(),60000);},
  onHide(){clearInterval(this._t);},
- refresh(){const s=store.load();const now=new Date();let wd=now.getDay()-1;if(wd<0)wd=6;
-  const todayStr=now.toISOString().slice(0,10);
+ refresh(){try{this._refresh();}catch(e){console.error(e);wx.showToast({title:'数据异常，已用默认显示',icon:'none'});}},
+ _refresh(){const s=store.load();const now=new Date();let wd=now.getDay()-1;if(wd<0)wd=6;
+  const todayStr=localISO(now);
   const temp=s.tempSchedules.find(t=>t.start<=todayStr&&todayStr<=t.end);
   const grid=temp?temp.grid:s.schedule;
-  const lessons=[];D.PERIODS.forEach((p,i)=>{const v=grid[i][wd];if(v)lessons.push({period:isNaN(+p[0])?p[0]:'第'+p[0]+'节',time:p[1],cls:v==='23'||v==='24'?v+'班':v,cc:v==='23'?'c23':v==='24'?'c24':v==='23/24'?'cboth':'cother'});});
-  const month=todayStr.slice(0,7);const ls=A.leaveSummary(s.leaves,month,s.leaveConfig);
-  const nc=INS.nextClass(s);const lw=INS.leaveWarning(s);
+  const lessons=[];D.PERIODS.forEach((p,i)=>{const v=grid&&grid[i]?grid[i][wd]:'';if(v)lessons.push({period:isNaN(+p[0])?p[0]:'第'+p[0]+'节',time:p[1],cls:v==='23'||v==='24'?v+'班':v,cc:v==='23'?'c23':v==='24'?'c24':v==='23/24'?'cboth':'cother'});});
+    const nc=INS.nextClass(s);const lw=INS.leaveWarning(s);
   this.setData({today:D.WEEKDAYS[wd]+(temp?'（临时课表：'+temp.name+'）':''),lessons,
    nextText:nc?(nc.minutesUntil!=null?nc.minutesUntil+'分钟后':'第'+nc.period+'节 '+nc.cell+'班'):'无',
-   leaveLeft:lw.left,
+   leaveLeft:lw.left,tempName:temp?temp.name:'',
    todos:(s.todos||[]).slice().sort((a,b)=>(a.done-b.done)||(b.createdAt-a.createdAt)),
    leaveText:[(nc||{}).message,lw.message,INS.swapSummary(s).open?INS.swapSummary(s).message:''].filter(Boolean).join('\n')});},
  todoInput(e){this.setData({todoInput:e.detail.value});},
@@ -25,5 +26,5 @@ Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',todos:[],t
   t.done=!t.done;store.save(s);this.refresh();wx.showToast({title:t.done?'已完成':'已恢复',icon:'success'});},
  delTodo(e){const id=e.currentTarget.dataset.id;const s=store.load();s.todos=(s.todos||[]).filter(x=>x.id!==id);store.save(s);this.refresh();wx.showToast({title:'已删除',icon:'success'});},
  go(e){const u=e.currentTarget.dataset.u;
-  if(['/pages/home/home','/pages/exam/exam','/pages/scores/scores','/pages/schedule/schedule','/pages/mine/mine'].includes(u))wx.switchTab({url:u});
+  if(['/pages/home/home','/pages/exam/exam','/pages/scores/scores','/pages/mine/mine'].includes(u))wx.switchTab({url:u});
   else wx.navigateTo({url:u});}});
