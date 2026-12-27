@@ -1,24 +1,13 @@
 <view class="wrap">
  <view class="hero">
-  <view class="eyebrow">我的</view><view class="h1">我的</view>
-  <view class="subtitle">数据只存在这台手机上</view><view class="small" wx:if="{{storageText}}">{{storageText}}</view>
+  <view class="hero-title">我的</view>
+  <view class="hero-sub">数据只存在这台手机上</view><view class="small" wx:if="{{storageText}}">{{storageText}}</view>
  </view>
- <view class="card">
-  <view class="title">备份</view>
-  <view class="sub">换手机或清缓存前先导出一份。备份含学生姓名和成绩，请勿公开分享。</view>
-  <view class="btn" bindtap="backup">导出备份文件</view>
+ <view class="card menu">
+  <view class="menu-row" bindtap="goBackup"><text class="menu-t">数据备份与恢复</text><text class="menu-arrow">›</text></view>
  </view>
- <view class="card">
-  <view class="title">恢复</view>
-  <view class="sub">选备份文件直接恢复，恢复会覆盖当前全部数据。也可以粘贴内容恢复。</view>
-  <textarea class="textarea" placeholder="粘贴备份内容" bindinput="input"></textarea>
-  <view class="btn" bindtap="restoreFile">选择备份文件恢复</view>
-  <view class="btn2" bindtap="restore">从粘贴内容恢复</view>
- </view>
- <view class="card">
-  <view class="title warn">危险操作</view>
-  <view class="sub">清空后班级、成绩、课表等全部删除，无法找回。</view>
-  <view class="btn-warn" bindtap="clearAll">清空全部数据</view>
+ <view class="card menu">
+  <view class="menu-row" bindtap="feedback"><text class="menu-t">意见反馈</text><text class="menu-sub">770957815@qq.com</text></view>
  </view>
  <view class="foot">初中英语教师工作台 · 本地版 · 不注册不上云</view>
 </view>

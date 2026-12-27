@@ -12,13 +12,28 @@
  </view>
  <view class="card" wx:if="{{lessons.length}}">
   <view class="title">今日课程</view>
-  <view class="lesson" wx:for="{{lessons}}" wx:key="*this">
-   <view class="dot"></view><text class="lesson-text">{{item}}</text>
+  <view class="lesson" wx:for="{{lessons}}" wx:key="index">
+   <view class="lesson-period">{{item.period}}</view>
+   <view class="lesson-time">{{item.time}}</view>
+   <view class="lesson-cls {{item.cc}}">{{item.cls}}</view>
   </view>
  </view>
  <view class="card" wx:if="{{leaveText}}">
   <view class="title">智能提醒</view>
   <view class="sub" style="white-space:pre-wrap">{{leaveText}}</view>
+ </view>
+ <view class="card">
+  <view class="title">待办事项</view>
+  <view class="todo-add">
+   <input class="todo-input" placeholder="例如：批改23班限时训练" placeholder-class="ph" value="{{todoInput}}" bindinput="todoInput" bindconfirm="addTodo" confirm-type="done"/>
+   <button class="todo-btn" bindtap="addTodo">添加</button>
+  </view>
+  <view class="todo" wx:for="{{todos}}" wx:key="id">
+   <view class="todo-check {{item.done?'on':''}}" bindtap="toggleTodo" data-id="{{item.id}}">{{item.done?'✓':''}}</view>
+   <view class="todo-text {{item.done?'done':''}}" bindtap="toggleTodo" data-id="{{item.id}}">{{item.text}}</view>
+   <view class="todo-del" bindtap="delTodo" data-id="{{item.id}}">删除</view>
+  </view>
+  <view class="sub" wx:if="{{!todos.length}}">暂无待办，把今天要处理的事记在这里。</view>
  </view>
  <view class="section">常用功能</view>
  <view class="grid">

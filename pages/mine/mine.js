@@ -39,4 +39,6 @@ Page({data:{importText:'',storageText:''},
  },
  clearAll(){wx.showModal({title:'清空数据',content:'将删除本机全部数据（班级、成绩、课表等），确定吗？',success:r=>{
    if(r.confirm){store.save(store.defaultState());wx.showToast({title:'已清空'});this.onShow();}}});},
+ feedback(){wx.setClipboardData({data:'770957815@qq.com',success:()=>wx.showToast({title:'邮箱已复制'})});},
+ goBackup(){wx.navigateTo({url:'/pages/backup/backup'});},
  placeholder(e){wx.navigateTo({url:'/pages/placeholder/placeholder?type='+e.currentTarget.dataset.t});}});

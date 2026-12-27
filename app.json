@@ -10,7 +10,8 @@
   "pages/leave/leave",
   "pages/swap/swap",
   "pages/mine/mine",
-  "pages/placeholder/placeholder"
+  "pages/placeholder/placeholder",
+  "pages/backup/backup"
  ],
  "window": {
   "navigationBarTitleText": "英语教师工作台",

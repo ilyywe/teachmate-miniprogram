@@ -1,0 +1,20 @@
+<view class="wrap">
+ <view class="hero"><view class="hero-title">数据备份</view><view class="hero-sub">数据只存在这台手机上{{storageText?' · '+storageText:''}}</view></view>
+ <view class="card">
+  <view class="title">备份</view>
+  <view class="sub">换手机或清缓存前先导出一份。备份含学生姓名和成绩，请勿公开分享。</view>
+  <view class="btn" bindtap="backup">导出备份文件</view>
+ </view>
+ <view class="card">
+  <view class="title">恢复</view>
+  <view class="sub">选备份文件直接恢复，恢复会覆盖当前全部数据。也可以粘贴内容恢复。</view>
+  <textarea class="textarea" placeholder="粘贴备份内容" bindinput="input"></textarea>
+  <view class="btn" bindtap="restoreFile">选择备份文件恢复</view>
+  <view class="btn2" bindtap="restore">从粘贴内容恢复</view>
+ </view>
+ <view class="card">
+  <view class="title warn">危险操作</view>
+  <view class="sub">清空后班级、成绩、课表等全部删除，无法找回。</view>
+  <view class="btn-warn" bindtap="clearAll">清空全部数据</view>
+ </view>
+</view>

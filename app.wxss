@@ -129,3 +129,10 @@ picker.input{display:flex;align-items:center}
 .ph{color:#b0b0b5}
 
 .tag-on{background:#0071e3!important;color:#fff!important}
+
+.menu{padding:8rpx 32rpx}
+.menu-row{display:flex;align-items:center;justify-content:space-between;padding:30rpx 0}
+.menu-t{font-size:32rpx}
+.menu-arrow{font-size:40rpx;color:#c7c7cc}
+
+.menu-sub{font-size:28rpx;color:#86868b}
