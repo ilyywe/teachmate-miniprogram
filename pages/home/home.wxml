@@ -10,20 +10,12 @@
   <view class="overview-box"><view class="overview-num overview-next">{{nextText}}</view><view class="overview-label">下一节</view></view>
   <view class="overview-box"><view class="overview-num {{leaveLeft<=1?'overview-warn':''}}">{{leaveLeft}}次</view><view class="overview-label">临时假剩余</view></view>
  </view>
- <view class="card" wx:if="{{lessons.length}}节">
+ <view class="card" wx:if="{{lessons.length}}">
   <view class="title">今日课程<text class="temp-badge" wx:if="{{tempName}}">临时课表·{{tempName}}</text></view>
-  <view class="lesson" wx:for="{{lessons}}" wx:key="index">
+  <view class="lesson {{item.done?'done':''}}" wx:for="{{lessons}}" wx:key="index">
    <view class="lesson-period">{{item.period}}</view>
    <view class="lesson-time">{{item.time}}</view>
    <view class="lesson-cls {{item.cc}}">{{item.cls}}</view>
-  </view>
- </view>
- <view class="section">常用功能</view>
- <view class="grid">
-  <view class="entry" wx:for="{{entries}}" wx:key="t" bindtap="go" data-u="{{item.u}}">
-   <view class="entry-dot" style="background:{{item.c}}"></view>
-   <view class="entry-t">{{item.t}}</view>
-   <view class="entry-s">{{item.s}}</view>
   </view>
  </view>
  <view class="foot">数据只存在本机，不上云</view>

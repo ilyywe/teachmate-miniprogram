@@ -44,3 +44,6 @@
 .overview-next{font-size:34rpx;letter-spacing:0}
 
 .overview-warn{color:#ff3b30}
+
+.lesson.done{opacity:.45}
+.lesson.done .lesson-cls{background:#f5f5f7;color:#86868b}

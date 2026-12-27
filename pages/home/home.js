@@ -11,7 +11,8 @@ Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',tempName:'
   const todayStr=localISO(now);
   const temp=s.tempSchedules.find(t=>t.start<=todayStr&&todayStr<=t.end);
   const grid=temp?temp.grid:s.schedule;
-  const lessons=[];D.PERIODS.forEach((p,i)=>{const v=grid&&grid[i]?grid[i][wd]:'';if(v)lessons.push({period:isNaN(+p[0])?p[0]:'第'+p[0]+'节',time:p[1],cls:v==='23'||v==='24'?v+'班':v,cc:v==='23'?'c23':v==='24'?'c24':v==='23/24'?'cboth':'cother'});});
+  const lessons=[];D.PERIODS.forEach((p,i)=>{const v=grid&&grid[i]?grid[i][wd]:'';if(v){const end=(p[1].split('-')[1]||p[1]).split(':');const now=new Date();const done=now.getHours()*60+now.getMinutes()>=(+end[0])*60+(+end[1]||0);lessons.push({done,period:isNaN(+p[0])?p[0]:'第'+p[0]+'节',time:p[1],cls:v==='23'||v==='24'?v+'班':v,cc:v==='23'?'c23':v==='24'?'c24':v==='23/24'?'cboth':'cother'});}});
+  if(s.duty&&s.duty.date===todayStr)lessons.push({done:now.getHours()*60+now.getMinutes()>=20*60+30,period:'坐班',time:'晚上-20:30',cls:'坐班',cc:'cother'});
     const nc=INS.nextClass(s);const lw=INS.leaveWarning(s);
   this.setData({today:D.WEEKDAYS[wd]+(temp?'（临时课表：'+temp.name+'）':''),lessons,
    nextText:nc?(nc.minutesUntil!=null?(nc.minutesUntil>=60?Math.floor(nc.minutesUntil/60)+'小时'+(nc.minutesUntil%60?nc.minutesUntil%60+'分':'')+'后':nc.minutesUntil+'分钟后'):'第'+nc.period+'节 '+nc.cell+'班'):'无',
