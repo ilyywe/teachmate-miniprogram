@@ -123,6 +123,10 @@ function normalize(state) {
     out.schedule=fixGrid(out.schedule);
     // 常规课表全空（异常覆盖）时自动恢复预置课表，避免看着像被删
     if(out.schedule.every(r=>!Array.isArray(r)||r.every(c=>!c)))out.schedule=clone(base.schedule);
+    // 临时课表到期自动删除（结束日期早于今天）
+    const _now=new Date(),_p=n=>String(n).padStart(2,'0');
+    const _today=_now.getFullYear()+'-'+_p(_now.getMonth()+1)+'-'+_p(_now.getDate());
+    if(Array.isArray(out.tempSchedules))out.tempSchedules=out.tempSchedules.filter(t=>t&&t.end>=_today);
     out.tempSchedules=(out.tempSchedules||[]).map(t=>Object.assign({},t,{grid:fixGrid(t.grid)}));
   }
   out.leaveConfig = Object.assign({}, base.leaveConfig,

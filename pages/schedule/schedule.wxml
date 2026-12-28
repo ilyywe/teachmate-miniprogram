@@ -18,7 +18,7 @@
   <picker range="{{weekdays}}" bindchange="pickDuty"><view class="btn {{dutyText&&dutyText.indexOf('还没')<0?'btn2':''}}">{{dutyText&&dutyText.indexOf('还没')<0?'更改坐班':'选一天坐班'}}</view></picker>
  </view>
  <view class="card"><view class="title">临时课表（月考前）</view>
-  <view class="sub">创建后是空白课表，生效期内首页和课表只显示临时课表，过期自动恢复原课表。生效期间点上面格子填。</view>
+  <view class="sub">创建后是空白课表，生效期内首页和课表只显示临时课表，过期自动恢复原课表并删除临时课表。生效期间点上面格子填。</view>
   <picker range="{{tempNames}}" bindchange="pickTempName"><view class="input">名称：{{tempName||'请选择'}}</view></picker>
   <picker mode="date" bindchange="input" data-k="tempStart"><view class="input">开始：{{tempStart||'请选择'}}</view></picker>
   <picker mode="date" bindchange="input" data-k="tempEnd"><view class="input">结束：{{tempEnd||'请选择'}}</view></picker>
