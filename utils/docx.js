@@ -160,7 +160,7 @@ function renderedPassageText(text, startNo, questionCount, type) {
   return String(text || '').replace(/__(\d+)__/g, function (m, n) {
     var idx = parseInt(n, 10);
     var no = (startNo && idx >= 1 && idx <= questionCount) ? startNo + idx - 1 : idx;
-    if (type === 'dialogue') return no + '. \uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F';
+    if (type === 'dialogue') return no + '. ' + '\uFF3F'.repeat(20);
     return '__' + no + '__';
   });
 }
@@ -177,13 +177,13 @@ function walkRendered(paper, renderOpts, visitor) {
   var o = renderOpts || {};
   var emblem = o.emblem || (paper && paper.emblem);
   visitor.para((paper.title || '初二英语限时训练') +
-    '    命制人：' + (paper.maker || '______'),
+    '          命制人：' + (paper.maker || '______'),
     { size: TEMPLATE.sizeTitle, line: 300, before: 0, after: 20, bold: true,
       prefixPt: emblem ? 39 : 0,
       minHeightPt: emblem ? (emblem.heightPt || 30) : 0 });
-  visitor.para('考查范围：' + (normalizeScope(paper.scope) || '______') +
-    '  使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
-    '  审核人：' + (paper.reviewer || '______'),
+  visitor.para('        考查范围：' + (normalizeScope(paper.scope) || '______') +
+    '    使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
+    '    审核人：' + (paper.reviewer || '______'),
     { size: TEMPLATE.sizeMeta, line: 300, before: 0, after: 80, bold: true });
   if (paper.showStudentInfo) {
     visitor.para('班级：' + (paper.className || '________') +
@@ -936,12 +936,12 @@ function buildDocumentXml(paper, options) {
   var emblem = normalizeEmblem(o.emblem || paper.emblem);
   var titleRuns = (emblem ? emblemRunXml(emblem) : '') +
     run(paper.title || '初二英语限时训练', { bold: true, size: TEMPLATE.sizeTitle }) +
-    run('    命制人：' + (paper.maker || '______'),
+    run('          命制人：' + (paper.maker || '______'),
       { bold: true, size: TEMPLATE.sizeMeta });
   body += para(titleRuns, { before: 0, after: 20, line: 300 });
   var meta = '考查范围：' + (normalizeScope(paper.scope) || '______') +
-    '  使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
-    '  审核人：' + (paper.reviewer || '______');
+    '    使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
+    '    审核人：' + (paper.reviewer || '______');
   body += para(run(meta, { bold: true, size: TEMPLATE.sizeMeta }),
     { after: 80, line: 300, bottomBorder: true });
   if (paper.showStudentInfo) {

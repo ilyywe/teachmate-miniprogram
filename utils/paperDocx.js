@@ -23,7 +23,7 @@ function normalizeBlankText(text, qCount, opts) {
   // 词语运用/补全对话用「31. ______」长空可书写；完形用带下划线的空号
   if (opts && opts.numbered) {
     const start = opts.startNo || 1;
-    return t.replace(re, () => (start + (i++)) + '. ____________');
+    return t.replace(re, () => (start + (i++)) + '. ____________________');
   }
   return t.replace(re, () => '__' + (++i) + '__');
 }
