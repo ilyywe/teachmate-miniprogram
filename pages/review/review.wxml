@@ -9,6 +9,6 @@
     <view class="btn2" bindtap="smartOutline">智能提纲（全册知识点·薄弱优先）</view>
   </view>
   <view class="card" wx:if="{{content}}"><text class="prewrap" style="white-space:pre-wrap;line-height:1.7">{{content}}</text>
-    <view class="btn" bindtap="exportDoc">导出Word</view><view class="btn2" bindtap="copy">复制文字</view>
+    <view class="btn" bindtap="exportDoc">导出 PDF</view>
   </view>
 </view>

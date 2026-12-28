@@ -85,7 +85,7 @@ ok('名单解析学号姓名', ()=>{
   assert.strictEqual(rows[0].no, '1'); assert.strictEqual(rows[2].name, '王五');
 });
 ok('教案/教研/提纲生成', ()=>{
-  const u6 = D.UNITS.find(u=>u.name==='Unit 6');
+  const u6 = D.UNITS.find(u=>u.name==='初二上 Unit 6');
   assert(A.lessonDraft(u6,'lesson').includes('教学目标'));
   assert(A.lessonDraft(u6,'research').includes('promise'));
   assert(A.reviewOutline(u6).includes('复习提纲'));
@@ -183,7 +183,7 @@ ok('Unit7-8组题与换题', ()=>{
   const e2=A.replaceSection(e,'cloze',99,'u78');
   assert.notStrictEqual(e2.cloze.id,e.cloze.id);
   assert(D.CLOZE.some(x=>x.id==='c78') && D.WORDUSE.some(x=>x.id==='w78'));
-  assert.strictEqual(D.UNITS.find(u=>u.name==='Unit 8').title,'食物制作');assert.strictEqual(D.UNITS.length,20);
+  assert.strictEqual(D.UNITS.find(u=>u.name==='初二上 Unit 8').title,'食物制作');assert.strictEqual(D.UNITS.length,20);
 });
 
 console.log('\n全部通过：' + passed + ' 项');

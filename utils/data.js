@@ -1,6 +1,6 @@
 // 内置数据：题库为自编示例题（Unit5-8主题：职业理想/未来计划），老师可导入自己的题扩充
 const UNITS = [
-  { id: 'u5', name: 'Unit 5', title: '职业与梦想', words: [
+  { id: 'u5', name: '初二上 Unit 5', title: '职业与梦想', words: [
     ['dream','n./v.','梦想；做梦','have a dream / dream of doing'],['future','n.','未来','in the future'],
     ['doctor','n.','医生','be a doctor'],['teacher','n.','教师',''],['scientist','n.','科学家',''],
     ['reporter','n.','记者',''],['grow up','phr.','长大','when I grow up'],['be going to','phr.','打算','be going to do sth.'],
@@ -8,7 +8,7 @@ const UNITS = [
     ['hope','v.','希望','hope to do'],['plan','n./v.','计划','make a plan / plan to do']],
     grammar: ['be going to + 动词原形：表示打算、计划', 'want / hope / plan to do sth.', 'when I grow up 引导时间状语从句'],
     phrases: ['in the future 将来', 'grow up 长大', 'be sure about 确定', 'make sure 确保', 'keep on doing 坚持做'] },
-  { id: 'u6', name: 'Unit 6', title: '决心与计划', words: [
+  { id: 'u6', name: '初二上 Unit 6', title: '决心与计划', words: [
     ['resolution','n.','决心','make a resolution'],['promise','n./v.','承诺','make/keep/break a promise; promise to do'],
     ['achieve','v.','实现','achieve one\'s dream'],['improve','v.','提高','improve oneself'],
     ['physical','adj.','身体的','physical health'],['take up','phr.','开始从事','take up a hobby'],
@@ -17,14 +17,14 @@ const UNITS = [
     ['mean','v.','意思是','mean doing / mean to do'],['fail','v.','失败','fail to do']],
     grammar: ['promise / advise / encourage sb. to do sth.', 'too...to... 太……而不能', 'enough to do 足够……去做', 'although 引导让步状语从句'],
     phrases: ['at the start of 在……开始', 'take up 开始从事', 'hardly ever 几乎从不', 'be able to 能够', 'agree with 同意'] },
-  { id: 'u7', name: 'Unit 7', title: '未来生活', words: [
+  { id: 'u7', name: '初二上 Unit 7', title: '未来生活', words: [
     ['future','n.','未来','in the future'],['robot','n.','机器人',''],['pollution','n.','污染','air pollution'],
     ['environment','n.','环境','protect the environment'],['planet','n.','行星',''],['earth','n.','地球',''],
     ['plant','v./n.','种植；植物','plant trees'],['peace','n.','和平',''],['sea','n.','海洋',''],
     ['sky','n.','天空',''],['probably','adv.','大概',''],['during','prep.','在……期间','during the holiday']],
     grammar: ['will + 动词原形：表示将来', 'there will be 将会有', 'more / less / fewer 的用法'],
     phrases: ['in the future 将来', 'play a part in 参与', 'over and over again 反复', 'hundreds of 数以百计的'] },
-  { id: 'u8', name: 'Unit 8', title: '（待补充）', words: [], grammar: [], phrases: [] }
+  { id: 'u8', name: '初二上 Unit 8', title: '（待补充）', words: [], grammar: [], phrases: [] }
 ];
 
 // 完形：每套10空
@@ -183,7 +183,7 @@ var T=[[['初二上 Unit 1','假期活动',[['anyone','pron.','任何人',''],['
 var keep={};UNITS.forEach(function(u){keep[u.name]=u;});
 var all=T.map(function(e){var x=e[0];return {name:x[0],title:x[1],words:x[2],grammar:e[1],phrases:e[2]};});
 // 插入原有U5-U8到正确位置
-var order=['初二上 Unit 1','初二上 Unit 2','初二上 Unit 3','初二上 Unit 4','Unit 5','Unit 6','Unit 7','Unit 8','初二上 Unit 9','初二上 Unit 10','初二下 Unit 1','初二下 Unit 2','初二下 Unit 3','初二下 Unit 4','初二下 Unit 5','初二下 Unit 6','初二下 Unit 7','初二下 Unit 8','初二下 Unit 9','初二下 Unit 10'];
+var order=['初二上 Unit 1','初二上 Unit 2','初二上 Unit 3','初二上 Unit 4','初二上 Unit 5','初二上 Unit 6','初二上 Unit 7','初二上 Unit 8','初二上 Unit 9','初二上 Unit 10','初二下 Unit 1','初二下 Unit 2','初二下 Unit 3','初二下 Unit 4','初二下 Unit 5','初二下 Unit 6','初二下 Unit 7','初二下 Unit 8','初二下 Unit 9','初二下 Unit 10'];
 var byName={};all.forEach(function(u){byName[u.name]=u;});Object.keys(keep).forEach(function(k){byName[k]=keep[k];});
 UNITS.length=0;order.forEach(function(n){if(byName[n])UNITS.push(byName[n]);});
 })();

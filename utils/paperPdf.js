@@ -924,7 +924,39 @@ function buildPaperPdf(paper, options) {
     studentColumns: chosenFlow.endCol + 1, questions: built.questionCount };
   return bytes;
 }
+function buildTextPdf(title, text) {
+  USED_CJK = {};
+  var W = 595.28, H = 841.89, M = 56.7, fontPt = 12, lineH = 21;
+  var maxW = W - M * 2;
+  var lines = [];
+  String(title || '').split(/\n/).forEach(function (l) { lines.push({ t: l, bold: true, size: 16 }); });
+  lines.push({ t: '', bold: false, size: fontPt });
+  String(text || '').split(/\n/).forEach(function (para) {
+    if (!para.trim()) { lines.push({ t: '', bold: false, size: fontPt }); return; }
+    var cur = '';
+    for (var i = 0; i < para.length; i++) {
+      var ch = para[i];
+      if (textWidthPt(cur + ch, fontPt, false) > maxW && cur) { lines.push({ t: cur, bold: false, size: fontPt }); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) lines.push({ t: cur, bold: false, size: fontPt });
+  });
+  var perPage = Math.floor((H - M * 2) / lineH);
+  var pageContents = [];
+  for (var p0 = 0; p0 < lines.length; p0 += perPage) {
+    var ops = pageOps(false);
+    var y = H - M;
+    lines.slice(p0, p0 + perPage).forEach(function (l) {
+      if (l.t) ops.text([{ text: l.t, bold: l.bold }], M, y, l.size);
+      y -= lineH;
+    });
+    pageContents.push(ops.content());
+  }
+  if (!pageContents.length) pageContents.push(pageOps(false).content());
+  return assemblePdf(pageContents, null, title || '教案');
+}
 module.exports = {
+  buildTextPdf: buildTextPdf,
   buildPaperPdf: buildPaperPdf,
   buildStudentPdf: function (paper, o) {
     return buildPaperPdf(paper, Object.assign({}, o, { withAnswers: false }));

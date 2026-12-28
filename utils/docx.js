@@ -187,7 +187,7 @@ function walkRendered(paper, renderOpts, visitor) {
       prefixPt: emblem ? 60 : 0,
       minHeightPt: emblem ? (emblem.heightPt || 30) : 0 });
   visitor.para('        考查范围：' + (normalizeScope(paper.scope) || '______') +
-    '    使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
+    '        使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
     '    审核人：' + (paper.reviewer || '______'),
     { size: TEMPLATE.sizeMeta, line: 300, before: 0, after: 80, bold: true });
   if (paper.showStudentInfo) {
@@ -951,15 +951,16 @@ function buildDocumentXml(paper, options) {
   // 天然只到栏宽）。全篇一个两栏节，不再全宽居中。无校徽图时不伪造。
   var emblem = normalizeEmblem(o.emblem || paper.emblem);
   var titleRuns = (emblem ? emblemRunXml(emblem) : '') +
-    run('        ' + (paper.title || '初二英语限时训练'), { bold: true, size: TEMPLATE.sizeTitle }) +
+    run('            ' + (paper.title || '初二英语限时训练'), { bold: true, size: TEMPLATE.sizeTitle }) +
     run('        命制人：' + (paper.maker || '______'),
       { bold: true, size: TEMPLATE.sizeMeta });
   body += para(titleRuns, { before: 0, after: 20, line: 300 });
   var meta = '考查范围：' + (normalizeScope(paper.scope) || '______') +
-    '    使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
+    '        使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
     '    审核人：' + (paper.reviewer || '______');
   body += para(run(meta, { bold: true, size: TEMPLATE.sizeMeta }),
-    { after: 80, line: 300, bottomBorder: true, leftIndent: 1350 });
+    { after: 0, line: 300, leftIndent: 1750 });
+  body += para('', { after: 80, line: 120, bottomBorder: true });
   if (paper.showStudentInfo) {
     body += para(run('班级：' + (paper.className || '________') +
       '    姓名：____________    得分：____________',

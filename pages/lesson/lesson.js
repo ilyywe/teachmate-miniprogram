@@ -1,4 +1,4 @@
-const D=require('../../utils/data.js');const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js');const store=require('../../utils/store.js');const SP=require('../../utils/smartPlan.js');
+const D=require('../../utils/data.js');const A=require('../../utils/algo.js');const E=require('../../utils/exporter.js');const store=require('../../utils/store.js');const SP=require('../../utils/smartPlan.js');const PP=require('../../utils/paperPdf.js');
 Page({data:{units:D.UNITS.map(u=>u.name+' '+u.title),unitIdx:1,kind:'lesson',content:'',big:false,archives:[],plan:'',groups:''},
  onShow(){this.refresh();},
  refresh(){const s=store.load();this.setData({archives:s.lessons});},
@@ -19,4 +19,10 @@ Page({data:{units:D.UNITS.map(u=>u.name+' '+u.title),unitIdx:1,kind:'lesson',con
   this.setData({plan:plan.map(x=>x.date+' '+x.dayText+' '+x.title+'｜'+x.focus).join('\n')});wx.showToast({title:'下周教案已排好'});},
  classifyArchives(){const s=store.load();const g=SP.groupLessons(s.lessons);
   this.setData({groups:g.length?g.map(x=>x.name+'：'+x.count+'篇').join('\n'):'暂无存档，先生成并存档教案/教研。'});wx.showToast({title:'已按知识点归类'});},
- exportDoc(){E.shareTextFile('教案教研.doc',E.textToDocHtml('教案/教研草稿',this.data.content)).catch(()=>E.copyText(this.data.content));}});
+ exportDoc(){if(!this.data.content){wx.showToast({title:'先生成草稿',icon:'none'});return;}
+  const unit=D.UNITS[this.data.unitIdx];
+  const title=unit.name+' '+unit.title+' '+(this.data.kind==='lesson'?'教案':'教研笔记');
+  try{const bytes=PP.buildTextPdf(title,this.data.content);
+   E.shareBinaryFile(title+'.pdf',bytes).then(()=>wx.showToast({title:'请选择发送/保存'}))
+    .catch(()=>wx.showModal({title:'导出提示',content:'文件分享失败，请重试。',showCancel:false}));
+  }catch(err){wx.showModal({title:'导出失败',content:err.message,showCancel:false});}}});
