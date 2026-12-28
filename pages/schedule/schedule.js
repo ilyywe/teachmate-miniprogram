@@ -1,4 +1,5 @@
 const D=require('../../utils/data.js');const store=require('../../utils/store.js');
+function localISO(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 const CYCLE=['','23','24','23/24','背诵','早读'];
 Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'月考临时课表',tempStart:'',tempEnd:'',temps:[],activeTemp:'',dutyText:'',dutyDate:'',locked:true,marks:{},editTempId:null,viewingTemp:false,tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']},
  onShow(){this.refresh();wx.setNavigationBarTitle({title:'课表'});},
