@@ -105,5 +105,5 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
     wx.showToast({title:'正在导出…',icon:'none'});
     E.shareBinaryFile('限时训练-'+range+(withAns?'-含答案':'')+(isPdf?'.pdf':'.docx'),bytes)
      .then(()=>wx.showToast({title:'请选择发送/保存'}))
-     .catch(()=>wx.showModal({title:'导出提示',content:'文件分享失败，请重试，或换个方式发送到电脑。',showCancel:false}));
+     .catch(err=>{const m=(err&&(err.errMsg||err.message))||'';if(/cancel/i.test(m))return;wx.showModal({title:'导出提示',content:'文件分享失败，请重试，或换个方式发送到电脑。',showCancel:false});});
   }});}});

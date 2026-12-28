@@ -1,9 +1,9 @@
 .sched-head{display:flex;align-items:center;padding:4rpx 0 16rpx}
-.sched-corner{width:104rpx;flex-shrink:0;font-size:24rpx;color:#86868b}
+.sched-corner{width:64rpx;flex-shrink:0;font-size:24rpx;color:#86868b}
 .sched-day{flex:1;text-align:center;font-size:26rpx;color:#86868b;font-weight:500}
 .sched-day.today{color:#0071e3;font-weight:700}
 .sched-row{display:flex;align-items:center;border-top:1rpx solid #f0f0f2;padding:6rpx 0}
-.sched-period{width:104rpx;flex-shrink:0;padding-right:8rpx}
+.sched-period{width:64rpx;flex-shrink:0;padding-right:8rpx}
 .sched-pname{font-size:26rpx;font-weight:600}
 .sched-ptime{font-size:20rpx;color:#86868b;margin-top:2rpx}
 .sched-cell{flex:1;display:flex;align-items:center;justify-content:center;padding:0 3rpx}
