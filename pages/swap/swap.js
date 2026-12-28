@@ -9,6 +9,6 @@ Page({data:{date:'',period:'',colleague:'',type:'coverForOther',list:[],summary:
  add(){if(!this.data.colleague){wx.showToast({title:'填同事姓名',icon:'none'});return;}
   const s=store.load();s.swaps.unshift({id:store.uid(),date:this.data.date,period:this.data.period,
    colleague:this.data.colleague,type:this.data.type,settled:false});store.save(s);
-  wx.showToast({title:'已记录'});this.refresh();},
+  wx.showToast({title:'课表已同步更新'});this.refresh();},
  settle(e){const s=store.load();s.swaps[e.currentTarget.dataset.i].settled=true;store.save(s);this.refresh();},
  del(e){const s=store.load();s.swaps.splice(e.currentTarget.dataset.i,1);store.save(s);this.refresh();}});

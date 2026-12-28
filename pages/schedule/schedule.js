@@ -14,12 +14,21 @@ function conflictWarnings(s){
   .map(c=>'⚠ '+c.message);
 }
 const CYCLE=['','23','24','23/24','背诵','早读'];
-Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'月考临时课表',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:'',dutyText:'',dutyDate:'',locked:true,tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']},
+Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'月考临时课表',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:'',dutyText:'',dutyDate:'',locked:true,marks:{},tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']},
  onShow(){this.refresh();wx.setNavigationBarTitle({title:'课表'});},
  refresh(){const s=store.load();let wd=new Date().getDay()-1;if(wd<0)wd=6;
   const today=localISO();
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
-  this.setData({grid:temp?temp.grid:s.schedule,todayIdx:wd,temps:s.tempSchedules,
+  const marks={};const now=new Date();const mon=new Date(now);mon.setDate(now.getDate()-wd);mon.setHours(0,0,0,0);
+  const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+  (s.swaps||[]).forEach(x=>{if(x.settled||!x.date)return;const d=new Date(x.date+'T00:00:00');
+   if(d<mon||d>sun)return;let j=d.getDay()-1;if(j<0)j=6;
+   const txt=String(x.period||'');let label='';
+   if(txt.indexOf('早读')>=0)label='早读';else if(txt.indexOf('晚2')>=0)label='晚2';
+   else if(txt.indexOf('晚3')>=0)label='晚3';else{const m=txt.match(/\d+/);if(m)label=m[0];}
+   const i=D.PERIODS.findIndex(p=>p[0]===label);if(i<0)return;
+   marks[i+'-'+j]=x.type==='coverForMe'?{t:'被代',cls:'mark-me'}:{t:'代课',cls:'mark-other'};});
+  this.setData({grid:temp?temp.grid:s.schedule,todayIdx:wd,temps:s.tempSchedules,marks,
    activeTemp:temp?temp.name:'',
    dutyText:s.duty&&s.duty.weekday!=null?('每月坐班：每'+D.WEEKDAYS[s.duty.weekday]+'晚上到20:30下班'):'还没选坐班',
    insight:[(INS.nextClass(s)||{}).message,INS.leaveWarning(s).message,INS.swapSummary(s).message]
