@@ -37,14 +37,9 @@ function buildPreview(paper){
   });
 }
 Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})),
-  unitGroups:[],selText:'',selKnowledge:[],diffs:DIFFS,diffIdx:1,weak:'',avoidRecent:true,maker:'',reviewer:'',
+  unitGroups:[],selText:'',selKnowledge:[],diffs:DIFFS,diffIdx:1,avoidRecent:true,maker:'',reviewer:'',
   foldParams:false,summary:'',report:null,previewSections:[],totalScore:75},
- onLoad(){const u=this.data.units;
-  const s=store.load();
-  this.refreshUnits(u);this.setData({weak:(s.weakPoints||[]).join(',')});},
- onShow(){const s=store.load();
-  if(!this.data.weak&&(s.weakPoints||[]).length)
-   this.setData({weak:s.weakPoints.join(',')});},
+ onLoad(){this.refreshUnits(this.data.units);},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
  refreshUnits(u){const sel=u.filter(x=>x.sel);const cnt={};
   sel.forEach(x=>{const secs=SE.BANK[x.key].sections;Object.keys(secs).forEach(k=>{const v=secs[k];(Array.isArray(v)?v:[v]).forEach(b=>b.qs.forEach(q=>(q.k||[]).forEach(t=>{if(t!=='细节理解'&&t!=='推理判断'&&t!=='主旨大意')cnt[t]=(cnt[t]||0)+1;})));});});
@@ -78,7 +73,7 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
   const s=store.load();const recentIds=[];
   (s.savedExams||[]).forEach(x=>(x.ids||[]).forEach(id=>recentIds.push(id)));
   try{this.paper=SE.composeSmart({unitKeys:keys,difficulty:DIFFS[this.data.diffIdx].v,
-    weak:this.data.weak.split(/[,，、\s]+/).filter(Boolean),
+    weak:[],
     avoidRecent:this.data.avoidRecent,recentIds,seed:Date.now()%100000000});
   }catch(err){wx.showModal({title:'组题失败',content:err.message,showCancel:false});return;}
   const bad=G.validatePaper(this.paper,SE.SECTIONS);if(bad.length){wx.showModal({title:'组题校验未通过',content:bad.join('\n'),showCancel:false});return;}
@@ -88,7 +83,6 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
   this.setData({previewSections:buildPreview(this.paper),
    report:Object.assign({},r,{difficulty:diffBars}),
    summary:'已配卷：'+r.questionTotal+'题，满分'+r.total+'分'+
-    (r.weakTags.length?'，薄弱点命中'+r.weakHit+'题':'')+
     '，与近期重复'+r.recentRepeat+'个题块。'});
   const s2=store.load();s2.savedExams=s2.savedExams||[];
   s2.savedExams.unshift({id:store.uid(),range:PD.scopeText(keys),ids:this.paper.ids,createdAt:Date.now()});

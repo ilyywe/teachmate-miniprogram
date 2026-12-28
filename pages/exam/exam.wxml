@@ -25,8 +25,6 @@
    <text class="h3">组卷参数</text><text class="fold-arrow">{{foldParams?'收起':'展开'}}</text>
   </view>
   <view wx:if="{{foldParams}}">
-   <view class="label">薄弱知识点加重（成绩分析自动带入，可改）</view>
-   <input class="input" placeholder="如 比较级,现在完成时" value="{{weak}}" bindinput="input" data-k="weak"/>
    <view class="row"><text>避开近期用过的题</text><switch checked="{{avoidRecent}}" bindchange="toggleAvoid" color="#0071e3"/></view>
    <view class="label">命制人 / 审核人</view>
    <input class="input" placeholder="冯亚超" value="{{maker}}" bindinput="input" data-k="maker"/>
