@@ -157,7 +157,9 @@ function isSharedBank(questions) {
 }
 /** 篇章空号重编号后的渲染文本（与 passageParas 一致）。 */
 function renderedPassageText(text, startNo, questionCount, type) {
-  return String(text || '').replace(/__(\d+)__/g, function (m, n) {
+  var t = String(text || '');
+  if (type === 'dialogue') t = t.replace(/(\d+)\.\s*_{3,}/g, function (m, n) { return n + '. ' + '\uFF3F'.repeat(28); });
+  return t.replace(/__(\d+)__/g, function (m, n) {
     var idx = parseInt(n, 10);
     var no = (startNo && idx >= 1 && idx <= questionCount) ? startNo + idx - 1 : idx;
     if (type === 'dialogue') return no + '. ' + '\uFF3F'.repeat(20);
@@ -935,8 +937,8 @@ function buildDocumentXml(paper, options) {
   // 天然只到栏宽）。全篇一个两栏节，不再全宽居中。无校徽图时不伪造。
   var emblem = normalizeEmblem(o.emblem || paper.emblem);
   var titleRuns = (emblem ? emblemRunXml(emblem) : '') +
-    run(paper.title || '初二英语限时训练', { bold: true, size: TEMPLATE.sizeTitle }) +
-    run('          命制人：' + (paper.maker || '______'),
+    run('    ' + (paper.title || '初二英语限时训练'), { bold: true, size: TEMPLATE.sizeTitle }) +
+    run('        命制人：' + (paper.maker || '______'),
       { bold: true, size: TEMPLATE.sizeMeta });
   body += para(titleRuns, { before: 0, after: 20, line: 300 });
   var meta = '考查范围：' + (normalizeScope(paper.scope) || '______') +

@@ -74,7 +74,7 @@
     </view>
    </view>
   </view>
-  <view class="btn" bindtap="exportDoc" data-ans="0">导出学生版 Word</view>
+  <view class="btn" bindtap="exportDoc" data-ans="0">导出学生版</view>
   <view class="btn-row">
    <view class="btn2" bindtap="exportDoc" data-ans="1">导出含答案版</view>
    <view class="btn2" bindtap="compose">换一套</view>

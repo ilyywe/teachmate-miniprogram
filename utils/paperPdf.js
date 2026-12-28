@@ -175,10 +175,12 @@ function isSharedBank(questions) {
   return questions.every(function (q) { return normalizeOptions(q).join('\u0001') === key; });
 }
 function renderedPassageText(text, startNo, questionCount, type) {
-  return String(text || '').replace(/__(\d+)__/g, function (m, n) {
+  var t = String(text || '');
+  if (type === 'dialogue') t = t.replace(/(\d+)\.\s*_{3,}/g, function (m, n) { return n + '. ' + '\uFF3F'.repeat(28); });
+  return t.replace(/__(\d+)__/g, function (m, n) {
     var idx = parseInt(n, 10);
     var no = (startNo && idx >= 1 && idx <= questionCount) ? startNo + idx - 1 : idx;
-    if (type === 'dialogue') return no + '. \uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F';
+    if (type === 'dialogue') return no + '. ' + '\uFF3F'.repeat(28);
     return '__' + no + '__';
   });
 }
