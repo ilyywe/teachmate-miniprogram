@@ -37,9 +37,9 @@ function buildPreview(paper){
   });
 }
 Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})),
-  unitGroups:[],selText:'',selKnowledge:[],diffs:DIFFS,diffIdx:1,weak:'',avoidRecent:true,maker:'冯亚超',reviewer:'冯亚超',
+  unitGroups:[],selText:'',selKnowledge:[],diffs:DIFFS,diffIdx:1,weak:'',avoidRecent:true,maker:'',reviewer:'',
   foldParams:false,summary:'',report:null,previewSections:[],totalScore:75},
- onLoad(){const u=this.data.units;u[4].sel=true;u[5].sel=true;
+ onLoad(){const u=this.data.units;
   const s=store.load();
   this.refreshUnits(u);this.setData({weak:(s.weakPoints||[]).join(',')});},
  onShow(){const s=store.load();

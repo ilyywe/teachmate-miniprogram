@@ -4,7 +4,7 @@ Page({data:{importText:'',storageText:''},
  onShow(){const s=store.load();const u=DF.estimateStorageUsage(s);
   const kb=Math.round(u.totalBytes/1024);
   this.setData({storageText:'本机数据约 '+kb+' KB'+
-   (u.warnings&&u.warnings.length?'，'+u.warnings.join('；'):'，空间充足')});},
+   (u.warnings&&u.warnings.length?'，'+u.warnings.join('；'):'')});},
  input(e){this.setData({importText:e.detail.value});},
  backup(){const s=store.load();const json=store.exportBackup(s);
   E.shareTextFile('教师工作台备份.json',json).catch(()=>E.copyText(json));},

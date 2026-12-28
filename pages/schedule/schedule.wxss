@@ -12,7 +12,7 @@
 .chip.c24{background:#ffeef0;color:#ff2d55}
 .chip.cboth{background:#f3e8fd;color:#af52de;font-size:22rpx}
 .chip.cother{background:#fff4e0;color:#ff9500;font-size:22rpx}
-.sched-cell.today .chip{outline:3rpx solid #0071e3}
+.sched-cell.today{background:#eef6ff;border-radius:16rpx}
 
 /* #38 v2 */
 .chip{transition:all .15s ease}.sched-cell:active .chip{opacity:.7;transform:scale(.96)}

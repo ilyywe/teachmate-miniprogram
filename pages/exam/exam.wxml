@@ -58,7 +58,7 @@
      <view class="sec-name">{{sec.name}}</view>
      <view class="sec-desc">{{sec.desc}}</view>
     </view>
-    <view class="sec-score" catchlongpress="editScore" data-i="{{si}}">{{sec.score}} ✎</view>
+    <view class="sec-score" catchlongpress="editScore" data-i="{{si}}">{{sec.score}}</view>
     <view class="sec-chev {{sec.open?'open':''}}">›</view>
    </view>
    <view wx:if="{{sec.open}}">

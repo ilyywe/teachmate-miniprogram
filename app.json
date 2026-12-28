@@ -18,7 +18,9 @@
     "navigationBarTitleText": "冯老师专属工作台",
     "navigationBarBackgroundColor": "#f5f5f7",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f5f7"
+    "backgroundColor": "#f5f5f7",
+    "backgroundColorTop": "#f5f5f7",
+    "backgroundColorBottom": "#f5f5f7"
   },
   "tabBar": {
     "color": "#86868b",

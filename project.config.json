@@ -6,6 +6,11 @@
   "libVersion": "3.0.0",
   "setting": {
     "es6": true,
-    "minified": true
+    "minified": true,
+    "minifyWXML": true,
+    "minifyWXSS": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "postcss": true
   }
 }

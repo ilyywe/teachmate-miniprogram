@@ -174,3 +174,13 @@ page{--bg:#f5f5f7;--card:#ffffff;--card2:#f5f5f7;--ink:#1d1d1f;--sub:#86868b;--l
 .progress-lg{height:24rpx}
 .list-card{display:flex;align-items:center;gap:22rpx;background:var(--card);border-radius:28rpx;padding:28rpx 30rpx;margin-bottom:18rpx;box-shadow:0 6rpx 28rpx rgba(0,0,0,.05)}
 .list-card:active{opacity:.75}
+page{background:#f5f5f7!important;color:#1d1d1f!important}
+.card,.overview-box,.menu{background:#ffffff!important}
+.title{color:#0071e3}
+.hero.title{color:#0071e3}
+.menu-t{color:#1d1d1f}
+.overview-num{color:#0071e3}
+.overview-box:nth-child(2) .overview-num{color:#34c759}
+.overview-box:nth-child(3) .overview-num{color:#ff9500}
+.overview-box:nth-child(4) .overview-num{color:#af52de}
+.sub{color:#6e6e73}

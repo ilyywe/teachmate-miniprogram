@@ -4,7 +4,7 @@ Page({data:{importText:'',storageText:'',stats:{classes:0,exams:0,lessons:0,pape
  onShow(){const s=store.load();const u=DF.estimateStorageUsage(s);
   const kb=Math.round(u.totalBytes/1024);
   this.setData({stats:{classes:(s.classes||[]).length,exams:(s.exams||[]).length,lessons:(s.lessons||[]).length,papers:(s.savedExams||[]).length,leaves:(s.leaves||[]).length,swaps:(s.swaps||[]).length,todos:(s.todos||[]).filter(t=>!t.done).length},storageText:'本机数据约 '+kb+' KB'+
-   (u.warnings&&u.warnings.length?'，'+u.warnings.join('；'):'，空间充足')});},
+   (u.warnings&&u.warnings.length?'，'+u.warnings.join('；'):'')});},
  input(e){this.setData({importText:e.detail.value});},
  backup(){const s=store.load();const json=store.exportBackup(s);
   E.shareTextFile('教师工作台备份.json',json).catch(()=>E.copyText(json));},
@@ -40,7 +40,8 @@ Page({data:{importText:'',storageText:'',stats:{classes:0,exams:0,lessons:0,pape
  clearAll(){wx.showModal({title:'清空数据',content:'将删除本机全部数据（班级、成绩、课表等），确定吗？',success:r=>{
    if(r.confirm){store.save(store.defaultState());wx.showToast({title:'已清空'});this.onShow();}}});},
  privacy(){wx.navigateTo({url:'/pages/privacy/privacy'});},
-  feedback(){wx.setClipboardData({data:'770957815@qq.com',success:()=>wx.showToast({title:'邮箱已复制'})});},
+  egg(){wx.showModal({title:'给冯老师',content:'这个小工具，是老公一点点为你做的。愿你少熬夜改卷，多一点时间休息。辛苦了，冯老师。❤️',showCancel:false,confirmText:'收下啦'});},
+ feedback(){wx.setClipboardData({data:'770957815@qq.com',success:()=>wx.showToast({title:'邮箱已复制'})});},
  goPage(e){wx.navigateTo({url:e.currentTarget.dataset.u});},
  goScores(){wx.navigateTo({url:'/pages/scores/scores'});},
  goBackup(){wx.navigateTo({url:'/pages/backup/backup'});}});

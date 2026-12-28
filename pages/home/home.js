@@ -14,7 +14,7 @@ Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',tempName:'
   const lessons=[];D.PERIODS.forEach((p,i)=>{const v=grid&&grid[i]?grid[i][wd]:'';if(v){const end=(p[1].split('-')[1]||p[1]).split(':');const now=new Date();const done=now.getHours()*60+now.getMinutes()>=(+end[0])*60+(+end[1]||0);lessons.push({done,period:isNaN(+p[0])?p[0]:'第'+p[0]+'节',time:p[1],cls:v==='23'||v==='24'?v+'班':v,cc:v==='23'?'c23':v==='24'?'c24':v==='23/24'?'cboth':'cother'});}});
   if(s.duty&&s.duty.weekday===wd)lessons.push({done:now.getHours()*60+now.getMinutes()>=20*60+30,period:'坐班',time:'晚上-20:30',cls:'坐班',cc:'cother'});
     const nc=INS.nextClass(s);const lw=INS.leaveWarning(s);
-  this.setData({today:D.WEEKDAYS[wd]+(temp?'（临时课表：'+temp.name+'）':''),lessons,
+  this.setData({today:D.WEEKDAYS[wd]+(temp?'·临时':''),greet:now.getHours()<9?'早上好，冯老师':now.getHours()<12?'上午好，冯老师':now.getHours()<14?'中午好，记得午休':now.getHours()<18?'下午好，冯老师':'晚上好，早点休息',lessons,
    nextText:nc?(nc.minutesUntil!=null?(nc.minutesUntil>=60?Math.floor(nc.minutesUntil/60)+'小时'+(nc.minutesUntil%60?nc.minutesUntil%60+'分':'')+'后':nc.minutesUntil+'分钟后'):'第'+nc.period+'节 '+nc.cell+'班'):'无',
    leaveLeft:lw.left,tempName:temp?temp.name:'',
    tomorrow:(()=>{const d=new Date(now);d.setDate(d.getDate()+1);const w=(d.getDay()+6)%7;const g2=s.tempSchedules.find(t=>t.start<=localISO(d)&&localISO(d)<=t.end);const gg=g2?g2.grid:s.schedule;const list=[];D.PERIODS.forEach((pp,i)=>{const v=gg&&gg[i]?gg[i][w]:'';if(v)list.push((isNaN(+pp[0])?pp[0]:'第'+pp[0]+'节')+' '+(v==='23'||v==='24'?v+'班':v));});return list.length?D.WEEKDAYS[w]+' '+list.length+'节：'+list.join('、'):'明天没课';})(),
@@ -27,6 +27,7 @@ Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',tempName:'
  toggleTodo(e){const id=e.currentTarget.dataset.id;const s=store.load();const t=(s.todos||[]).find(x=>x.id===id);if(!t)return;
   t.done=!t.done;store.save(s);this.refresh();wx.showToast({title:t.done?'已完成':'已恢复',icon:'success'});},
  delTodo(e){const id=e.currentTarget.dataset.id;const s=store.load();s.todos=(s.todos||[]).filter(x=>x.id!==id);store.save(s);this.refresh();wx.showToast({title:'已删除',icon:'success'});},
+ eggTap(){this._egg=(this._egg||0)+1;clearTimeout(this._eggT);this._eggT=setTimeout(()=>this._egg=0,1500);if(this._egg>=5){this._egg=0;wx.showModal({title:'被你发现啦',content:'冯老师，今天也要好好吃饭。工作再忙，也有人惦记你。❤️',showCancel:false,confirmText:'知道啦'});}},
  go(e){const u=e.currentTarget.dataset.u;
   if(['/pages/home/home','/pages/exam/exam','/pages/todo/todo','/pages/schedule/schedule','/pages/mine/mine'].includes(u))wx.switchTab({url:u});
   else wx.navigateTo({url:u});}});

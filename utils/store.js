@@ -114,7 +114,9 @@ function normalize(state) {
       if(g.length===17)gg=g.filter((_,i)=>![1,4,7,10,16].includes(i));
       else if(g.length===16)gg=g.filter((_,i)=>![1,4,7,10].includes(i));
       else if(g.length===15)gg=g.filter((_,i)=>![1,4,9].includes(i));
-      else if(g.length===13)gg=g.filter((_,i)=>i!==1);
+      else if(g.length===13)gg=g.filter((_,i)=>i!==1&&i!==10);
+      else if(g.length===12)gg=g.filter((_,i)=>i!==9);
+      if(gg.length===12&&D.PERIODS.length===11)gg=gg.filter((_,i)=>i!==9);
       const rows=gg.slice(0,D.PERIODS.length).map(r=>Array.isArray(r)?r.map(c=>c==='背'?'背诵':c==='班会'?'':c):r);
       while(rows.length<D.PERIODS.length)rows.push(['','','','','','','']);
       return rows;};
@@ -168,6 +170,7 @@ function cleanupOldGens(keepGens) {
 }
 
 function load() {
+  if (mem) return clone(mem);
   const meta = readMeta(META_KEY);
   if (meta) {
     try { const s = assemble(meta); mem = s; return clone(s); }
@@ -204,7 +207,7 @@ function load() {
 }
 
 function save(state) {
-  const normalized = normalize(state);
+  const normalized = normalize(state); mem = normalized;
   applyArchive(normalized);
   const gen = Date.now().toString(36) + (++genCounter).toString(36) +
     Math.random().toString(36).slice(2, 6);

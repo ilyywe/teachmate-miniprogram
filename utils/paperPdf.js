@@ -93,7 +93,7 @@ function parseSpans(text, bold) {
   parts.forEach(function (p) {
     if (!p) return;
     if (/^__\d+__$/.test(p)) spans.push({ text: '  ' + p.slice(2, -2) + '  ', underline: true, bold: !!bold });
-    else if (/^_{3,}$/.test(p)) spans.push({ text: '        ', underline: true, bold: !!bold });
+    else if (/^_{3,}$/.test(p)) spans.push({ text: '          ', underline: true, bold: !!bold });
     else spans.push({ text: p, underline: false, bold: !!bold });
   });
   return spans;
@@ -178,7 +178,7 @@ function renderedPassageText(text, startNo, questionCount, type) {
   return String(text || '').replace(/__(\d+)__/g, function (m, n) {
     var idx = parseInt(n, 10);
     var no = (startNo && idx >= 1 && idx <= questionCount) ? startNo + idx - 1 : idx;
-    if (type === 'dialogue') return no + '. \uFF3F\uFF3F\uFF3F';
+    if (type === 'dialogue') return no + '. \uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F';
     return '__' + no + '__';
   });
 }

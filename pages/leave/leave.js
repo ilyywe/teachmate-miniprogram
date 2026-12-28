@@ -7,7 +7,7 @@ Page({data:{summary:null,date:'',type:'temp',hours:2,reason:'',list:[],halfDayFe
    halfDayFee:s.leaveConfig.halfDayFee,tempOverFee:s.leaveConfig.tempOverFee,
    date:this.data.date||localISO()});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
- setType(e){this.setData({type:e.currentTarget.dataset.k});},
+ setType(e){const t=e.currentTarget.dataset.k;this.setData({type:t,hours:t==='half'?4:2});},
  saveConfig(){const s=store.load();s.leaveConfig.halfDayFee=parseFloat(this.data.halfDayFee)||50;
   s.leaveConfig.tempOverFee=parseFloat(this.data.tempOverFee)||0;store.save(s);
   wx.showToast({title:'扣费标准已保存'});this.refresh();},

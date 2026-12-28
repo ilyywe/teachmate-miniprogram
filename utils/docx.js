@@ -103,6 +103,9 @@ var TYPE_DIRECTION = {
 // 第一个能装进 2 页（4 栏）预算的档位；超长卷逐级降行距/字号，
 // 下限 sz20(10pt)/line202 仍可读。options.fit 可手动覆盖。
 var FIT_TIERS = [
+  { sizeBody: 26, lineBody: 360, lineTable: 330 },
+  { sizeBody: 26, lineBody: 345, lineTable: 318 },
+  { sizeBody: 25, lineBody: 345, lineTable: 318 },
   { sizeBody: 25, lineBody: 330, lineTable: 305 },
   { sizeBody: 25, lineBody: 315, lineTable: 292 },
   { sizeBody: 24, lineBody: 315, lineTable: 295 },
@@ -157,7 +160,7 @@ function renderedPassageText(text, startNo, questionCount, type) {
   return String(text || '').replace(/__(\d+)__/g, function (m, n) {
     var idx = parseInt(n, 10);
     var no = (startNo && idx >= 1 && idx <= questionCount) ? startNo + idx - 1 : idx;
-    if (type === 'dialogue') return no + '. \uFF3F\uFF3F\uFF3F';
+    if (type === 'dialogue') return no + '. \uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F\uFF3F';
     return '__' + no + '__';
   });
 }
@@ -334,7 +337,7 @@ function textEm(text) {
   // __12__ 渲染为带下划线「  12  」；____ 渲染为 8 个不换行空格
   var s = String(text == null ? '' : text)
     .replace(/__(\d+)__/g, '  $1  ')
-    .replace(/_{3,}/g, '\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0');
+    .replace(/_{3,}/g, '\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0');
   var w = 0;
   for (var i = 0; i < s.length; i++) w += charEm(s[i]);
   return w;
@@ -343,7 +346,7 @@ function textEm(text) {
 function wrapLines(text, widthPt, fontPt, firstWidthPt, bold) {
   var s = String(text == null ? '' : text)
     .replace(/__(\d+)__/g, '  $1  ')
-    .replace(/_{3,}/g, '\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0');
+    .replace(/_{3,}/g, '\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0');
   var factor = bold ? 1.02 : 1;
   var cap = Math.max(4, widthPt / fontPt / factor);
   var firstCap = Math.max(4, (firstWidthPt == null ? widthPt : firstWidthPt) / fontPt / factor);
@@ -562,7 +565,7 @@ function textRuns(text, opts) {
     }
     if (/^_{3,}$/.test(p)) {
       var o2 = Object.assign({}, opts, { underline: true });
-      return run('\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0', o2);
+      return run('\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0', o2);
     }
     return run(p, opts);
   }).join('');

@@ -1,7 +1,7 @@
 <view class="wrap">
  <view class="hero">
   <view class="hero-title">我的</view>
-  <view class="hero-sub">数据只存在这台手机上</view><view class="small" wx:if="{{storageText}}">{{storageText}}</view>
+  <view class="hero-sub"></view><view class="small" wx:if="{{storageText}}">{{storageText}}</view>
  </view>
  <view class="overview">
   <view class="overview-box"><view class="overview-num">{{stats.classes}}个</view><view class="overview-label">班级</view></view>
@@ -27,5 +27,5 @@
   <view class="menu-row" bindtap="privacy"><text class="menu-t">隐私说明</text><text class="menu-arrow">›</text></view>
   <view class="menu-row" bindtap="feedback"><text class="menu-t">意见反馈</text><text class="menu-sub">770957815@qq.com</text></view>
  </view>
- <view class="foot">冯老师专属工作台 · 本地版 · 不注册不上云</view>
+ <view class="foot" bindlongpress="egg">冯老师专属工作台</view>
 </view>
