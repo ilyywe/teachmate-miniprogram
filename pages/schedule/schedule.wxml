@@ -2,7 +2,7 @@
  <view class="hero-sub" wx:if="{{activeTemp}}">临时课表生效中：{{activeTemp}}</view>
  <view class="card">
   <view>
-   <view class="sched-head"><view class="sched-corner" bindlongpress="toggleLock">节次</view>
+   <view class="sched-head"><view class="sched-corner" bindlongpress="toggleLock"><view class="lock {{locked?'':'open'}}"><view class="lock-shackle"></view><view class="lock-body"><view class="lock-hole"></view></view></view></view>
     <view wx:for="{{weekdays}}" wx:key="*this" class="sched-day {{index===todayIdx?'today':''}}">{{item}}</view></view>
    <view wx:for="{{periods}}" wx:key="index" wx:for-item="p" wx:for-index="i" class="sched-row">
     <view class="sched-period"><view class="sched-pname">{{p[0]}}</view></view>
@@ -22,6 +22,6 @@
   <picker mode="date" bindchange="input" data-k="tempStart"><view class="input">开始：{{tempStart||'请选择'}}</view></picker>
   <picker mode="date" bindchange="input" data-k="tempEnd"><view class="input">结束：{{tempEnd||'请选择'}}</view></picker>
   <view class="btn" bindtap="addTemp">创建临时课表（空白，自己填）</view>
-  <view class="row" wx:for="{{temps}}" wx:key="id"><text>{{item.name}} {{item.start}}至{{item.end}}</text><text class="warn" bindtap="delTemp" data-i="{{index}}">删除</text></view>
+  <view class="row temp-row" wx:for="{{temps}}" wx:key="id"><text class="temp-text">{{item.name}} {{item.start}}至{{item.end}}</text><text class="warn temp-del" bindtap="delTemp" data-i="{{index}}">删除</text></view>
  </view>
 </view>

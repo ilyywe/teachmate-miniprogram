@@ -580,7 +580,7 @@ function para(runsXml, opts) {
   // pPr 子元素按 OOXML schema 顺序: keepNext, pBdr, spacing, ind, jc, sectPr
   var pPr = '<w:pPr>';
   if (o.tabs) pPr += '<w:tabs>' + o.tabs.map(function (tb) {
-    return '<w:tab w:val="right" w:leader="' + (tb.leader || 'none') +
+    return '<w:tab w:val="' + (tb.val || 'right') + '" w:leader="' + (tb.leader || 'none') +
       '" w:pos="' + tb.pos + '"/>';
   }).join('') + '</w:tabs>';
   if (o.keepNext) pPr += '<w:keepNext/>';
@@ -951,16 +951,27 @@ function buildDocumentXml(paper, options) {
   // 天然只到栏宽）。全篇一个两栏节，不再全宽居中。无校徽图时不伪造。
   var emblem = normalizeEmblem(o.emblem || paper.emblem);
   var titleRuns = (emblem ? emblemRunXml(emblem) : '') +
-    run('            ' + (paper.title || '初二英语限时训练'), { bold: true, size: TEMPLATE.sizeTitle }) +
-    run('        命制人：' + (paper.maker || '______'),
+    '<w:r><w:tab/></w:r>' +
+    run(paper.title || '初二英语限时训练', { bold: true, size: TEMPLATE.sizeTitle }) +
+    '<w:r><w:tab/></w:r>' +
+    run('命制人：' + (paper.maker || '______'),
       { bold: true, size: TEMPLATE.sizeMeta });
-  body += para(titleRuns, { before: 0, after: 20, line: 300 });
-  var meta = '考查范围：' + (normalizeScope(paper.scope) || '______') +
-    '        使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
-    '    审核人：' + (paper.reviewer || '______');
-  body += para(run(meta, { bold: true, size: TEMPLATE.sizeMeta }),
-    { after: 0, line: 300, leftIndent: 1750 });
-  body += para('', { after: 80, line: 120, bottomBorder: true });
+  body += para(titleRuns, { before: 0, after: 20, line: 300,
+    tabs: [{ pos: 3000, val: 'left' }, { pos: 9000, val: 'right' }] });
+  var metaRuns = '<w:r><w:tab/></w:r>' +
+    run('考查范围：' + (normalizeScope(paper.scope) || '______'), { bold: true, size: TEMPLATE.sizeMeta }) +
+    '<w:r><w:tab/></w:r>' +
+    run('使用时间：' + (paper.timeLimitMin || 40) + 'mins', { bold: true, size: TEMPLATE.sizeMeta }) +
+    '<w:r><w:tab/></w:r>' +
+    run('审核人：' + (paper.reviewer || '______'), { bold: true, size: TEMPLATE.sizeMeta });
+  body += para(metaRuns, { after: 80, line: 300,
+    tabs: [{ pos: 3000, val: 'left' }, { pos: 5400, val: 'left' }, { pos: 7000, val: 'left' }] });
+  body += '<w:tbl><w:tblPr><w:tblW w:w="9386" w:type="dxa"/><w:tblBorders>' +
+    ['top','left','right','insideH','insideV'].map(function(b){return '<w:'+b+' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>';}).join('') +
+    '<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/></w:tblBorders>' +
+    '<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="9386"/></w:tblGrid>' +
+    '<w:tr><w:tc><w:tcPr><w:tcW w:w="9386" w:type="dxa"/></w:tcPr>' +
+    para(run(' ', { size: 2 }), { after: 0, line: 60 }) + '</w:tc></w:tr></w:tbl>';
   if (paper.showStudentInfo) {
     body += para(run('班级：' + (paper.className || '________') +
       '    姓名：____________    得分：____________',

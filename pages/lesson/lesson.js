@@ -24,5 +24,5 @@ Page({data:{units:D.UNITS.map(u=>u.name+' '+u.title),unitIdx:1,kind:'lesson',con
   const title=unit.name+' '+unit.title+' '+(this.data.kind==='lesson'?'教案':'教研笔记');
   try{const bytes=PP.buildTextPdf(title,this.data.content);
    E.shareBinaryFile(title+'.pdf',bytes).then(()=>wx.showToast({title:'请选择发送/保存'}))
-    .catch(()=>wx.showModal({title:'导出提示',content:'文件分享失败，请重试。',showCancel:false}));
+    .catch(err=>wx.showModal({title:'导出提示',content:'文件分享失败：'+((err&&(err.errMsg||err.message))||'请重试'),showCancel:false}));
   }catch(err){wx.showModal({title:'导出失败',content:err.message,showCancel:false});}}});

@@ -76,7 +76,7 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
  compose(){const keys=this.data.units.filter(u=>u.sel).map(u=>u.key);
   if(!keys.length){wx.showToast({title:'请至少选一个单元',icon:'none'});return;}
   const s=store.load();const recentIds=[];
-  (s.savedExams||[]).slice(0,3).forEach(x=>(x.ids||[]).forEach(id=>recentIds.push(id)));
+  (s.savedExams||[]).forEach(x=>(x.ids||[]).forEach(id=>recentIds.push(id)));
   try{this.paper=SE.composeSmart({unitKeys:keys,difficulty:DIFFS[this.data.diffIdx].v,
     weak:this.data.weak.split(/[,，、\s]+/).filter(Boolean),
     avoidRecent:this.data.avoidRecent,recentIds,seed:Date.now()%100000000});
@@ -90,6 +90,9 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
    summary:'已配卷：'+r.questionTotal+'题，满分'+r.total+'分'+
     (r.weakTags.length?'，薄弱点命中'+r.weakHit+'题':'')+
     '，与近期重复'+r.recentRepeat+'个题块。'});
+  const s2=store.load();s2.savedExams=s2.savedExams||[];
+  s2.savedExams.unshift({id:store.uid(),range:PD.scopeText(keys),ids:this.paper.ids,createdAt:Date.now()});
+  s2.savedExams=s2.savedExams.slice(0,50);store.save(s2);
   wx.showToast({title:'已组好一套'});},
  exportDoc(e){if(!this.paper){wx.showToast({title:'先组题',icon:'none'});return;}
   const withAns=e.currentTarget.dataset.ans==='1';
@@ -103,7 +106,4 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
     E.shareBinaryFile('限时训练-'+range+(withAns?'-含答案':'')+(isPdf?'.pdf':'.docx'),bytes)
      .then(()=>wx.showToast({title:'请选择发送/保存'}))
      .catch(()=>wx.showModal({title:'导出提示',content:'文件分享失败，请重试，或换个方式发送到电脑。',showCancel:false}));
-    const s=store.load();
-    s.savedExams.unshift({id:store.uid(),range,ids:this.paper.ids,createdAt:Date.now()});
-    s.savedExams=s.savedExams.slice(0,20);store.save(s);
   }});}});

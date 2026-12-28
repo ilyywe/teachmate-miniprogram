@@ -120,7 +120,7 @@ picker{display:block;width:100%}
 .textarea.big{font-size:40rpx;line-height:1.8}
 .cell{width:calc((100% - 40rpx)/3);background:#fff;border-radius:24rpx;padding:40rpx 8rpx;text-align:center;font-size:32rpx;font-weight:500;color:#1d1d1f;box-shadow:0 4rpx 20rpx rgba(0,0,0,.04)}
 .cell:active{opacity:.72;transform:scale(.985)}
-.warn{color:#ff3b30}
+.warn{color:#ff3b30;flex:none;white-space:nowrap}
 .section{font-size:34rpx;font-weight:600;margin:12rpx 8rpx 20rpx;color:#1d1d1f}
 .foot{text-align:center;color:#86868b;font-size:26rpx;margin-top:40rpx;line-height:1.6}
 .prewrap{white-space:pre-wrap;line-height:1.7;word-break:break-word;overflow-wrap:anywhere}

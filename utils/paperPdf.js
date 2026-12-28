@@ -760,7 +760,7 @@ function concatBytes(chunks) {
   chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
   return out;
 }
-function assemblePdf(pageContents, emblem, title) {
+function assemblePdf(pageContents, emblem, title, pageW, pageH) {
   // 对象编号：1 Catalog, 2 Pages, 3 F1, 4 F2, 5 F3(Type0), 6 CIDFont,
   // 7 FontDescriptor, 8 ToUnicode, 9 图像(可选), 10 SMask(可选), 然后每页 Page+Contents
   var objects = []; // {num, body:Uint8Array}
@@ -823,7 +823,7 @@ function assemblePdf(pageContents, emblem, title) {
     (imageNum ? ' /XObject << /Im1 ' + imageNum + ' 0 R >>' : '') + ' >>';
   pageContents.forEach(function (content, i) {
     var pageNum = pageNums[i], contentNum = pageNum + 1;
-    obj(pageNum, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + fmt(PAGE_W) + ' ' + fmt(PAGE_H) +
+    obj(pageNum, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + fmt(pageW || PAGE_W) + ' ' + fmt(pageH || PAGE_H) +
       '] /Resources ' + resources + ' /Contents ' + contentNum + ' 0 R >>');
     var data = asciiBytes(content);
     streamObj(contentNum, '<< /Length ' + data.length + ' >>', data);
@@ -953,7 +953,7 @@ function buildTextPdf(title, text) {
     pageContents.push(ops.content());
   }
   if (!pageContents.length) pageContents.push(pageOps(false).content());
-  return assemblePdf(pageContents, null, title || '教案');
+  return assemblePdf(pageContents, null, title || '教案', W, H);
 }
 module.exports = {
   buildTextPdf: buildTextPdf,

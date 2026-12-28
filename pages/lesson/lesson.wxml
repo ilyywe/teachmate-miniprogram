@@ -7,16 +7,14 @@
     <view class="btn" bindtap="generate">生成草稿</view>
   </view>
   <view class="card" wx:if="{{content}}">
-    <textarea wx:if="{{big}}" class="textarea big" auto-height style="min-height:600rpx" value="{{content}}" bindinput="input"></textarea>
+    <view wx:if="{{big}}" class="draft-text">{{content}}</view>
     <view class="btn2" bindtap="toggleBig">{{big?'普通字号':'大字照抄模式'}}</view>
     <view class="btn" bindtap="save">存档</view>
     <view class="btn2" bindtap="exportDoc">导出 PDF</view>
   </view>
   <view class="card"><view class="title">智能排课与归类</view>
     <view class="btn" bindtap="weekPlan">生成下周教案计划</view>
-    <view class="btn2" bindtap="classifyArchives">教研笔记按知识点归类</view>
     <view wx:if="{{plan}}" class="sub prewrap" style="white-space:pre-wrap">{{plan}}</view>
-    <view wx:if="{{groups}}" class="sub prewrap" style="white-space:pre-wrap">{{groups}}</view>
   </view>
   <view class="empty" wx:if="{{!archives.length}}"><view class="empty-title">还没有存档</view><view>生成草稿后点“存档”，以后随时调出来改</view></view>
   <view class="card" wx:if="{{archives.length}}"><view class="title">存档</view>

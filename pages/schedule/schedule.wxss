@@ -24,3 +24,16 @@
 .sched-day{min-width:0}
 .sched-cell.today .chip{box-shadow:0 0 0 3rpx #0071e3;font-weight:800}
 .sched-day.today{background:#0071e3;color:#fff;border-radius:999rpx;padding:6rpx 0}
+
+.temp-row{display:flex;align-items:center;gap:20rpx}
+.temp-text{flex:1;min-width:0}
+.temp-del{flex:none;white-space:nowrap;padding:12rpx 4rpx 12rpx 16rpx}
+
+.sched-corner{display:flex;align-items:center;justify-content:center}
+.lock{width:60rpx;height:60rpx;border-radius:50%;background:#f5f5f7;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lock-shackle{width:18rpx;height:16rpx;border:5rpx solid #86868b;border-bottom:none;border-radius:14rpx 14rpx 0 0;margin-bottom:-3rpx;transition:all .2s ease;transform-origin:0 100%}
+.lock-body{width:32rpx;height:25rpx;border-radius:7rpx;background:#86868b;display:flex;align-items:center;justify-content:center;transition:all .2s ease}
+.lock-hole{width:7rpx;height:7rpx;border-radius:50%;background:#fff}
+.lock.open{background:#e8f2fe}
+.lock.open .lock-shackle{border-color:#0071e3;transform:rotate(-32deg) translateX(-3rpx)}
+.lock.open .lock-body{background:#0071e3}

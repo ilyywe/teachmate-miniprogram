@@ -1,5 +1,6 @@
 // 导出：试卷真 .docx（二进制）/ 报告 .doc / CSV / JSON 文件分享；文本失败时复制兜底
-function shareBinaryFile(filename, bytes){
+function safeName(n){return String(n).replace(/[\s\\/:*?"<>|]+/g,'');}
+function shareBinaryFile(filename, bytes){ filename=safeName(filename);
   if (typeof wx === 'undefined' || !wx.getFileSystemManager){
     return Promise.reject(new Error('当前环境不支持文件分享'));
   }
@@ -13,7 +14,7 @@ function shareBinaryFile(filename, bytes){
       fail:reject });
   });
 }
-function shareTextFile(filename, content){
+function shareTextFile(filename, content){ filename=safeName(filename);
   if (typeof wx === 'undefined' || !wx.getFileSystemManager){
     return Promise.reject(new Error('当前环境不支持文件分享'));
   }
