@@ -73,7 +73,7 @@ var TEMPLATE = {
   sizeBody: 24,      // 12pt 正文/题目/选项（模板 sz24 为主）
   sizeMeta: 24,      // 12pt 卷头信息行/阅读篇目标注
   sizeSection: 28,   // 14pt 大题标题（自动适配时随正文字号缩放）
-  sizeTitle: 28,     // 14pt 卷名（与圆徽、命制人同在左栏第一行）
+  sizeTitle: 36,     // 14pt 卷名（与圆徽、命制人同在左栏第一行）
   lineBody: 275,     // 模板 line250/300 之间，自动适配档位见 FIT_TIERS
   lineTable: 250     // 选项表格行距（模板 line250）
 };
@@ -103,6 +103,9 @@ var TYPE_DIRECTION = {
 // 第一个能装进 2 页（4 栏）预算的档位；超长卷逐级降行距/字号，
 // 下限 sz20(10pt)/line202 仍可读。options.fit 可手动覆盖。
 var FIT_TIERS = [
+  { sizeBody: 27, lineBody: 390, lineTable: 355 },
+  { sizeBody: 27, lineBody: 375, lineTable: 342 },
+  { sizeBody: 26, lineBody: 375, lineTable: 342 },
   { sizeBody: 26, lineBody: 360, lineTable: 330 },
   { sizeBody: 26, lineBody: 345, lineTable: 318 },
   { sizeBody: 25, lineBody: 345, lineTable: 318 },
@@ -130,7 +133,7 @@ var COL_HEIGHT_PT = (TEMPLATE.pageH - TEMPLATE.margin * 2) / 20; // 656.5
 var COL_WIDTH_PT = TEMPLATE.colWidths[0] / 20; // 469.3
 // 安全系数: keepNext/表格行不跨栏等会浪费栏尾空间，估算高度须留余量。
 // 经 LibreOffice 多组合实测校准（见 页数实测表.md）。
-var FIT_SAFETY = 0.96;
+var FIT_SAFETY = 0.98;
 var FIT = { sizeBody: TEMPLATE.sizeBody, lineBody: TEMPLATE.lineBody,
   lineTable: TEMPLATE.lineTable, chars: 0, tier: -1 };
 
@@ -181,7 +184,7 @@ function walkRendered(paper, renderOpts, visitor) {
   visitor.para((paper.title || '初二英语限时训练') +
     '          命制人：' + (paper.maker || '______'),
     { size: TEMPLATE.sizeTitle, line: 300, before: 0, after: 20, bold: true,
-      prefixPt: emblem ? 39 : 0,
+      prefixPt: emblem ? 60 : 0,
       minHeightPt: emblem ? (emblem.heightPt || 30) : 0 });
   visitor.para('        考查范围：' + (normalizeScope(paper.scope) || '______') +
     '    使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
@@ -869,7 +872,7 @@ function normalizeEmblem(emblem) {
     throw new TypeError('emblem.data 不能为空（Uint8Array 或 base64 字符串）');
   }
   data = (data instanceof Uint8Array) ? data : new Uint8Array(data);
-  var widthPt = emblem.widthPt || 30; // 圆徽与卷名同行，约 1.06cm；可传参调整
+  var widthPt = emblem.widthPt || 52; // 圆徽与卷名同行，约 1.06cm；可传参调整
   var heightPt = emblem.heightPt || 0;
   if (!heightPt) {
     var dim = imageSize(data, ext);
@@ -937,7 +940,7 @@ function buildDocumentXml(paper, options) {
   // 天然只到栏宽）。全篇一个两栏节，不再全宽居中。无校徽图时不伪造。
   var emblem = normalizeEmblem(o.emblem || paper.emblem);
   var titleRuns = (emblem ? emblemRunXml(emblem) : '') +
-    run('    ' + (paper.title || '初二英语限时训练'), { bold: true, size: TEMPLATE.sizeTitle }) +
+    run('        ' + (paper.title || '初二英语限时训练'), { bold: true, size: TEMPLATE.sizeTitle }) +
     run('        命制人：' + (paper.maker || '______'),
       { bold: true, size: TEMPLATE.sizeMeta });
   body += para(titleRuns, { before: 0, after: 20, line: 300 });

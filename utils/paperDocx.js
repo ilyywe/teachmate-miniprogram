@@ -74,7 +74,7 @@ function toDocxPaper(paper, meta) {
         // 阅读篇目标题按模板强制 A/B/C/D（居中加粗由 docx.js 处理）；
         // 其他题型不印块标题（题库 title 多为空，模板也无此行）
         label: sec.key === 'reading' ? LET[bi] : '',
-        text: normalizeBlankText(b.text, b.qs.length,
+        text: normalizeBlankText(b.text || (sec.key==='word' ? b.qs.map(q=>q.s).join('\n') : ''), b.qs.length,
           (sec.key === 'word' || sec.key === 'dialogue') ? { numbered: true, startNo } : null),
         questions: b.qs.map(q => convertQuestion(q, sec.each))
       };
