@@ -22,7 +22,7 @@
 .sched-cell .chip{margin:0;padding:12rpx 0}
 .sched-cell{min-width:0}
 .sched-day{min-width:0}
-.sched-cell.today .chip{box-shadow:0 0 0 3rpx #0071e3;font-weight:800}
+.sched-cell.today-has .chip{box-shadow:0 0 0 3rpx #0071e3;font-weight:800}
 .sched-day.today{background:#0071e3;color:#fff;border-radius:999rpx;padding:6rpx 0}
 
 .temp-row{display:flex;align-items:center;gap:20rpx}
