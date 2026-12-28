@@ -645,7 +645,7 @@ function optionTable(rows, widths, firstColBold) {
     .map(function (b) { return '<w:' + b + ' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>'; }).join('');
   var xml = '<w:tbl><w:tblPr><w:tblW w:w="' + total + '" w:type="dxa"/>' +
     '<w:tblBorders>' + borders + '</w:tblBorders>' +
-    '<w:tblLayout w:type="fixed"/>' +
+    '<w:tblLayout w:type="fixed"/><w:tblInd w:w="-80" w:type="dxa"/>' +
     '<w:tblCellMar><w:left w:w="40" w:type="dxa"/><w:right w:w="40" w:type="dxa"/>' +
     '<w:top w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr>';
   xml += '<w:tblGrid>' + widths.map(function (w) {
@@ -762,7 +762,7 @@ function renderQuestions(questions, startNo, type, answers) {
     } else if (type === 'task') {
       // 答题横线：段落下边框，整栏宽（下划线空格在两栏里会缩成短横）
       xml += '<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="auto"/></w:pBdr>' +
-        '<w:spacing w:before="140" w:after="60" w:line="' + FIT.lineBody + '" w:lineRule="auto"/>' +
+        '<w:spacing w:before="100" w:after="160" w:line="' + FIT.lineBody + '" w:lineRule="auto"/>' +
         '<w:ind w:left="420"/></w:pPr></w:p>';
     }
     no++;
@@ -944,7 +944,7 @@ function buildDocumentXml(paper, options) {
     run('        命制人：' + (paper.maker || '______'),
       { bold: true, size: TEMPLATE.sizeMeta });
   body += para(titleRuns, { before: 0, after: 20, line: 300 });
-  var meta = '考查范围：' + (normalizeScope(paper.scope) || '______') +
+  var meta = '              考查范围：' + (normalizeScope(paper.scope) || '______') +
     '    使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
     '    审核人：' + (paper.reviewer || '______');
   body += para(run(meta, { bold: true, size: TEMPLATE.sizeMeta }),
