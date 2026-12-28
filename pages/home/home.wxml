@@ -1,6 +1,6 @@
 <view class="wrap">
  <view class="hero">
-  <view class="hero-row"><view class="hero-title" bindtap="eggTap">冯老师专属工作台</view><view class="day-badge">{{today}}</view></view>
+  <view class="hero-row"><view class="hero-title" bindtap="eggTap">累了就歇会儿，剩下的交给我</view><view class="day-badge">{{today}}</view></view>
   <view class="hero-sub" wx:if="{{lessons.length}}">{{greet}} · 今天 {{lessonCount}} 节课</view>
   <view class="hero-sub" wx:else>{{greet}} · 今天没有课，休息一下</view>
  </view>
