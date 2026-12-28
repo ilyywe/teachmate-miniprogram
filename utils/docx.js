@@ -161,11 +161,11 @@ function isSharedBank(questions) {
 /** 篇章空号重编号后的渲染文本（与 passageParas 一致）。 */
 function renderedPassageText(text, startNo, questionCount, type) {
   var t = String(text || '');
-  if (type === 'dialogue') t = t.replace(/(\d+)\.\s*_{3,}/g, function (m, n) { return n + '. ' + '\uFF3F'.repeat(28); });
+  if (type === 'dialogue') t = t.replace(/(\d+)\.\s*_{3,}/g, function (m, n) { return n + '.\u0001'; });
   return t.replace(/__(\d+)__/g, function (m, n) {
     var idx = parseInt(n, 10);
     var no = (startNo && idx >= 1 && idx <= questionCount) ? startNo + idx - 1 : idx;
-    if (type === 'dialogue') return no + '. ' + '\uFF3F'.repeat(20);
+    if (type === 'dialogue') return no + '.\u0001';
     return '__' + no + '__';
   });
 }
@@ -579,6 +579,10 @@ function para(runsXml, opts) {
   var o = opts || {};
   // pPr 子元素按 OOXML schema 顺序: keepNext, pBdr, spacing, ind, jc, sectPr
   var pPr = '<w:pPr>';
+  if (o.tabs) pPr += '<w:tabs>' + o.tabs.map(function (tb) {
+    return '<w:tab w:val="right" w:leader="' + (tb.leader || 'none') +
+      '" w:pos="' + tb.pos + '"/>';
+  }).join('') + '</w:tabs>';
   if (o.keepNext) pPr += '<w:keepNext/>';
   if (o.bottomBorder) {
     var bb = o.bottomBorder === true ? {} : o.bottomBorder;
@@ -699,7 +703,14 @@ function passageParas(text, startNo, questionCount, type) {
   var renumbered = renderedPassageText(text, startNo, questionCount, type);
   return renumbered.split(/\n+/).filter(function (p) { return p.trim() !== ''; })
     .map(function (p) {
-      return textPara(p.trim(), { firstLineIndent: 420, after: 20, align: 'both' });
+      var t = p.trim();
+      if (type === 'dialogue' && t.indexOf('\u0001') >= 0) {
+        var parts = t.split('\u0001');
+        return para(run(parts[0], {}) + '<w:r><w:tab/></w:r>' +
+          (parts[1] ? run(parts[1].trim(), {}) : ''),
+          { firstLineIndent: 420, after: 20, tabs: [{ pos: 9386, leader: 'underscore' }] });
+      }
+      return textPara(t, { firstLineIndent: 420, after: 20, align: 'both' });
     }).join('');
 }
 
@@ -944,11 +955,11 @@ function buildDocumentXml(paper, options) {
     run('        命制人：' + (paper.maker || '______'),
       { bold: true, size: TEMPLATE.sizeMeta });
   body += para(titleRuns, { before: 0, after: 20, line: 300 });
-  var meta = '              考查范围：' + (normalizeScope(paper.scope) || '______') +
+  var meta = '考查范围：' + (normalizeScope(paper.scope) || '______') +
     '    使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
     '    审核人：' + (paper.reviewer || '______');
   body += para(run(meta, { bold: true, size: TEMPLATE.sizeMeta }),
-    { after: 80, line: 300, bottomBorder: true });
+    { after: 80, line: 300, bottomBorder: true, leftIndent: 1350 });
   if (paper.showStudentInfo) {
     body += para(run('班级：' + (paper.className || '________') +
       '    姓名：____________    得分：____________',
