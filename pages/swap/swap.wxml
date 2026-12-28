@@ -3,8 +3,10 @@
   <view class="card">
     <view class="label">日期</view>
     <picker mode="date" value="{{date}}" bindchange="input" data-k="date"><view class="input picker-row"><text class="picker-text">日期：{{date}}</text><text class="picker-arrow">›</text></view></picker>
-    <view class="label">节次 / 班级</view>
-    <input class="input" placeholder="第几节 / 班级，如 第3节 23班" bindinput="input" data-k="period"/>
+    <view class="label">节次</view>
+    <picker range="{{periods}}" bindchange="pickPeriod"><view class="input picker-row"><text class="picker-text">{{periods[periodIdx]}}</text><text class="picker-arrow">›</text></view></picker>
+    <view class="label">班级</view>
+    <picker range="{{classes}}" bindchange="pickClass"><view class="input picker-row"><text class="picker-text">{{classes[classIdx]}}</text><text class="picker-arrow">›</text></view></picker>
     <view class="label">同事姓名</view>
     <input class="input" placeholder="同事姓名" bindinput="input" data-k="colleague"/>
     <view class="row"><text>类型</text><text><text class="tag {{type==='temp'||type==='coverForOther'?'tag-on':''}}" bindtap="setType" data-k="coverForOther">我替他代</text><text class="tag {{type==='coverForMe'?'tag-on':''}}" bindtap="setType" data-k="coverForMe">他替我代</text></text></view>
