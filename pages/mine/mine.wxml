@@ -24,5 +24,5 @@
   <view class="menu-row" bindtap="privacy"><text class="menu-t">隐私说明</text><text class="menu-arrow">›</text></view>
   <view class="menu-row" bindtap="feedback"><text class="menu-t">助手小张</text></view>
  </view>
- <view class="foot" bindlongpress="egg">冯老师专属工作台</view>
+ <view class="foot" bindlongpress="egg">累了就歇会儿，剩下的交给我</view>
 </view>
