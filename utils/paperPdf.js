@@ -359,10 +359,10 @@ function headerRows(paper, emblem) {
   var embW = emblem ? emblem.widthPt : 0;
   var embH = emblem ? emblem.heightPt : 0;
   var titleText = paper.title || '初二英语限时训练';
-  var makerText = '          命制人：' + (paper.maker || '______');
-  var metaText = '考查范围：' + (docx.normalizeScope(paper.scope) || '______') +
+  var makerText = '          命制人：' + (paper.maker || '');
+  var metaText = '考查范围：' + (docx.normalizeScope(paper.scope) || '') +
     '    使用时间：' + (paper.timeLimitMin || 40) + 'mins' +
-    '    审核人：' + (paper.reviewer || '______');
+    '    审核人：' + (paper.reviewer || '');
   var rows = [{
     kind: 'headerTitle', height: Math.max(embH, lineHeightPt(300, titlePt)) + 20 / 20,
     before: 0, keepNext: true,

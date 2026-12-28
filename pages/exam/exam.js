@@ -68,7 +68,7 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
     sec.each=v;sec.desc='共'+sec.count+'题，每小题'+v+'分，计'+(sec.count*v)+'分';
     const list=this.data.previewSections;list[si].score=(sec.count*v)+'分';list[si].desc=sec.desc;
     const total=this.paper.sections.reduce((a,x)=>a+x.count*x.each,0);
-    this.setData({previewSections:list,totalScore:total,summary:this.data.summary.replace(/共\d+分/,'共'+total+'分')});
+    this.setData({previewSections:list,totalScore:total,summary:this.data.summary.replace(/满分\d+分/,'满分'+total+'分'),report:Object.assign({},this.data.report,{total})});
     wx.showToast({title:'已改，总分'+total+'分',icon:'success'});}});},
  togglePreviewSec(e){const i=e.currentTarget.dataset.i;
   const list=this.data.previewSections;list[i].open=!list[i].open;

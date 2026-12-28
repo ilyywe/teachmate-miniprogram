@@ -12,6 +12,7 @@
    </view>
   </view>
  </view>
+ <view class="card" wx:if="{{insight}}"><view class="sub" style="white-space:pre-wrap">{{insight}}</view></view>
  <view class="card"><view class="title">每月坐班</view>
   <view class="sub">{{dutyText}}</view>
   <picker range="{{weekdays}}" bindchange="pickDuty"><view class="btn {{dutyText&&dutyText.indexOf('还没')<0?'btn2':''}}">{{dutyText&&dutyText.indexOf('还没')<0?'更改坐班':'选一天坐班'}}</view></picker>
@@ -22,6 +23,6 @@
   <picker mode="date" bindchange="input" data-k="tempStart"><view class="input">开始：{{tempStart||'请选择'}}</view></picker>
   <picker mode="date" bindchange="input" data-k="tempEnd"><view class="input">结束：{{tempEnd||'请选择'}}</view></picker>
   <view class="btn" bindtap="addTemp">创建临时课表（空白，自己填）</view>
-  <view class="row temp-row" wx:for="{{temps}}" wx:key="id"><text class="temp-text">{{item.name}} {{item.start}}至{{item.end}}</text><text class="warn temp-del" bindtap="delTemp" data-i="{{index}}">删除</text></view>
+  <view class="row temp-row" wx:for="{{temps}}" wx:key="id"><text class="temp-text" bindtap="pickTemp" data-id="{{item.id}}">{{item.name}} {{item.start}}至{{item.end}}{{editTempId===item.id?'（编辑中）':''}}</text><text class="warn temp-del" bindtap="delTemp" data-i="{{index}}">删除</text></view>
  </view>
 </view>

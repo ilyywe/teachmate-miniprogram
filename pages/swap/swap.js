@@ -11,4 +11,4 @@ Page({data:{date:'',period:'',colleague:'',type:'coverForOther',list:[],summary:
    colleague:this.data.colleague,type:this.data.type,settled:false});store.save(s);
   wx.showToast({title:'课表已同步更新'});this.refresh();},
  settle(e){const s=store.load();s.swaps[e.currentTarget.dataset.i].settled=true;store.save(s);this.refresh();},
- del(e){const s=store.load();s.swaps.splice(e.currentTarget.dataset.i,1);store.save(s);this.refresh();}});
+ del(e){const i=e.currentTarget.dataset.i;wx.showModal({title:'删除这条记录？',content:'课表标记会一并去掉。',success:r=>{if(!r.confirm)return;const s=store.load();s.swaps.splice(i,1);store.save(s);this.refresh();}});}});

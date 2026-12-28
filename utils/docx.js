@@ -73,7 +73,7 @@ var TEMPLATE = {
   sizeBody: 24,      // 12pt 正文/题目/选项（模板 sz24 为主）
   sizeMeta: 24,      // 12pt 卷头信息行/阅读篇目标注
   sizeSection: 28,   // 14pt 大题标题（自动适配时随正文字号缩放）
-  sizeTitle: 36,     // 14pt 卷名（与圆徽、命制人同在左栏第一行）
+  sizeTitle: 32,     // 14pt 卷名（与圆徽、命制人同在左栏第一行）
   lineBody: 275,     // 模板 line250/300 之间，自动适配档位见 FIT_TIERS
   lineTable: 250     // 选项表格行距（模板 line250）
 };
@@ -103,10 +103,18 @@ var TYPE_DIRECTION = {
 // 第一个能装进 2 页（4 栏）预算的档位；超长卷逐级降行距/字号，
 // 下限 sz20(10pt)/line202 仍可读。options.fit 可手动覆盖。
 var FIT_TIERS = [
+  { sizeBody: 28, lineBody: 415, lineTable: 378 },
+  { sizeBody: 28, lineBody: 407, lineTable: 371 },
+  { sizeBody: 28, lineBody: 400, lineTable: 365 },
+  { sizeBody: 27, lineBody: 405, lineTable: 368 },
+  { sizeBody: 27, lineBody: 397, lineTable: 361 },
   { sizeBody: 27, lineBody: 390, lineTable: 355 },
+  { sizeBody: 27, lineBody: 382, lineTable: 348 },
   { sizeBody: 27, lineBody: 375, lineTable: 342 },
   { sizeBody: 26, lineBody: 375, lineTable: 342 },
+  { sizeBody: 26, lineBody: 367, lineTable: 336 },
   { sizeBody: 26, lineBody: 360, lineTable: 330 },
+  { sizeBody: 26, lineBody: 352, lineTable: 324 },
   { sizeBody: 26, lineBody: 345, lineTable: 318 },
   { sizeBody: 25, lineBody: 345, lineTable: 318 },
   { sizeBody: 25, lineBody: 330, lineTable: 305 },
@@ -133,7 +141,7 @@ var COL_HEIGHT_PT = (TEMPLATE.pageH - TEMPLATE.margin * 2) / 20; // 656.5
 var COL_WIDTH_PT = TEMPLATE.colWidths[0] / 20; // 469.3
 // 安全系数: keepNext/表格行不跨栏等会浪费栏尾空间，估算高度须留余量。
 // 经 LibreOffice 多组合实测校准（见 页数实测表.md）。
-var FIT_SAFETY = 0.98;
+var FIT_SAFETY = 1.00;
 var FIT = { sizeBody: TEMPLATE.sizeBody, lineBody: TEMPLATE.lineBody,
   lineTable: TEMPLATE.lineTable, chars: 0, tier: -1 };
 
@@ -917,9 +925,12 @@ function emblemRunXml(emb) {
       '" b="' + Math.round(emb.crop.bottom * 1000) + '"/>';
   }
   return '<w:r><w:drawing>' +
-    '<wp:inline distT="0" distB="0" distL="0" distR="114300">' +
+    '<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">' +
+    '<wp:simplePos x="0" y="0"/>' +
+    '<wp:positionH relativeFrom="column"><wp:posOffset>0</wp:posOffset></wp:positionH>' +
+    '<wp:positionV relativeFrom="paragraph"><wp:posOffset>-63500</wp:posOffset></wp:positionV>' +
     '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
-    '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+    '<wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>' +
     '<wp:docPr id="1" name="School emblem"/>' +
     '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
     '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
@@ -928,7 +939,7 @@ function emblemRunXml(emb) {
     '<a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
     '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
     '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
-    '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    '</a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>';
 }
 
 /** 考查范围归一为模板格式: 去「初二上/下」等前缀、去空格，如 Unit5-U6A。 */
@@ -951,27 +962,21 @@ function buildDocumentXml(paper, options) {
   // 天然只到栏宽）。全篇一个两栏节，不再全宽居中。无校徽图时不伪造。
   var emblem = normalizeEmblem(o.emblem || paper.emblem);
   var titleRuns = (emblem ? emblemRunXml(emblem) : '') +
-    '<w:r><w:tab/></w:r>' +
     run(paper.title || '初二英语限时训练', { bold: true, size: TEMPLATE.sizeTitle }) +
     '<w:r><w:tab/></w:r>' +
-    run('命制人：' + (paper.maker || '______'),
+    run('命制人：' + (paper.maker || ''),
       { bold: true, size: TEMPLATE.sizeMeta });
-  body += para(titleRuns, { before: 0, after: 20, line: 300,
-    tabs: [{ pos: 3000, val: 'left' }, { pos: 9000, val: 'right' }] });
-  var metaRuns = '<w:r><w:tab/></w:r>' +
-    run('考查范围：' + (normalizeScope(paper.scope) || '______'), { bold: true, size: TEMPLATE.sizeMeta }) +
+  body += para(titleRuns, { before: 120, after: 40, line: 300, leftIndent: 2700,
+    tabs: [{ pos: 6200, val: 'left' }] });
+  var metaRuns =
+    run('考查范围：' + (normalizeScope(paper.scope) || ''), { bold: true, size: 28 }) +
     '<w:r><w:tab/></w:r>' +
-    run('使用时间：' + (paper.timeLimitMin || 40) + 'mins', { bold: true, size: TEMPLATE.sizeMeta }) +
+    run('使用时间：' + (paper.timeLimitMin || 40) + 'mins', { bold: true, size: 28 }) +
     '<w:r><w:tab/></w:r>' +
-    run('审核人：' + (paper.reviewer || '______'), { bold: true, size: TEMPLATE.sizeMeta });
-  body += para(metaRuns, { after: 80, line: 300,
-    tabs: [{ pos: 3000, val: 'left' }, { pos: 5400, val: 'left' }, { pos: 7000, val: 'left' }] });
-  body += '<w:tbl><w:tblPr><w:tblW w:w="9386" w:type="dxa"/><w:tblBorders>' +
-    ['top','left','right','insideH','insideV'].map(function(b){return '<w:'+b+' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>';}).join('') +
-    '<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/></w:tblBorders>' +
-    '<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="9386"/></w:tblGrid>' +
-    '<w:tr><w:tc><w:tcPr><w:tcW w:w="9386" w:type="dxa"/></w:tcPr>' +
-    para(run(' ', { size: 2 }), { after: 0, line: 60 }) + '</w:tc></w:tr></w:tbl>';
+    run('审核人：' + (paper.reviewer || ''), { bold: true, size: TEMPLATE.sizeMeta });
+  body += para(metaRuns, { after: 60, line: 300, leftIndent: 2500,
+    tabs: [{ pos: 5600, val: 'left' }, { pos: 7800, val: 'left' }],
+    bottomBorder: { sz: 18, space: 8 } });
   if (paper.showStudentInfo) {
     body += para(run('班级：' + (paper.className || '________') +
       '    姓名：____________    得分：____________',

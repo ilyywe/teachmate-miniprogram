@@ -1,5 +1,5 @@
 const store=require('../../utils/store.js');
-Page({data:{todos:[],shown:[],tab:'todo',todoInput:'',left:0,doneCount:0,page:1,pages:1},
+Page({data:{todos:[],shown:[],todoInput:'',left:0,doneCount:0,page:1,pages:1},
  onShow(){this.refresh();},
  refresh(){const s=store.load();
   const today=new Date();const ts=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');const kept=(s.todos||[]).filter(t=>!t.done||!t.doneAt||new Date(t.doneAt).toDateString()===today.toDateString());if(kept.length!==(s.todos||[]).length){s.todos=kept;store.save(s);}const todos=kept.slice().sort((a,b)=>(a.done-b.done)||(b.createdAt-a.createdAt));
@@ -19,7 +19,6 @@ Page({data:{todos:[],shown:[],tab:'todo',todoInput:'',left:0,doneCount:0,page:1,
   s.todos=(s.todos||[]).filter(x=>x.id!==id);store.save(s);this.refresh();wx.showToast({title:'已删除',icon:'success'});}});},
  prevPage(){if(this.data.page>1){this.setData({page:this.data.page-1});this.refresh();}},
  nextPage(){if(this.data.page<this.data.pages){this.setData({page:this.data.page+1});this.refresh();}},
- pickTab(e){this.setData({tab:e.currentTarget.dataset.tab});this.refresh();},
  clearDone(){const s=store.load();s.todos=(s.todos||[]).filter(x=>!x.done);
   store.save(s);this.refresh();wx.showToast({title:'已清空完成',icon:'success'});}
 });

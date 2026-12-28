@@ -11,7 +11,7 @@
  </view>
  <view class="card menu">
   <view class="menu-row"><text class="menu-t">本月临时假</text><text class="menu-sub">{{stats.leaves}}次记录</text></view>
-  <view class="menu-row"><text class="menu-t">调课代课</text><text class="menu-sub">{{stats.swaps}}条记录</text></view>
+  <view class="menu-row"><text class="menu-t">调课代课</text><text class="menu-sub">{{stats.swaps}}条未结清</text></view>
   <view class="menu-row"><text class="menu-t">待办事项</text><text class="menu-sub">{{stats.todos}}件未完成</text></view>
  </view>
  <view class="card menu">

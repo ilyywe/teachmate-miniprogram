@@ -19,4 +19,4 @@ Page({data:{summary:null,date:'',type:'temp',hours:2,reason:'',list:[],halfDayFe
   if(check.warnings.length)wx.showModal({title:'请假提醒',content:check.warnings.join('；')+'。确定记录吗？',
    success:r=>{if(r.confirm)doAdd();}});
   else doAdd();},
- del(e){const s=store.load();s.leaves.splice(e.currentTarget.dataset.i,1);store.save(s);this.refresh();}});
+ del(e){const i=e.currentTarget.dataset.i;wx.showModal({title:'删除这条记录？',content:'删除后找不回来。',success:r=>{if(!r.confirm)return;const s=store.load();s.leaves.splice(i,1);store.save(s);this.refresh();}});}});

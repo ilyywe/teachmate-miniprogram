@@ -1,11 +1,11 @@
 <view class="wrap">
  <view class="hero">
   <view class="hero-row"><view class="hero-title" bindtap="eggTap">冯老师专属工作台</view><view class="day-badge">{{today}}</view></view>
-  <view class="hero-sub" wx:if="{{lessons.length}}">{{greet}} · 今天 {{lessons.length}} 节课</view>
+  <view class="hero-sub" wx:if="{{lessons.length}}">{{greet}} · 今天 {{lessonCount}} 节课</view>
   <view class="hero-sub" wx:else>{{greet}} · 今天没有课，休息一下</view>
  </view>
  <view class="overview">
-  <view class="overview-box"><view class="overview-num">{{lessons.length}}节</view><view class="overview-label">今日课程</view></view>
+  <view class="overview-box"><view class="overview-num">{{lessonCount}}节</view><view class="overview-label">今日课程</view></view>
   <view class="overview-box"><view class="overview-num overview-next">{{nextText}}</view><view class="overview-label">下一节</view></view>
   <view class="overview-box"><view class="overview-num {{leaveLeft<=1?'overview-warn':''}}">{{leaveLeft}}次</view><view class="overview-label">临时假剩余</view></view>
  </view>
@@ -17,10 +17,11 @@
    <view class="lesson-cls {{item.cc}}">{{item.cls}}</view>
   </view>
  </view>
+ <view class="card" wx:if="{{leaveText}}"><view class="sub" style="white-space:pre-wrap">{{leaveText}}</view></view>
  <view class="card" bindtap="goTodo"><view class="title">待办 ›</view>
-  <block wx:for="{{todos}}" wx:key="id"><view class="todo" wx:if="{{index<3&&!item.done}}">
+  <view class="todo" wx:for="{{todos}}" wx:key="id">
    <view class="todo-text">{{item.text}}</view>
-  </view></block>
+  </view>
   <view class="sub" wx:if="{{!todos.length}}">暂无待办，去待办页添加。</view>
  </view>
  <view class="foot">冯老师专属工作台</view>
