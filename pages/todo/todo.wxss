@@ -9,3 +9,4 @@
 .todo-del{color:#ff3b30;font-size:26rpx;flex-shrink:0;padding:8rpx}
 
 .pager{display:flex;justify-content:space-between;padding:20rpx 8rpx;color:#0071e3;font-size:28rpx}
+.todo-text{min-width:0;word-break:break-all;overflow-wrap:anywhere}

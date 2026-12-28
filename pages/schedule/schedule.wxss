@@ -18,3 +18,7 @@
 .chip{transition:all .15s ease}.sched-cell:active .chip{opacity:.7;transform:scale(.96)}
 .chip{white-space:nowrap}
 .chip.cboth{font-size:20rpx}
+
+.sched-cell .chip{margin:0;padding:12rpx 0}
+.sched-cell{min-width:0}
+.sched-day{min-width:0}

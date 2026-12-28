@@ -52,3 +52,6 @@
 .day-badge{background:#e8f2fe;color:#0071e3;border-radius:999rpx;padding:8rpx 22rpx;font-size:26rpx;font-weight:600;flex-shrink:0}
 .hero-title{white-space:nowrap;font-size:50rpx}
 .day-badge{white-space:nowrap;font-size:24rpx;padding:6rpx 18rpx}
+
+.overview-next{font-size:30rpx;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.overview-box{min-width:0;overflow:hidden}

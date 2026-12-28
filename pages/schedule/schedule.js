@@ -15,7 +15,7 @@ function conflictWarnings(s){
 }
 const CYCLE=['','23','24','23/24','背诵','早读'];
 Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:'',dutyText:'',dutyDate:'',locked:true,tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']},
- onShow(){this.refresh();wx.setNavigationBarTitle({title:this.data.locked?'课表 🔒':'课表 🔓'});},
+ onShow(){this.refresh();wx.setNavigationBarTitle({title:this.data.locked?'课表 · 已锁定':'课表 · 编辑中'});},
  refresh(){const s=store.load();let wd=new Date().getDay()-1;if(wd<0)wd=6;
   const today=localISO();
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
@@ -25,7 +25,7 @@ Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:''
    insight:[(INS.nextClass(s)||{}).message,INS.leaveWarning(s).message,INS.swapSummary(s).message]
     .concat(conflictWarnings(s)).filter(Boolean).join('\n')});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
- toggleLock(){const locked=!this.data.locked;this.setData({locked});wx.setNavigationBarTitle({title:locked?'课表 🔒':'课表 🔓'});clearTimeout(this._lockTimer);if(!locked)this._lockTimer=setTimeout(()=>{this.setData({locked:true,tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']});wx.showToast({title:'已自动锁定',icon:'none'});},10*60*1000);wx.showToast({title:locked?'已锁定':'已解锁，10分钟后自动锁定'});},
+ toggleLock(){const locked=!this.data.locked;this.setData({locked});wx.setNavigationBarTitle({title:locked?'课表 · 已锁定':'课表 · 编辑中'});clearTimeout(this._lockTimer);if(!locked)this._lockTimer=setTimeout(()=>{this.setData({locked:true});wx.setNavigationBarTitle({title:'课表 · 已锁定'});wx.showToast({title:'已自动锁定',icon:'none'});},10*60*1000);wx.showToast({title:locked?'已锁定':'已解锁，10分钟后自动锁定'});},
  tapCell(e){if(this.data.locked){wx.showToast({title:'已锁定，点解锁再改',icon:'none'});return;}const i=e.currentTarget.dataset.i,j=e.currentTarget.dataset.j;
   const s=store.load();const today=localISO();
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);

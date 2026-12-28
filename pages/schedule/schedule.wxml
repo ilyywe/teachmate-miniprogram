@@ -1,8 +1,8 @@
 <view class="wrap">
- <view class="hero"><view class="hero-title">课表 <text bindlongpress="toggleLock">{{locked?'🔒':'🔓'}}</text></view><view class="hero-sub" wx:if="{{activeTemp}}">临时课表生效中：{{activeTemp}}</view></view>
+ <view class="hero-sub" wx:if="{{activeTemp}}">临时课表生效中：{{activeTemp}}</view>
  <view class="card">
   <view>
-   <view class="sched-head"><view class="sched-corner">节次</view>
+   <view class="sched-head"><view class="sched-corner" bindlongpress="toggleLock">节次</view>
     <view wx:for="{{weekdays}}" wx:key="*this" class="sched-day {{index===todayIdx?'today':''}}">{{item}}</view></view>
    <view wx:for="{{periods}}" wx:key="index" wx:for-item="p" wx:for-index="i" class="sched-row">
     <view class="sched-period"><view class="sched-pname">{{p[0]}}</view></view>
