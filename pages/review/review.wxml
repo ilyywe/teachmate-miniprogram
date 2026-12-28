@@ -4,9 +4,6 @@
     <view class="label">单元</view>
     <picker range="{{units}}" value="{{unitIdx}}" bindchange="pickUnit"><view class="input picker-row"><text class="picker-text">{{units[unitIdx]}}</text><text class="picker-arrow">›</text></view></picker>
     <view class="btn" bindtap="generate">生成提纲</view>
-    <view class="label">薄弱知识点</view>
-    <input class="input" placeholder="薄弱知识点（成绩分析自动带入，可改）" value="{{weak}}" bindinput="input"/>
-    <view class="btn2" bindtap="smartOutline">智能提纲（全册知识点·薄弱优先）</view>
   </view>
   <view class="card" wx:if="{{content}}"><text class="prewrap" style="white-space:pre-wrap;line-height:1.7">{{content}}</text>
     <view class="btn" bindtap="exportDoc">导出 PDF</view>

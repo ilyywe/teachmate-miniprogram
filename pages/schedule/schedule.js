@@ -14,7 +14,7 @@ function conflictWarnings(s){
   .map(c=>'⚠ '+c.message);
 }
 const CYCLE=['','23','24','23/24','背诵','早读'];
-Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:'',dutyText:'',dutyDate:'',locked:true,tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']},
+Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'月考临时课表',tempStart:'',tempEnd:'',temps:[],activeTemp:'',insight:'',dutyText:'',dutyDate:'',locked:true,tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']},
  onShow(){this.refresh();wx.setNavigationBarTitle({title:'课表'});},
  refresh(){const s=store.load();let wd=new Date().getDay()-1;if(wd<0)wd=6;
   const today=localISO();

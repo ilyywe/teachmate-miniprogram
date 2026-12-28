@@ -17,10 +17,8 @@
  <view class="card menu">
   <view class="menu-row" bindtap="goPage" data-u="/pages/lesson/lesson"><text class="menu-t">教案教研</text><text class="menu-arrow">›</text></view>
   <view class="menu-row" bindtap="goPage" data-u="/pages/review/review"><text class="menu-t">复习提纲</text><text class="menu-arrow">›</text></view>
-  <view class="menu-row" bindtap="goPage" data-u="/pages/classes/classes"><text class="menu-t">班级名单</text><text class="menu-arrow">›</text></view>
   <view class="menu-row" bindtap="goPage" data-u="/pages/leave/leave"><text class="menu-t">临时假</text><text class="menu-arrow">›</text></view>
   <view class="menu-row" bindtap="goPage" data-u="/pages/swap/swap"><text class="menu-t">调课代课</text><text class="menu-arrow">›</text></view>
-  <view class="menu-row" bindtap="goScores"><text class="menu-t">成绩分析</text><text class="menu-arrow">›</text></view>
   <view class="menu-row" bindtap="goBackup"><text class="menu-t">数据备份与恢复</text><text class="menu-arrow">›</text></view>
  </view>
  <view class="card menu">

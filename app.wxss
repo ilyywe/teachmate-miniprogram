@@ -180,7 +180,7 @@ page{background:#f5f5f7!important;color:#1d1d1f!important}
 .hero.title{color:#0071e3}
 .menu-t{color:#1d1d1f}
 .overview-num{color:#0071e3}
-.overview-box:nth-child(2) .overview-num{color:#34c759}
+.overview-box:nth-child(2) .overview-num{color:#0071e3}
 .overview-box:nth-child(3) .overview-num{color:#ff9500}
 .overview-box:nth-child(4) .overview-num{color:#af52de}
 .sub{color:#6e6e73}

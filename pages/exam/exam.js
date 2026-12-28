@@ -73,7 +73,7 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
  togglePreviewSec(e){const i=e.currentTarget.dataset.i;
   const list=this.data.previewSections;list[i].open=!list[i].open;
   this.setData({previewSections:list});},
- compose(){const keys=this.data.units.filter(u=>u.sel).map(u=>u.key);
+ compose(e){const keys=this.data.units.filter(u=>u.sel).map(u=>u.key);
   if(!keys.length){wx.showToast({title:'请至少选一个单元',icon:'none'});return;}
   const s=store.load();const recentIds=[];
   (s.savedExams||[]).forEach(x=>(x.ids||[]).forEach(id=>recentIds.push(id)));
@@ -93,7 +93,7 @@ Page({data:{units:SE.UNIT_KEYS.map(k=>({key:k,label:SE.BANK[k].label,sel:false})
   const s2=store.load();s2.savedExams=s2.savedExams||[];
   s2.savedExams.unshift({id:store.uid(),range:PD.scopeText(keys),ids:this.paper.ids,createdAt:Date.now()});
   s2.savedExams=s2.savedExams.slice(0,50);store.save(s2);
-  wx.showToast({title:'已组好一套'});},
+  wx.showToast({title:(e&&e.currentTarget.dataset.re)?'已重新组题':'已组好一套'});},
  exportDoc(e){if(!this.paper){wx.showToast({title:'先组题',icon:'none'});return;}
   const withAns=e.currentTarget.dataset.ans==='1';
   const range=PD.scopeText(this.paper.unitKeys);
