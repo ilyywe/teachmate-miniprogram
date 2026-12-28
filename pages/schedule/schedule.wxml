@@ -12,7 +12,6 @@
    </view>
   </view>
  </view>
- <view class="card" wx:if="{{insight}}"><view class="sub" style="white-space:pre-wrap">{{insight}}</view></view>
  <view class="card"><view class="title">每月坐班</view>
   <view class="sub">{{dutyText}}</view>
   <picker range="{{weekdays}}" bindchange="pickDuty"><view class="btn {{dutyText&&dutyText.indexOf('还没')<0?'btn2':''}}">{{dutyText&&dutyText.indexOf('还没')<0?'更改坐班':'选一天坐班'}}</view></picker>

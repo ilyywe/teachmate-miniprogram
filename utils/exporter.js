@@ -7,11 +7,12 @@ function shareBinaryFile(filename, bytes){ filename=safeName(filename);
   const fs = wx.getFileSystemManager();
   const path = wx.env.USER_DATA_PATH + '/' + filename;
   const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+  // 必须同步写文件后立刻分享：异步回调里调 shareFileMessage 会报
+  // can only be invoked by user TAP gesture
   return new Promise((resolve,reject)=>{
-    fs.writeFile({ filePath:path, data:data,
-      success(){ wx.shareFileMessage({ filePath:path, fileName:filename,
-        success:()=>resolve(path), fail:reject }); },
-      fail:reject });
+    try{ fs.writeFileSync(path, data); }catch(e){ reject(e); return; }
+    wx.shareFileMessage({ filePath:path, fileName:filename,
+      success:()=>resolve(path), fail:reject });
   });
 }
 function shareTextFile(filename, content){ filename=safeName(filename);
@@ -21,10 +22,9 @@ function shareTextFile(filename, content){ filename=safeName(filename);
   const fs = wx.getFileSystemManager();
   const path = wx.env.USER_DATA_PATH + '/' + filename;
   return new Promise((resolve,reject)=>{
-    fs.writeFile({ filePath:path, data:content, encoding:'utf8',
-      success(){ wx.shareFileMessage({ filePath:path, fileName:filename,
-        success:()=>resolve(path), fail:()=>{ copyText(content); resolve(path); } }); },
-      fail:reject });
+    try{ fs.writeFileSync(path, content, 'utf8'); }catch(e){ reject(e); return; }
+    wx.shareFileMessage({ filePath:path, fileName:filename,
+      success:()=>resolve(path), fail:()=>{ copyText(content); resolve(path); } });
   });
 }
 function copyText(text){

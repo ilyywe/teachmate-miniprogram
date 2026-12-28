@@ -199,10 +199,9 @@ function checkLeave(records, newRec, config){
   const after = leaveSummary(records.concat([newRec]), month, config);
   const warnings = [];
   if (newRec.type==='temp'){
-    if (before.tempCount >= after.config.maxTimes) warnings.push('本月临时假已达'+after.config.maxTimes+'次上限，再请将超额扣钱');
-    if ((newRec.hours||0) > after.config.maxHoursEach) warnings.push('单次超过'+after.config.maxHoursEach+'小时，将超额扣钱');
+    if (before.tempCount >= after.config.maxTimes) warnings.push('本月临时假已达'+after.config.maxTimes+'次上限，再请就超额了');
+    if ((newRec.hours||0) > after.config.maxHoursEach) warnings.push('单次超过'+after.config.maxHoursEach+'小时，超过单次上限');
   }
-  if (newRec.type==='half') warnings.push('请假半天扣'+after.config.halfDayFee+'元');
   return { warnings, before, after };
 }
 
