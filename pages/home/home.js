@@ -1,6 +1,6 @@
 const store=require('../../utils/store.js');const D=require('../../utils/const.js');const INS=require('../../utils/insights.js');
 function localISO(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
-Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',tempName:'',todos:[],todoInput:'',entries:[
+Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',tempName:'',todos:[],todoInput:'',tomorrow:'',entries:[
  {t:'组题',s:'20单元智能组卷',c:'#0071e3',u:'/pages/exam/exam'},{t:'成绩报告',s:'导入自动分析',c:'#34c759',u:'/pages/scores/scores'},{t:'教案教研',s:'草稿照着抄',c:'#ff9500',u:'/pages/lesson/lesson'},
  {t:'复习提纲',s:'薄弱优先打卡',c:'#af52de',u:'/pages/review/review'},{t:'班级名单',s:'分组与预警',c:'#ff2d55',u:'/pages/classes/classes'},{t:'课表',s:'常规与临时',c:'#5ac8fa',u:'/pages/schedule/schedule'},
  {t:'临时假',s:'额度与扣款',c:'#ffcc00',u:'/pages/leave/leave'},{t:'调课代课',s:'欠课自动汇总',c:'#64d2ff',u:'/pages/swap/swap'},{t:'备份',s:'导出与恢复',c:'#8e8e93',u:'/pages/mine/mine'}]},
