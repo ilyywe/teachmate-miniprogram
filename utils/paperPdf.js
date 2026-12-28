@@ -93,7 +93,7 @@ function parseSpans(text, bold) {
   parts.forEach(function (p) {
     if (!p) return;
     if (/^__\d+__$/.test(p)) spans.push({ text: '  ' + p.slice(2, -2) + '  ', underline: true, bold: !!bold });
-    else if (/^_{3,}$/.test(p)) spans.push({ text: '\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0', underline: true, bold: !!bold });
+    else if (/^_{3,}$/.test(p)) spans.push({ text: '        ', underline: true, bold: !!bold });
     else spans.push({ text: p, underline: false, bold: !!bold });
   });
   return spans;

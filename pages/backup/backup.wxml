@@ -7,14 +7,12 @@
  </view>
  <view class="card">
   <view class="title">恢复</view>
-  <view class="sub">选备份文件直接恢复，恢复会覆盖当前全部数据。也可以粘贴内容恢复。</view>
-  <textarea class="textarea" placeholder="粘贴备份内容" bindinput="input"></textarea>
+  <view class="sub">选备份文件直接恢复，恢复会覆盖当前全部数据。</view>
   <view class="btn" bindtap="restoreFile">选择备份文件恢复</view>
-  <view class="btn2" bindtap="restore">从粘贴内容恢复</view>
  </view>
  <view class="card">
-  <view class="title warn">危险操作</view>
+  <view class="title">清空数据</view>
   <view class="sub">清空后班级、成绩、课表等全部删除，无法找回。</view>
-  <view class="btn-warn" bindtap="clearAll">清空全部数据</view>
+  <view class="menu-row" bindtap="clearAll"><text class="menu-t" style="color:#ff3b30">清空全部数据</text><text class="menu-arrow">›</text></view>
  </view>
 </view>

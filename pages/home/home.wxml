@@ -17,5 +17,12 @@
    <view class="lesson-cls {{item.cc}}">{{item.cls}}</view>
   </view>
  </view>
+ <view class="card"><view class="title">明日预告</view><view class="sub">{{tomorrow}}</view></view>
+ <view class="card"><view class="title">待办</view>
+  <view class="todo" wx:for="{{todos}}" wx:key="id" wx:if="{{index<3&&!item.done}}">
+   <view class="todo-text">{{item.text}}</view>
+  </view>
+  <view class="sub" wx:if="{{!todos.length}}">暂无待办，去待办页添加。</view>
+ </view>
  <view class="foot">数据只存在本机，不上云</view>
 </view>

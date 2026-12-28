@@ -41,5 +41,6 @@ Page({data:{importText:'',storageText:'',stats:{classes:0,exams:0,lessons:0,pape
    if(r.confirm){store.save(store.defaultState());wx.showToast({title:'已清空'});this.onShow();}}});},
  privacy(){wx.navigateTo({url:'/pages/privacy/privacy'});},
   feedback(){wx.setClipboardData({data:'770957815@qq.com',success:()=>wx.showToast({title:'邮箱已复制'})});},
+ goPage(e){wx.navigateTo({url:e.currentTarget.dataset.u});},
  goScores(){wx.navigateTo({url:'/pages/scores/scores'});},
  goBackup(){wx.navigateTo({url:'/pages/backup/backup'});}});

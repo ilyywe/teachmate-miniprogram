@@ -57,7 +57,6 @@
  <view class="card"><view class="title">智能分析</view>
   <view class="sub">保存过成绩后，这里自动看出退步、进步和薄弱点。</view>
   <view class="btn" bindtap="smartAnalyze">智能分析历次成绩</view>
-  <view class="btn2" bindtap="parentMsg">生成全班家长沟通话术（分层）</view>
   <view wx:if="{{smart}}" class="sub" style="white-space:pre-wrap">{{smart}}</view>
   <textarea wx:if="{{parentText}}" class="textarea" style="min-height:320rpx" value="{{parentText}}"></textarea>
  </view>

@@ -21,11 +21,11 @@ Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:''
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
   this.setData({grid:temp?temp.grid:s.schedule,todayIdx:wd,temps:s.tempSchedules,
    activeTemp:temp?temp.name:'',
-   dutyText:s.duty&&s.duty.month===today.slice(0,7)?('本月坐班：'+s.duty.date+' 晚上到20:30下班'):'本月还没选坐班（选一个没晚自习的晚上）',
+   dutyText:s.duty&&s.duty.weekday!=null?('每月坐班：每'+D.WEEKDAYS[s.duty.weekday]+'晚上到20:30下班'):'还没选坐班（选一个没晚自习的星期）',
    insight:[(INS.nextClass(s)||{}).message,INS.leaveWarning(s).message,INS.swapSummary(s).message]
     .concat(conflictWarnings(s)).filter(Boolean).join('\n')});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
- toggleLock(){this.setData({locked:!this.data.locked});wx.showToast({title:this.data.locked?'已锁定':'已解锁，可编辑'});},
+ toggleLock(){const locked=!this.data.locked;this.setData({locked});clearTimeout(this._lockTimer);if(!locked)this._lockTimer=setTimeout(()=>{this.setData({locked:true});wx.showToast({title:'已自动锁定',icon:'none'});},10*60*1000);wx.showToast({title:locked?'已锁定':'已解锁，10分钟后自动锁定'});},
  tapCell(e){if(this.data.locked){wx.showToast({title:'已锁定，点解锁再改',icon:'none'});return;}const i=e.currentTarget.dataset.i,j=e.currentTarget.dataset.j;
   const s=store.load();const today=localISO();
   const temp=s.tempSchedules.find(t=>t.start<=today&&today<=t.end);
@@ -34,13 +34,12 @@ Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:''
   grid[i][j]=next;store.save(s);this.refresh();},
  addTemp(){if(!this.data.tempStart||!this.data.tempEnd){wx.showToast({title:'选起止日期',icon:'none'});return;}
   const s=store.load();s.tempSchedules.unshift({id:store.uid(),name:this.data.tempName||'临时课表',
-   start:this.data.tempStart,end:this.data.tempEnd,grid:JSON.parse(JSON.stringify(s.schedule))});
+   start:this.data.tempStart,end:this.data.tempEnd,grid:D.PERIODS.map(()=>['','','','','','',''])});
   store.save(s);wx.showToast({title:'已创建，生效期内点格子修改'});this.refresh();},
- pickDuty(e){const date=e.detail.value;const s=store.load();
-  let wd=new Date(date+'T00:00:00').getDay()-1;if(wd<0)wd=6;
+ pickDuty(e){const wd=+e.detail.value;const s=store.load();
   const eveIdx=D.PERIODS.map((p,i)=>/^晚/.test(p[0])?i:-1).filter(i=>i>=0);
   const hasEve=eveIdx.some(i=>s.schedule[i]&&s.schedule[i][wd]);
   if(hasEve){wx.showModal({title:'这天有晚自习',content:'坐班要选没晚自习的晚上，换一天吧。',showCancel:false});return;}
-  s.duty={month:date.slice(0,7),date};store.save(s);
-  wx.showToast({title:'坐班已定 '+date});this.refresh();},
+  s.duty={weekday:wd};store.save(s);
+  wx.showToast({title:'坐班已定 每'+D.WEEKDAYS[wd]});this.refresh();},
  delTemp(e){const s=store.load();s.tempSchedules.splice(e.currentTarget.dataset.i,1);store.save(s);this.refresh();}});

@@ -12,13 +12,14 @@ Page({data:{today:'',lessons:[],leaveText:'',nextText:'',leaveLeft:'',tempName:'
   const temp=s.tempSchedules.find(t=>t.start<=todayStr&&todayStr<=t.end);
   const grid=temp?temp.grid:s.schedule;
   const lessons=[];D.PERIODS.forEach((p,i)=>{const v=grid&&grid[i]?grid[i][wd]:'';if(v){const end=(p[1].split('-')[1]||p[1]).split(':');const now=new Date();const done=now.getHours()*60+now.getMinutes()>=(+end[0])*60+(+end[1]||0);lessons.push({done,period:isNaN(+p[0])?p[0]:'第'+p[0]+'节',time:p[1],cls:v==='23'||v==='24'?v+'班':v,cc:v==='23'?'c23':v==='24'?'c24':v==='23/24'?'cboth':'cother'});}});
-  if(s.duty&&s.duty.date===todayStr)lessons.push({done:now.getHours()*60+now.getMinutes()>=20*60+30,period:'坐班',time:'晚上-20:30',cls:'坐班',cc:'cother'});
+  if(s.duty&&s.duty.weekday===wd)lessons.push({done:now.getHours()*60+now.getMinutes()>=20*60+30,period:'坐班',time:'晚上-20:30',cls:'坐班',cc:'cother'});
     const nc=INS.nextClass(s);const lw=INS.leaveWarning(s);
   this.setData({today:D.WEEKDAYS[wd]+(temp?'（临时课表：'+temp.name+'）':''),lessons,
    nextText:nc?(nc.minutesUntil!=null?(nc.minutesUntil>=60?Math.floor(nc.minutesUntil/60)+'小时'+(nc.minutesUntil%60?nc.minutesUntil%60+'分':'')+'后':nc.minutesUntil+'分钟后'):'第'+nc.period+'节 '+nc.cell+'班'):'无',
    leaveLeft:lw.left,tempName:temp?temp.name:'',
+   tomorrow:(()=>{const d=new Date(now);d.setDate(d.getDate()+1);const w=(d.getDay()+6)%7;const g2=s.tempSchedules.find(t=>t.start<=localISO(d)&&localISO(d)<=t.end);const gg=g2?g2.grid:s.schedule;const list=[];D.PERIODS.forEach((pp,i)=>{const v=gg&&gg[i]?gg[i][w]:'';if(v)list.push((isNaN(+pp[0])?pp[0]:'第'+pp[0]+'节')+' '+(v==='23'||v==='24'?v+'班':v));});return list.length?D.WEEKDAYS[w]+' '+list.length+'节：'+list.join('、'):'明天没课';})(),
    todos:(s.todos||[]).slice().sort((a,b)=>(a.done-b.done)||(b.createdAt-a.createdAt)),
-   leaveText:[s.duty&&s.duty.date===todayStr?'今晚坐班，到20:30下班':(s.duty&&s.duty.month===todayStr.slice(0,7)?'本月坐班：'+s.duty.date+' 晚上到20:30':''),(nc||{}).message,lw.message,INS.swapSummary(s).open?INS.swapSummary(s).message:''].filter(Boolean).join('\n')});},
+   leaveText:[s.duty&&s.duty.weekday===wd?'今晚坐班，到20:30下班':(s.duty&&s.duty.weekday!=null?'每月坐班：每'+D.WEEKDAYS[s.duty.weekday]+'晚上到20:30':''),(nc||{}).message,lw.message,INS.swapSummary(s).open?INS.swapSummary(s).message:''].filter(Boolean).join('\n')});},
  todoInput(e){this.setData({todoInput:e.detail.value});},
  addTodo(){const text=(this.data.todoInput||'').trim();if(!text){wx.showToast({title:'请先填写待办内容',icon:'none'});return;}
   const s=store.load();s.todos=s.todos||[];s.todos.unshift({id:store.uid(),text,done:false,createdAt:Date.now()});store.save(s);

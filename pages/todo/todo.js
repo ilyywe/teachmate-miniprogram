@@ -14,7 +14,7 @@ Page({data:{todos:[],shown:[],tab:'todo',todoInput:'',left:0,doneCount:0},
   wx.showToast({title:'已添加待办',icon:'success'});},
  toggleTodo(e){const id=e.currentTarget.dataset.id;const s=store.load();
   const t=(s.todos||[]).find(x=>x.id===id);if(!t)return;
-  t.done=!t.done;store.save(s);this.refresh();},
+  t.done=!t.done;t.doneAt=t.done?Date.now():null;store.save(s);this.refresh();wx.showToast({title:t.done?'已完成，已归档':'已恢复待办',icon:'success'});},
  delTodo(e){const id=e.currentTarget.dataset.id;const s=store.load();
   s.todos=(s.todos||[]).filter(x=>x.id!==id);store.save(s);this.refresh();
   wx.showToast({title:'已删除',icon:'success'});},

@@ -16,3 +16,5 @@
 
 /* #38 v2 */
 .chip{transition:all .15s ease}.sched-cell:active .chip{opacity:.7;transform:scale(.96)}
+.chip{white-space:nowrap}
+.chip.cboth{font-size:20rpx}
