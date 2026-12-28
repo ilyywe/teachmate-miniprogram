@@ -1,6 +1,6 @@
 const D=require('../../utils/data.js');const store=require('../../utils/store.js');
 const CYCLE=['','23','24','23/24','背诵','早读'];
-Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'月考临时课表',tempStart:'',tempEnd:'',temps:[],activeTemp:'',dutyText:'',dutyDate:'',locked:true,marks:{},editTempId:null,tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']},
+Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'月考临时课表',tempStart:'',tempEnd:'',temps:[],activeTemp:'',dutyText:'',dutyDate:'',locked:true,marks:{},editTempId:null,viewingTemp:false,tempNames:['月考临时课表','期中临时课表','期末临时课表','调休临时课表','放假前临时课表','其他临时课表']},
  onShow(){this.refresh();wx.setNavigationBarTitle({title:'课表'});},
  refresh(){const s=store.load();let wd=new Date().getDay()-1;if(wd<0)wd=6;
   const today=localISO();
@@ -16,7 +16,7 @@ Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'�
    const i=D.PERIODS.findIndex(p=>p[0]===label);if(i<0)return;
    marks[i+'-'+j]=x.type==='coverForMe'?{t:'被代',cls:'mark-me'}:{t:'代课',cls:'mark-other'};});
   this.setData({grid:temp?temp.grid:s.schedule,todayIdx:wd,temps:s.tempSchedules,marks,
-   activeTemp:active?active.name:'',
+   activeTemp:active?active.name:'',viewingTemp:!!temp,
    dutyText:s.duty&&s.duty.weekday!=null?('每月坐班：每'+D.WEEKDAYS[s.duty.weekday]+'晚上到20:30下班'):'还没选坐班'});},
  input(e){this.setData({[e.currentTarget.dataset.k]:e.detail.value});},
  toggleLock(){const locked=!this.data.locked;this.setData({locked});wx.setNavigationBarTitle({title:'课表'});clearTimeout(this._lockTimer);if(!locked)this._lockTimer=setTimeout(()=>{this.setData({locked:true});wx.setNavigationBarTitle({title:'课表'});const pages=getCurrentPages();if(pages.length&&pages[pages.length-1].route==='pages/schedule/schedule')wx.showToast({title:'已自动锁定',icon:'none'});},10*60*1000);wx.showToast({title:locked?'已锁定':'已解锁，10分钟后自动锁定'});},
@@ -37,6 +37,7 @@ Page({data:{periods:D.PERIODS,weekdays:D.WEEKDAYS,grid:[],todayIdx:0,tempName:'�
    start:this.data.tempStart,end:this.data.tempEnd,grid:D.PERIODS.map(()=>['','','','','','',''])});
   store.save(s);this.setData({editTempId:id,locked:false});
   wx.showToast({title:'已创建，直接点格子填'});this.refresh();},
+ toggleView(){this.setData({editTempId:this.data.viewingTemp?'':null});this.refresh();},
  pickTemp(e){const id=e.currentTarget.dataset.id;
   this.setData({editTempId:this.data.editTempId===id?'':id});this.refresh();},
  pickDuty(e){const wd=+e.detail.value;const s=store.load();

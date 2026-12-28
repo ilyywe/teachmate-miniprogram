@@ -1,5 +1,6 @@
 <view class="wrap">
- <view class="hero-sub" wx:if="{{activeTemp}}">临时课表生效中：{{activeTemp}}</view>
+ <view class="hero-sub" wx:if="{{activeTemp}}">临时课表生效中：{{activeTemp}}（空白是临时表还没填，原课表没删）</view>
+ <view class="btn2" wx:if="{{activeTemp}}" bindtap="toggleView">{{viewingTemp?'查看常规课表':'查看临时课表'}}</view>
  <view class="card">
   <view>
    <view class="sched-head"><view class="sched-corner" bindlongpress="toggleLock"><view class="lock {{locked?'':'open'}}"><view class="lock-shackle"></view><view class="lock-body"><view class="lock-hole"></view></view></view></view>
