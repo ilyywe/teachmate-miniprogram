@@ -1,5 +1,5 @@
 <view class="wrap">
-  <view class="hero"><view class="eyebrow">教案教研</view><view class="h1">教案 / 教研草稿</view><view class="subtitle">生成草稿，照着手写。大字模式方便边看边抄。</view></view>
+  <view class="hero"><view class="h1">教案 / 教研草稿</view><view class="subtitle">生成草稿，照着手写。大字模式方便边看边抄。</view></view>
   <view class="card">
     <view class="label">单元</view>
     <picker range="{{units}}" value="{{unitIdx}}" bindchange="pickUnit"><view class="input picker-row"><text class="picker-text">{{units[unitIdx]}}</text><text class="picker-arrow">›</text></view></picker>

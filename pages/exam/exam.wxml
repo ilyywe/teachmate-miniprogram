@@ -1,5 +1,5 @@
 <view class="wrap">
- <view class="hero"><view class="eyebrow">智能组题</view><view class="h1">智能组题</view>
+ <view class="hero"><view class="h1">智能组题</view>
   <view class="subtitle">初二上下册 20 单元 · 按学校模板出卷 · 75 分 · 40 分钟</view></view>
  <view class="card"><view class="title">选单元（可多选混组）</view>
   <view wx:for="{{unitGroups}}" wx:key="term" wx:for-item="g">
@@ -22,7 +22,7 @@
   </view>
   <view class="small">{{diffs[diffIdx].desc}}</view>
   <view class="fold-head" bindtap="toggleFold">
-   <text class="h3">组卷参数</text><text class="fold-arrow">{{foldParams?'收起 ∧':'展开 ∨'}}</text>
+   <text class="h3">组卷参数</text><text class="fold-arrow">{{foldParams?'收起':'展开'}}</text>
   </view>
   <view wx:if="{{foldParams}}">
    <view class="label">薄弱知识点加重（成绩分析自动带入，可改）</view>

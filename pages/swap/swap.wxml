@@ -1,5 +1,5 @@
 <view class="wrap">
-  <view class="hero"><view class="eyebrow">调课代课</view><view class="h1">调课 / 代课记录</view><view class="subtitle">记录代课与欠课，结清一目了然。</view></view>
+  <view class="hero"><view class="h1">调课 / 代课记录</view><view class="subtitle">记录代课与欠课，结清一目了然。</view></view>
   <view class="card">
     <view class="label">日期</view>
     <picker mode="date" value="{{date}}" bindchange="input" data-k="date"><view class="input picker-row"><text class="picker-text">日期：{{date}}</text><text class="picker-arrow">›</text></view></picker>

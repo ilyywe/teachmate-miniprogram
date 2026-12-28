@@ -4,7 +4,7 @@
  <view class="card">
   <view class="todo-add">
    <input class="todo-input" placeholder="例如：批改23班限时训练" placeholder-class="ph" value="{{todoInput}}" bindinput="todoInput" bindconfirm="addTodo" confirm-type="done"/>
-   <view class="todo-btn" bindtap="addTodo">添加</view>
+   <view class="todo-btn {{todoInput?'':'todo-btn-off'}}" bindtap="addTodo">添加</view>
   </view>
   <view class="todo" wx:for="{{shown}}" wx:key="id">
    <view class="todo-check {{item.done?'on':''}}" bindtap="toggleTodo" data-id="{{item.id}}">{{item.done?'✓':''}}</view>

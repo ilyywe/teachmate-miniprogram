@@ -1,5 +1,5 @@
 <view class="wrap">
-  <view class="hero"><view class="eyebrow">复习提纲</view><view class="h1">复习提纲</view><view class="subtitle">按单元整理重点，发给学生照着复习。</view></view>
+  <view class="hero"><view class="h1">复习提纲</view><view class="subtitle">按单元整理重点，发给学生照着复习。</view></view>
   <view class="card">
     <view class="label">单元</view>
     <picker range="{{units}}" value="{{unitIdx}}" bindchange="pickUnit"><view class="input picker-row"><text class="picker-text">{{units[unitIdx]}}</text><text class="picker-arrow">›</text></view></picker>

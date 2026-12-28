@@ -1,5 +1,5 @@
 <view class="wrap">
-  <view class="hero"><view class="eyebrow">班级</view><view class="h1">班级名单</view><view class="subtitle">选Excel导入，或粘贴名单（每行一人）。只存本机。</view></view>
+  <view class="hero"><view class="h1">班级名单</view><view class="subtitle">选Excel导入，或粘贴名单（每行一人）。只存本机。</view></view>
   <view class="card">
     <view class="label">班级</view>
     <picker range="{{classes}}" range-key="name" value="{{idx}}" bindchange="pick"><view class="input picker-row"><text class="picker-text">{{classes[idx].name}}（{{classes[idx].students.length}}人）</text><text class="picker-arrow">›</text></view></picker>

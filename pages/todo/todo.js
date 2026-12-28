@@ -7,7 +7,7 @@ Page({data:{todos:[],shown:[],tab:'todo',todoInput:'',left:0,doneCount:0,page:1,
   this.setData({todos,left,doneCount:todos.length-left,pages:Math.max(1,Math.ceil(todos.length/10)),page:Math.min(this.data.page,Math.max(1,Math.ceil(todos.length/10))),shown:todos.slice((Math.min(this.data.page,Math.max(1,Math.ceil(todos.length/10)))-1)*10,Math.min(this.data.page,Math.max(1,Math.ceil(todos.length/10)))*10)});},
  todoInput(e){this.setData({todoInput:e.detail.value});},
  addTodo(){const text=(this.data.todoInput||'').trim();
-  if(!text){wx.showToast({title:'请先填写待办内容',icon:'none'});return;}
+  if(!text)return;
   const s=store.load();s.todos=s.todos||[];
   s.todos.unshift({id:store.uid(),text,done:false,createdAt:Date.now()});
   store.save(s);this.setData({todoInput:''});this.refresh();

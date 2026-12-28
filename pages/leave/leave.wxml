@@ -1,5 +1,5 @@
 <view class="wrap">
-  <view class="hero"><view class="eyebrow">临时假</view><view class="h1">请假记录</view><view class="subtitle">临时假与半天假，超额先提醒。</view></view>
+  <view class="hero"><view class="h1">请假记录</view><view class="subtitle">临时假与半天假，超额先提醒。</view></view>
   <view class="card" wx:if="{{summary}}"><view class="title">本月临时假</view>
     <view class="row"><text>已请 / 还剩</text><text>{{summary.tempCount}}次 / {{summary.remainTimes}}次（每月最多4次）</text></view>
     <view class="row"><text>临时假总时长</text><text>{{summary.tempHours}}小时（每次最多2小时）</text></view>

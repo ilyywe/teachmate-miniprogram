@@ -24,3 +24,4 @@
 .sec-head{border-radius:20rpx}.bar-fill{transition:width .6s ease}
 .tagcloud{display:flex;flex-wrap:wrap;gap:12rpx}
 .tagcloud .tag{margin:0;flex:1 1 auto;text-align:center}
+.fold-arrow{color:#0071e3;font-size:28rpx;font-weight:600;background:#e8f2fe;border-radius:999rpx;padding:8rpx 24rpx}
